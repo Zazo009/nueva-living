@@ -301,6 +301,8 @@ html.js-motion .mosaic img.ld,html.js-motion .swipe img.ld{opacity:1}
   .units tbody td.u-plan img{display:block!important;width:56px!important;height:40px!important;max-width:none}
   .units tbody td{white-space:nowrap}
   .units tbody th + td{white-space:normal}
+  /* no plan for any home: the column is gone, so is its 56px track */
+  .units.no-plan tbody tr{grid-template-columns:auto auto minmax(0,1fr) auto}
 }
 
 /* ---------------- production additions ---------------- */

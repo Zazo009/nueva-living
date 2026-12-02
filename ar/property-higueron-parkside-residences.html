@@ -36,7 +36,7 @@
   <link rel="preload" href="assets/fonts/arabic/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/google/liora-fonts.css">
   <link rel="stylesheet" href="assets/liora/liora-pages.css?v=9">
-  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=0e5d8ab72cb9">
+  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=11ecc31a1c2c">
   <link rel="stylesheet" href="assets/liora/liora-rtl.css?v=afcf4ad2181e">
   <link rel="stylesheet" href="assets/liora/nueva-location-map.css?v=4754aeca5b2c">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" media="print" onload="this.media='all'" />
@@ -448,7 +448,7 @@
     
     <div class="ufilter" role="group" aria-label="تصفية حسب غرف النوم"><button type="button" aria-pressed="true" data-beds="">الكل <span>38</span></button><button type="button" aria-pressed="false" data-beds="1">1 غرفة <span>1</span></button><button type="button" aria-pressed="false" data-beds="2">2 غرفة <span>25</span></button><button type="button" aria-pressed="false" data-beds="3">3 غرفة <span>12</span></button></div>
     <div class="units-wrap">
-      <table class="units" id="units">
+      <table class="units no-plan" id="units">
         <caption class="sr">الوحدات المعروضة للبيع مع المساحة والسعر. اختر صفاً لعرض جدول الدفعات.</caption>
         <thead><tr>
           <th scope="col" data-sort="ref">الوحدة</th>
@@ -456,7 +456,7 @@
           <th scope="col" data-sort="size">المساحة</th>
           <th scope="col" data-sort="price" aria-sort="ascending">السعر</th>
           <th scope="col" data-sort="ppm">لكل م²</th>
-          <th scope="col">المخطط</th>
+          
         </tr></thead>
         <tbody>
           <tr data-id="u0" data-beds="2" data-price="499000" data-size="80.43" data-ppm="6204" tabindex="0" aria-selected="false">
@@ -465,7 +465,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,204 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u1" data-beds="3" data-price="899000" data-size="124.24" data-ppm="7236" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">51</span><span class="u-loc">مدخل 3، الطابق الثالث</span></th>
@@ -473,7 +473,7 @@
             <td data-label="المساحة" class="num">124 م²</td>
             <td data-label="السعر" class="u-price num">899,000 €</td>
             <td data-label="لكل م²" class="num">7,236 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u2" data-beds="2" data-price="795000" data-size="95.19" data-ppm="8352" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">68</span><span class="u-loc">مدخل 4، الطابق الثالث</span></th>
@@ -481,7 +481,7 @@
             <td data-label="المساحة" class="num">95 م²</td>
             <td data-label="السعر" class="u-price num">795,000 €</td>
             <td data-label="لكل م²" class="num">8,352 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u3" data-beds="2" data-price="749000" data-size="95.07" data-ppm="7878" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">69</span><span class="u-loc">مدخل 4، الطابق الثالث</span></th>
@@ -489,7 +489,7 @@
             <td data-label="المساحة" class="num">95 م²</td>
             <td data-label="السعر" class="u-price num">749,000 €</td>
             <td data-label="لكل م²" class="num">7,878 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u4" data-beds="2" data-price="750000" data-size="95.51" data-ppm="7853" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">70</span><span class="u-loc">مدخل 4، الطابق الثالث</span></th>
@@ -497,7 +497,7 @@
             <td data-label="المساحة" class="num">96 م²</td>
             <td data-label="السعر" class="u-price num">750,000 €</td>
             <td data-label="لكل م²" class="num">7,853 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u5" data-beds="1" data-price="595000" data-size="72.39" data-ppm="8219" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">89</span><span class="u-loc">مدخل 5، الطابق الثالث</span></th>
@@ -505,7 +505,7 @@
             <td data-label="المساحة" class="num">72 م²</td>
             <td data-label="السعر" class="u-price num">595,000 €</td>
             <td data-label="لكل م²" class="num">8,219 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u6" data-beds="2" data-price="798000" data-size="90.66" data-ppm="8802" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">90</span><span class="u-loc">مدخل 5، الطابق الثالث</span></th>
@@ -513,7 +513,7 @@
             <td data-label="المساحة" class="num">91 م²</td>
             <td data-label="السعر" class="u-price num">798,000 €</td>
             <td data-label="لكل م²" class="num">8,802 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u7" data-beds="2" data-price="740000" data-size="90.66" data-ppm="8162" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">91</span><span class="u-loc">مدخل 5، الطابق الثالث</span></th>
@@ -521,7 +521,7 @@
             <td data-label="المساحة" class="num">91 م²</td>
             <td data-label="السعر" class="u-price num">740,000 €</td>
             <td data-label="لكل م²" class="num">8,162 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u8" data-beds="2" data-price="825000" data-size="95.19" data-ppm="8667" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">92</span><span class="u-loc">مدخل 5، الطابق الثالث</span></th>
@@ -529,7 +529,7 @@
             <td data-label="المساحة" class="num">95 م²</td>
             <td data-label="السعر" class="u-price num">825,000 €</td>
             <td data-label="لكل م²" class="num">8,667 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u9" data-beds="2" data-price="499000" data-size="80.89" data-ppm="6169" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">101</span><span class="u-loc">مدخل 6-A، الطابق الثاني</span></th>
@@ -537,7 +537,7 @@
             <td data-label="المساحة" class="num">81 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,169 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u10" data-beds="3" data-price="995000" data-size="106.9" data-ppm="9308" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">105</span><span class="u-loc">مدخل 6-A، الطابق الثالث</span></th>
@@ -545,7 +545,7 @@
             <td data-label="المساحة" class="num">107 م²</td>
             <td data-label="السعر" class="u-price num">995,000 €</td>
             <td data-label="لكل م²" class="num">9,308 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u11" data-beds="2" data-price="695000" data-size="85.27" data-ppm="8151" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">106</span><span class="u-loc">مدخل 6-A، الطابق الثالث</span></th>
@@ -553,7 +553,7 @@
             <td data-label="المساحة" class="num">85 م²</td>
             <td data-label="السعر" class="u-price num">695,000 €</td>
             <td data-label="لكل م²" class="num">8,151 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u12" data-beds="2" data-price="499000" data-size="81.12" data-ppm="6151" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">111</span><span class="u-loc">مدخل 6-B، الطابق الأول</span></th>
@@ -561,7 +561,7 @@
             <td data-label="المساحة" class="num">81 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,151 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u13" data-beds="2" data-price="500000" data-size="80.89" data-ppm="6181" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">115</span><span class="u-loc">مدخل 6-B، الطابق الثاني</span></th>
@@ -569,7 +569,7 @@
             <td data-label="المساحة" class="num">81 م²</td>
             <td data-label="السعر" class="u-price num">500,000 €</td>
             <td data-label="لكل م²" class="num">6,181 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u14" data-beds="3" data-price="995000" data-size="121.35" data-ppm="8199" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">119</span><span class="u-loc">مدخل 6-B، الطابق الثالث</span></th>
@@ -577,7 +577,7 @@
             <td data-label="المساحة" class="num">121 م²</td>
             <td data-label="السعر" class="u-price num">995,000 €</td>
             <td data-label="لكل م²" class="num">8,199 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u15" data-beds="2" data-price="499000" data-size="80.43" data-ppm="6204" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">123</span><span class="u-loc">مدخل 7-A، الطابق الأرضي</span></th>
@@ -585,7 +585,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,204 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u16" data-beds="2" data-price="499000" data-size="81.31" data-ppm="6137" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">124</span><span class="u-loc">مدخل 7-A، الطابق الأرضي</span></th>
@@ -593,7 +593,7 @@
             <td data-label="المساحة" class="num">81 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,137 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u17" data-beds="2" data-price="499000" data-size="80.43" data-ppm="6204" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">140</span><span class="u-loc">مدخل 7-B، الطابق الأول</span></th>
@@ -601,7 +601,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,204 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u18" data-beds="2" data-price="500000" data-size="80.43" data-ppm="6217" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">145</span><span class="u-loc">مدخل 7-B، الطابق الثاني</span></th>
@@ -609,7 +609,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">500,000 €</td>
             <td data-label="لكل م²" class="num">6,217 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u19" data-beds="3" data-price="995000" data-size="126.46" data-ppm="7868" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">178</span><span class="u-loc">مدخل 9، الطابق الثالث</span></th>
@@ -617,7 +617,7 @@
             <td data-label="المساحة" class="num">126 م²</td>
             <td data-label="السعر" class="u-price num">995,000 €</td>
             <td data-label="لكل م²" class="num">7,868 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u20" data-beds="3" data-price="599000" data-size="100.94" data-ppm="5934" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">180</span><span class="u-loc">مدخل 10، الطابق الأرضي</span></th>
@@ -625,7 +625,7 @@
             <td data-label="المساحة" class="num">101 م²</td>
             <td data-label="السعر" class="u-price num">599,000 €</td>
             <td data-label="لكل م²" class="num">5,934 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u21" data-beds="2" data-price="499000" data-size="80.43" data-ppm="6204" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">181</span><span class="u-loc">مدخل 10، الطابق الأرضي</span></th>
@@ -633,7 +633,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,204 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u22" data-beds="2" data-price="499000" data-size="79.05" data-ppm="6312" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">182</span><span class="u-loc">مدخل 10، الطابق الأرضي</span></th>
@@ -641,7 +641,7 @@
             <td data-label="المساحة" class="num">79 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,312 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u23" data-beds="2" data-price="499000" data-size="80.43" data-ppm="6204" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">183</span><span class="u-loc">مدخل 10، الطابق الأرضي</span></th>
@@ -649,7 +649,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,204 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u24" data-beds="3" data-price="599000" data-size="99.94" data-ppm="5994" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">184</span><span class="u-loc">مدخل 10، الطابق الأرضي</span></th>
@@ -657,7 +657,7 @@
             <td data-label="المساحة" class="num">100 م²</td>
             <td data-label="السعر" class="u-price num">599,000 €</td>
             <td data-label="لكل م²" class="num">5,994 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u25" data-beds="2" data-price="499000" data-size="80.43" data-ppm="6204" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">186</span><span class="u-loc">مدخل 10، الطابق الأول</span></th>
@@ -665,7 +665,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,204 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u26" data-beds="2" data-price="499000" data-size="80.43" data-ppm="6204" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">188</span><span class="u-loc">مدخل 10، الطابق الأول</span></th>
@@ -673,7 +673,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,204 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u27" data-beds="3" data-price="549000" data-size="100.94" data-ppm="5439" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">190</span><span class="u-loc">مدخل 10، الطابق الثاني</span></th>
@@ -681,7 +681,7 @@
             <td data-label="المساحة" class="num">101 م²</td>
             <td data-label="السعر" class="u-price num">549,000 €</td>
             <td data-label="لكل م²" class="num">5,439 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u28" data-beds="2" data-price="825000" data-size="95.19" data-ppm="8667" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">195</span><span class="u-loc">مدخل 10، الطابق الثالث</span></th>
@@ -689,7 +689,7 @@
             <td data-label="المساحة" class="num">95 م²</td>
             <td data-label="السعر" class="u-price num">825,000 €</td>
             <td data-label="لكل م²" class="num">8,667 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u29" data-beds="2" data-price="799000" data-size="95.07" data-ppm="8404" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">196</span><span class="u-loc">مدخل 10، الطابق الثالث</span></th>
@@ -697,7 +697,7 @@
             <td data-label="المساحة" class="num">95 م²</td>
             <td data-label="السعر" class="u-price num">799,000 €</td>
             <td data-label="لكل م²" class="num">8,404 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u30" data-beds="2" data-price="798000" data-size="95.91" data-ppm="8320" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">197</span><span class="u-loc">مدخل 10، الطابق الثالث</span></th>
@@ -705,7 +705,7 @@
             <td data-label="المساحة" class="num">96 م²</td>
             <td data-label="السعر" class="u-price num">798,000 €</td>
             <td data-label="لكل م²" class="num">8,320 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u31" data-beds="2" data-price="550000" data-size="80.43" data-ppm="6838" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">201</span><span class="u-loc">مدخل 11، الطابق الأرضي</span></th>
@@ -713,7 +713,7 @@
             <td data-label="المساحة" class="num">80 م²</td>
             <td data-label="السعر" class="u-price num">550,000 €</td>
             <td data-label="لكل م²" class="num">6,838 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u32" data-beds="3" data-price="549000" data-size="99.94" data-ppm="5493" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">203</span><span class="u-loc">مدخل 11، الطابق الأول</span></th>
@@ -721,7 +721,7 @@
             <td data-label="المساحة" class="num">100 م²</td>
             <td data-label="السعر" class="u-price num">549,000 €</td>
             <td data-label="لكل م²" class="num">5,493 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u33" data-beds="2" data-price="499000" data-size="79.05" data-ppm="6312" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">205</span><span class="u-loc">مدخل 11، الطابق الأول</span></th>
@@ -729,7 +729,7 @@
             <td data-label="المساحة" class="num">79 م²</td>
             <td data-label="السعر" class="u-price num">499,000 €</td>
             <td data-label="لكل م²" class="num">6,312 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u34" data-beds="3" data-price="549000" data-size="100.94" data-ppm="5439" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">207</span><span class="u-loc">مدخل 11، الطابق الأول</span></th>
@@ -737,7 +737,7 @@
             <td data-label="المساحة" class="num">101 م²</td>
             <td data-label="السعر" class="u-price num">549,000 €</td>
             <td data-label="لكل م²" class="num">5,439 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u35" data-beds="3" data-price="549000" data-size="99.94" data-ppm="5493" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">208</span><span class="u-loc">مدخل 11، الطابق الثاني</span></th>
@@ -745,7 +745,7 @@
             <td data-label="المساحة" class="num">100 م²</td>
             <td data-label="السعر" class="u-price num">549,000 €</td>
             <td data-label="لكل م²" class="num">5,493 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u36" data-beds="3" data-price="995000" data-size="124.24" data-ppm="8009" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">213</span><span class="u-loc">مدخل 11، الطابق الثالث</span></th>
@@ -753,7 +753,7 @@
             <td data-label="المساحة" class="num">124 م²</td>
             <td data-label="السعر" class="u-price num">995,000 €</td>
             <td data-label="لكل م²" class="num">8,009 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
           <tr data-id="u37" data-beds="3" data-price="995000" data-size="124.24" data-ppm="8009" tabindex="0" aria-selected="false">
             <th scope="row"><span class="u-name">214</span><span class="u-loc">مدخل 11، الطابق الثالث</span></th>
@@ -761,7 +761,7 @@
             <td data-label="المساحة" class="num">124 م²</td>
             <td data-label="السعر" class="u-price num">995,000 €</td>
             <td data-label="لكل م²" class="num">8,009 €</td>
-            <td class="u-plan"><span class="u-na">–</span></td>
+            
           </tr>
         </tbody>
       </table>

@@ -403,6 +403,8 @@ export function renderV2Main(ctx) {
     ['faq', t('navInPage.faq', locale)]
   ].filter(Boolean);
 
+  // a project with no plan for any home loses the column: 87 rows of dashes read as a broken table
+  const anyPlan = units.some((u) => u.plan);
   const unitRows = units.map((u) => `
           <tr data-id="${u.id}" data-beds="${u.beds ?? ''}" data-price="${u.price ?? ''}" data-size="${u.size ?? ''}" data-ppm="${u.price && u.size ? Math.round(u.price / u.size) : ''}" tabindex="0" aria-selected="false"${u.thumb ? ` data-thumb="${esc(u.thumb)}"` : ''}>
             <th scope="row"><span class="u-name">${esc(u.ref)}</span><span class="u-loc">${esc(u.where)}</span></th>
@@ -410,7 +412,7 @@ export function renderV2Main(ctx) {
             <td data-label="${t('availability.size', locale)}" class="num">${esc(u.sizeLabel) || '<span class="u-na">–</span>'}</td>
             <td data-label="${t('availability.price', locale)}" class="u-price num">${esc(u.priceLabel)}</td>
             <td data-label="${esc(s('v2.perM2'))}" class="num">${u.price && u.size ? esc(eur(u.price / u.size)) : '<span class="u-na">–</span>'}</td>
-            <td class="u-plan">${u.plan ? `<a href="${esc(u.plan)}" target="_blank" rel="noopener" aria-label="${esc(t('availability.floorplanOf', locale, { reference: u.ref }))}">${u.thumb ? `<img src="${esc(u.thumb)}" alt="" width="64" height="45" loading="lazy" decoding="async" fetchpriority="low"><span class="u-plan-txt">${esc(s('v2.plan'))}</span>` : esc(s('v2.plan'))}</a>` : '<span class="u-na">–</span>'}</td>
+            ${anyPlan ? `<td class="u-plan">${u.plan ? `<a href="${esc(u.plan)}" target="_blank" rel="noopener" aria-label="${esc(t('availability.floorplanOf', locale, { reference: u.ref }))}">${u.thumb ? `<img src="${esc(u.thumb)}" alt="" width="64" height="45" loading="lazy" decoding="async" fetchpriority="low"><span class="u-plan-txt">${esc(s('v2.plan'))}</span>` : esc(s('v2.plan'))}</a>` : '<span class="u-na">–</span>'}</td>` : ''}
           </tr>`).join('');
 
   const bedKeys = [...new Set(units.map((u) => u.beds).filter((b) => b != null))].sort((a, b) => a - b);
@@ -532,7 +534,7 @@ export function renderV2Main(ctx) {
     ${scarcity}
     ${filter}
     ${units.length ? `<div class="units-wrap">
-      <table class="units" id="units">
+      <table class="units${anyPlan ? '' : ' no-plan'}" id="units">
         <caption class="sr">${esc(s('v2.tableCaption'))}</caption>
         <thead><tr>
           <th scope="col" data-sort="ref">${esc(s('v2.home'))}</th>
@@ -540,7 +542,7 @@ export function renderV2Main(ctx) {
           <th scope="col" data-sort="size">${t('availability.size', locale)}</th>
           <th scope="col" data-sort="price" aria-sort="ascending">${t('availability.price', locale)}</th>
           <th scope="col" data-sort="ppm">${esc(s('v2.perM2'))}</th>
-          <th scope="col">${esc(s('v2.plan'))}</th>
+          ${anyPlan ? `<th scope="col">${esc(s('v2.plan'))}</th>` : ''}
         </tr></thead>
         <tbody>${unitRows}
         </tbody>
