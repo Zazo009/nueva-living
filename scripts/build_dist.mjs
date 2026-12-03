@@ -2314,6 +2314,12 @@ fs.writeFileSync(
 // asked for a file that did not exist and got the 71 KB custom 404 back.
 fs.copyFileSync(path.join(root, 'assets/liora/favicon.ico'), path.join(dist, 'favicon.ico'));
 
+// OpenAI's plugin directory proves we own the MCP's domain by fetching this token from the
+// origin root (platform.openai.com > Plugins > Nueva Living > MCPs > Domain verification).
+// The token is not a secret: it only says that this domain belongs to that OpenAI organisation.
+fs.mkdirSync(path.join(dist, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(dist, '.well-known/openai-apps-challenge'), 'jONrIUQIT9tkvhyZrIAwxIHkXw6mdFhYjixlJ49HWpI');
+
 // Assistants and answer engines: explicit robots groups, llms.txt / llms-full.txt from
 // the public catalogue and each project's public description, and the IndexNow key file.
 {
