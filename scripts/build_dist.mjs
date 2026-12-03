@@ -2003,8 +2003,19 @@ function localiseGalleryChrome(html, locale) {
   fs.writeFileSync(target, optimizeHtml(productionHtml));
 }
 
+// Projects taken offline for now, at the owner's request, and kept for republishing: the record
+// lives in content/unpublished/<slug>/, its images stay in assets/liora/projects/<slug>/ but are
+// not shipped, and its pages answer a temporary redirect (302) rather than 410. To republish,
+// move the folder back to content/liora-projects/ and put the slug back in its area's
+// featuredProjects; the redirects and the asset exclusion then drop away on their own.
+const UNPUBLISHED = fs.existsSync(path.join(root, 'content/unpublished'))
+  ? fs.readdirSync(path.join(root, 'content/unpublished')).filter((s) => fs.existsSync(path.join(root, 'content/unpublished', s, 'project.json')))
+  : [];
+const UNPUBLISHED_ASSETS = new Set(UNPUBLISHED.map((s) => path.join(root, 'assets/liora/projects', s)));
+
 function copyDirectory(source, target) {
   if (!fs.existsSync(source)) return;
+  if (UNPUBLISHED_ASSETS.has(path.resolve(source))) return;
 
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
     if (entry.name === '.DS_Store') continue;
@@ -2643,8 +2654,13 @@ const functionRedirects = [
   // follow a redirect with the body intact.
   '/mcp /.netlify/functions/nueva-mcp 200!',
 ];
+// Unpublished for now (see UNPUBLISHED): a temporary redirect to the developments page in the
+// same language, so search engines keep the address for when it comes back.
+const unpublishedRedirects = UNPUBLISHED.flatMap((slug) => ['', ...nonDefaultLocales.map((l) => `/${l.urlPrefix}`)]
+  .flatMap((pre) => [`${pre}/property-${slug}.html ${pre}/developments.html 302`, `${pre}/property-${slug} ${pre}/developments.html 302`]));
 fs.writeFileSync(path.join(dist, '_redirects'),
   `${functionRedirects.join('\n')}\n`
+  + (unpublishedRedirects.length ? `${unpublishedRedirects.join('\n')}\n` : '')
   + `${legacyRedirects.join('\n')}\n${legacyExtensionless.join('\n')}\n${extensionlessRedirects.join('\n')}\n`
   + `${locale404Redirects.join('\n')}\n/* /404.html 404\n`);
 
