@@ -759,6 +759,13 @@
       const style = getComputedStyle(bar);
       if (style.position === 'fixed' && style.display !== 'none' && style.visibility !== 'hidden') lift = bar.getBoundingClientRect().height;
     }
+    // At the very bottom of the page the launcher sat on the footer's last row, over "Cookie
+    // settings" and the legal links. While that row is on screen, rise above it.
+    const legal = document.querySelector('footer.nf .nf-bottom');
+    if (legal) {
+      const top = legal.getBoundingClientRect().top;
+      if (top < window.innerHeight) lift = Math.max(lift, window.innerHeight - top);
+    }
     root.style.setProperty('--solea-lift', `${Math.round(lift)}px`);
   }
 
@@ -815,6 +822,12 @@
     tuckOnScroll();
     liftAboveBars();
     window.addEventListener('resize', liftAboveBars, { passive: true });
+    let liftQueued = false;
+    window.addEventListener('scroll', () => {
+      if (liftQueued) return;
+      liftQueued = true;
+      requestAnimationFrame(() => { liftQueued = false; liftAboveBars(); });
+    }, { passive: true });
     const v2bar = document.getElementById('v2-actionbar');
     if (v2bar && 'MutationObserver' in window) new MutationObserver(liftAboveBars).observe(v2bar, { attributes: true, attributeFilter: ['class'] });
     // Anything on the site can open the chat: a link or button with data-solea-open.
