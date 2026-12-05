@@ -177,16 +177,16 @@ export const FOOTER_PAGE_ENTRIES_GROUP_F = [
   // older English text while the English page had already moved on to a
   // fuller one via build_dist pageMeta.
   {
-    find: `Meet Sasan Raftari and Sami Altun. Nueva Living works with 40+ developers across Marbella, Estepona and the Costa del Sol on new-build and off-plan homes.`,
-    es: `Conozca a Sasan Raftari y Sami Altun. Nueva Living trabaja con más de 40 promotoras en Marbella, Estepona y la Costa del Sol en obra nueva y sobre plano.`,
-    fr: `Rencontrez Sasan Raftari et Sami Altun. Nueva Living travaille avec plus de 40 promoteurs à Marbella, Estepona et sur la Costa del Sol, en neuf et sur plan.`,
-    de: `Lernen Sie Sasan Raftari und Sami Altun kennen. Nueva Living arbeitet mit über 40 Bauträgern in Marbella, Estepona und an der Costa del Sol.`,
-    ru: `Познакомьтесь с Sasan Raftari и Sami Altun. Nueva Living работает с более чем 40 застройщиками в Марбелье, Эстепоне и на Коста-дель-Соль.`,
-    ar: `تعرّف على Sasan Raftari وSami Altun. تعمل Nueva Living مع أكثر من 40 مطوّراً في ماربيا وإستيبونا وكوستا ديل سول في العقارات الجديدة وعلى المخطط.`,
-    nl: `Maak kennis met Sasan Raftari en Sami Altun. Nueva Living werkt met 40+ ontwikkelaars in Marbella, Estepona en aan de Costa del Sol.`,
-    pl: `Poznaj Sasana Raftariego i Samiego Altuna. Nueva Living współpracuje z ponad 40 deweloperami w Marbelli, Esteponie i na Costa del Sol.`,
-    sv: `Möt Sasan Raftari och Sami Altun. Nueva Living arbetar med 40+ exploatörer i Marbella, Estepona och längs Costa del Sol med nyproduktion.`,
-    no: `Møt Sasan Raftari og Sami Altun. Nueva Living samarbeider med over 40 utbyggere i Marbella, Estepona og langs Costa del Sol.`,
+    find: `Meet Sasan Raftari, founder of Nueva Living. We work with 40+ developers across Marbella, Estepona and the Costa del Sol on new-build and off-plan homes.`,
+    es: `Conozca a Sasan Raftari, fundador de Nueva Living. Trabajamos con más de 40 promotoras en Marbella, Estepona y la Costa del Sol en obra nueva y sobre plano.`,
+    fr: `Rencontrez Sasan Raftari, fondateur de Nueva Living. Nous travaillons avec plus de 40 promoteurs à Marbella, Estepona et sur la Costa del Sol, en neuf et sur plan.`,
+    de: `Lernen Sie Sasan Raftari kennen, den Gründer von Nueva Living. Wir arbeiten mit über 40 Bauträgern in Marbella, Estepona und an der Costa del Sol.`,
+    ru: `Познакомьтесь с Sasan Raftari, основателем Nueva Living. Мы работаем с более чем 40 застройщиками в Марбелье, Эстепоне и на Коста-дель-Соль.`,
+    ar: `تعرّف على Sasan Raftari، مؤسس Nueva Living. نعمل مع أكثر من 40 مطوّراً في ماربيا وإستيبونا وكوستا ديل سول في العقارات الجديدة وعلى المخطط.`,
+    nl: `Maak kennis met Sasan Raftari, oprichter van Nueva Living. Wij werken met 40+ ontwikkelaars in Marbella, Estepona en aan de Costa del Sol.`,
+    pl: `Poznaj Sasana Raftariego, założyciela Nueva Living. Współpracujemy z ponad 40 deweloperami w Marbelli, Esteponie i na Costa del Sol.`,
+    sv: `Möt Sasan Raftari, grundare av Nueva Living. Vi arbetar med 40+ exploatörer i Marbella, Estepona och längs Costa del Sol med nyproduktion.`,
+    no: `Møt Sasan Raftari, grunnlegger av Nueva Living. Vi samarbeider med over 40 utbyggere i Marbella, Estepona og langs Costa del Sol.`,
   },
   {
     find: `Independent help comparing Costa del Sol developers, contracts, payment schedules and bank guarantees before you reserve an off-plan home.`,

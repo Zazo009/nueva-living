@@ -428,7 +428,7 @@ const basePageMeta = {
   },
   'about.html': {
     title: 'About Nueva Living | New-Build Specialists in Marbella',
-    description: 'Meet Sasan Raftari and Sami Altun. Nueva Living works with 40+ developers across Marbella, Estepona and the Costa del Sol on new-build and off-plan homes.',
+    description: 'Meet Sasan Raftari, founder of Nueva Living. We work with 40+ developers across Marbella, Estepona and the Costa del Sol on new-build and off-plan homes.',
     path: '/about.html',
     type: 'website',
     // Person schema is added here rather than in build_footer_pages so it

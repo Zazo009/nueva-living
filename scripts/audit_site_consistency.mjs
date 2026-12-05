@@ -361,11 +361,11 @@ for (const name of fs.readdirSync(path.join(dist, 'assets', 'liora')).filter((f)
   }
 }
 
-// Structured data now uses @id so the company and the two founders are one
+// Structured data now uses @id so the company and its founder are one
 // entity across the site rather than a fresh node minted per page. That only
 // works if a reference resolves: the about page referenced the Organization by
 // @id while the Organization node itself lived only on the homepage, leaving
-// the one fact that page exists to assert -- who these people work for --
+// the one fact that page exists to assert -- who this person works for --
 // hanging on a parser's willingness to go looking. Every {"@id": ...}
 // reference must have a node defining that id on the same page.
 let schemaRefsChecked = 0;
@@ -828,7 +828,7 @@ const ATTR_ALLOWED = /Nueva Living|Costa del Sol|you@email\.com|^\+34|WhatsApp|I
 let localeAttributesChecked = 0;
 
 {
-  const properNouns = new Set(['Sasan Raftari', 'Sami Altun']);
+  const properNouns = new Set(['Sasan Raftari']);
   for (const file of everyHtmlFile(dist)) {
     const relative = path.relative(dist, file);
     if (!/^[a-z]{2}\//.test(relative)) continue;
@@ -4348,7 +4348,7 @@ let sharedFragmentsChecked = 0;
       properNouns.add(project.hero?.location);
     }
   }
-  const KEEP = /^(IVA|AJD|ITP|NIE|LOE|Nueva Living|Costa del Sol|Sasan Raftari|Sami Altun|aval|seguro|tasaci|basura)/;
+  const KEEP = /^(IVA|AJD|ITP|NIE|LOE|Nueva Living|Costa del Sol|Sasan Raftari|aval|seguro|tasaci|basura)/;
   // Numbers, measurements, price bands and bare HTML entities carry no language.
   const NUMERIC = /^(?:[\d\s%€.,·\/–—&;a-z-]+|&#\d+;|[\d\s,.]+[–-][\d\s,.]+\s*m²|[\d\s,.]+\s*m²|&euro;[\d,]+\+?|Phase \d+|€[\d,.\s]+\s*\/\s*m²)$/;
   const textNodes = (file) => {
@@ -4397,7 +4397,7 @@ let titleCaseChecked = 0;
 // else, so this read as machine output in exactly the languages the site is
 // trying to sound native in. German is exempt: it capitalises every noun.
 {
-  const PROPER = /^(Nueva|Living|Costa|del|Sol|Marbell[a-zę]*|Estepon\S*|Elvir\S*|Cancelada|New|Golden|Mile|Signature|Iconic|Sky|Villa|Park|West|East|Oost|Oeste|Ouest|Est|Vest|V[aä]st|Wschód|Zachód|Benah[aá]v[ií]s|M[aá]laga|Andaluc[ií]a|Andalousie|Mijas|Fuengirol[aęy]*|Ban[uú]s|Puerto|Golf|Valley|Sotogrande|Casares|Benalm[aá]den[aeę]*|Torremolinos|San|Pedro|Alc[aá]ntara|Guadalmina|Guadaiza|Espa[nñ]a|Espagne|Spanje|Pa[ií]ses|Bajos|Pays-Bas|Nederl\S*|Holand\S*|[ÁA]msterdam\S*|Suecia|Su[eè]de|Zweden|Szwecj\S*|Sverige|Stockholm|Sztokholm\S*|Estocolmo|Noruega|Norv[eè]ge|Noorwegen|Norwegi\S*|Norge|Oslo|Spani\w*|Hiszpani\w*|Andaluz\w*|Andalusi\w*|Andalousie|Sasan[a]?|Raftari(ego)?|Sami(ego)?|Altun[a]?|IVA|AJD|ITP|NIE|LOE|Ley|ChatGPT|Claude)$/;
+  const PROPER = /^(Nueva|Living|Costa|del|Sol|Marbell[a-zę]*|Estepon\S*|Elvir\S*|Cancelada|New|Golden|Mile|Signature|Iconic|Sky|Villa|Park|West|East|Oost|Oeste|Ouest|Est|Vest|V[aä]st|Wschód|Zachód|Benah[aá]v[ií]s|M[aá]laga|Andaluc[ií]a|Andalousie|Mijas|Fuengirol[aęy]*|Ban[uú]s|Puerto|Golf|Valley|Sotogrande|Casares|Benalm[aá]den[aeę]*|Torremolinos|San|Pedro|Alc[aá]ntara|Guadalmina|Guadaiza|Espa[nñ]a|Espagne|Spanje|Pa[ií]ses|Bajos|Pays-Bas|Nederl\S*|Holand\S*|[ÁA]msterdam\S*|Suecia|Su[eè]de|Zweden|Szwecj\S*|Sverige|Stockholm|Sztokholm\S*|Estocolmo|Noruega|Norv[eè]ge|Noorwegen|Norwegi\S*|Norge|Oslo|Spani\w*|Hiszpani\w*|Andaluz\w*|Andalusi\w*|Andalousie|Sasan[a]?|Raftari(ego)?|IVA|AJD|ITP|NIE|LOE|Ley|ChatGPT|Claude)$/;
   const CASED = ['es', 'fr', 'nl', 'pl', 'sv', 'no'];
   const offenders = [];
   // Only entries whose English source is itself Title Case -- a heading or a
@@ -4640,7 +4640,7 @@ let descriptionRatiosChecked = 0;
 // A translated description must carry the same substance as the English.
 //
 // About, advisory and contact each had a full English description --
-// "Meet Sasan Raftari and Sami Altun... 40+ developers", "usually within one
+// "Meet Sasan Raftari... 40+ developers", "usually within one
 // working day", "contracts, payment schedules and bank guarantees" -- and a
 // generic one-liner in all nine languages, roughly half the length, with
 // every specific dropped. Nothing was untranslated, so no check for English

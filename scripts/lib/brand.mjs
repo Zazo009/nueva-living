@@ -154,15 +154,15 @@ export function organizationSchema(siteUrl, extra = {}) {
   return realEstateAgentSchema(siteUrl, extra);
 }
 
-// The two founders, for Person schema on /about. Every field here is stated
+// The founder, for Person schema on /about. Every field here is stated
 // on that page in visible copy -- name, role, email and phone -- so the
 // structured data asserts nothing the page does not already say. That is the
 // point of it: the audit found the site does not rank for its own brand
 // name, with two similarly named firms occupying the space, and named people
 // tied to the organisation are one of the signals that separates one entity
 // from another.
-// `slug` gives each founder a stable @id on /about.html, so every page that
-// names them points at one entity instead of minting a fresh Person each
+// `slug` gives the founder a stable @id on /about.html, so every page that
+// names him points at one entity instead of minting a fresh Person each
 // time. Google treats repeated un-@id'd Person blocks as separate people,
 // which splits exactly the reputation signal these are here to build.
 //
@@ -190,20 +190,6 @@ export const FOUNDERS = [
       'Off-plan purchase process',
       'Ecommerce and digital product management',
       'Property search technology'
-    ],
-    sameAs: []
-  },
-  {
-    slug: 'sami-altun',
-    name: 'Sami Altun',
-    jobTitle: 'Co-Founder',
-    email: 'sami@nuevaliving.com',
-    telephone: '+34645446624',
-    photo: 'assets/liora/team/sami-altun-co-founder.jpg',
-    knowsAbout: [
-      'New-build property on the Costa del Sol',
-      'Business development',
-      'Property investment appraisal'
     ],
     sameAs: []
   }
@@ -266,8 +252,8 @@ export function webSiteSchema(siteUrl) {
 // Founder references for a page that also carries the Person nodes.
 //
 // Attaching these to every organisation node dangled the reference on every
-// page that does not define the people -- the guides reference an author, not
-// both founders -- and the audit is right to fail that: a parser reaching a
+// page that does not define the person -- the guides reference an author, not
+// the founder node -- and the audit is right to fail that: a parser reaching a
 // bare @id has to go and find the node somewhere else to learn anything.
 // Pass this into organizationSchema's `extra` on /about, where the Person
 // nodes sit beside it.
