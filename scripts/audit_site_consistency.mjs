@@ -2891,6 +2891,7 @@ let blockingCssChecked = 0;
         const BLOCKING_BY_DESIGN = ['liora-pages.css', 'liora-property.css',
           'nueva-location-map.css', 'liora-rtl.css', 'liora-compare.css', 'nueva-signature.css',
           'nueva-majolica.css', 'nueva-tyrian.css', 'nueva-versace.css', 'nueva-bentley.css',
+          'nueva-marea.css', 'nueva-tierraviva.css',
           'nueva-property-v2.css'];
         const name = href.split('?')[0].split('/').pop();
         if (name && !BLOCKING_BY_DESIGN.includes(name)) {

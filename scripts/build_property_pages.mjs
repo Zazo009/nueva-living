@@ -41,7 +41,9 @@ import { hasLiveLocationMap, renderLocationCard, leafletHead } from './lib/locat
 import { renderSignatureMain } from './lib/signature_page.mjs';
 import { renderMajolicaMain } from './lib/signature_majolica.mjs';
 import { renderTyrianMain } from './lib/signature_tyrian.mjs';
+import { renderMareaMain } from './lib/signature_marea.mjs';
 import { renderVersaceMain } from './lib/signature_versace.mjs';
+import { renderTierraVivaMain } from './lib/signature_tierraviva.mjs';
 import { renderBentleyMain } from './lib/signature_bentley.mjs';
 import { renderV2Main, buildV2Stylesheet, assertV2Strings, v2Faqs } from './lib/property_v2.mjs';
 
@@ -73,8 +75,12 @@ const majolicaCssVersion = fileVersion('assets/liora/nueva-majolica.css');
 const majolicaJsVersion = fileVersion('assets/liora/nueva-majolica.js');
 const tyrianCssVersion = fileVersion('assets/liora/nueva-tyrian.css');
 const tyrianJsVersion = fileVersion('assets/liora/nueva-tyrian.js');
+const mareaCssVersion = fileVersion('assets/liora/nueva-marea.css');
+const mareaJsVersion = fileVersion('assets/liora/nueva-marea.js');
 const versaceCssVersion = fileVersion('assets/liora/nueva-versace.css');
 const versaceJsVersion = fileVersion('assets/liora/nueva-versace.js');
+const tierravivaCssVersion = fileVersion('assets/liora/nueva-tierraviva.css');
+const tierravivaJsVersion = fileVersion('assets/liora/nueva-tierraviva.js');
 const bentleyCssVersion = fileVersion('assets/liora/nueva-bentley.css');
 const bentleyJsVersion = fileVersion('assets/liora/nueva-bentley.js');
 const propertyCssVersion = fileVersion('assets/liora/liora-property.css');
@@ -2159,7 +2165,9 @@ function renderProject(sourceProject, locale = DEFAULT_LOCALE) {
   const isMajolica = isSignature && sourceProject.signature?.layout === 'majolica';
   // ...and a third, aubergine and sand, for Tyrian.
   const isTyrian = isSignature && sourceProject.signature?.layout === 'tyrian';
+  const isMarea = isSignature && sourceProject.signature?.layout === 'marea';
   const isVersace = isSignature && sourceProject.signature?.layout === 'versace';
+  const isTierraViva = isSignature && sourceProject.signature?.layout === 'tierraviva';
   const isBentley = isSignature && sourceProject.signature?.layout === 'bentley';
   const isV2 = !isSignature;
   const heroImage = image(project, 'hero');
@@ -2322,7 +2330,20 @@ function renderProject(sourceProject, locale = DEFAULT_LOCALE) {
     ? (locale === DEFAULT_LOCALE ? project.canonical : project.canonical.replace('nuevaliving.com/', `nuevaliving.com/${localeMetaInfo.urlPrefix}/`))
     : '';
 
-  const signatureMain = isBentley
+  const signatureMain = isMarea
+    ? renderMareaMain({
+      project,
+      sourceProject,
+      locale,
+      faqs,
+      projectMedia,
+      helpers: {
+        esc, t, pictureTag, actionLink, ghostAction,
+        whatsappHref, renderLocationCard, renderEnquiryForm, liveLocationMap,
+        floorplanThumb, responsiveThumb
+      }
+    })
+    : isBentley
     ? renderBentleyMain({
       project,
       sourceProject,
@@ -2338,6 +2359,20 @@ function renderProject(sourceProject, locale = DEFAULT_LOCALE) {
     })
     : isVersace
     ? renderVersaceMain({
+      project,
+      sourceProject,
+      locale,
+      faqs,
+      projectMedia,
+      helpers: {
+        esc, t, pictureTag, actionLink, ghostAction,
+        whatsappHref, renderLocationCard, renderEnquiryForm, liveLocationMap,
+        floorplanThumb, responsiveThumb,
+        localizedUnitFloor, localizedUnitBedrooms, localizedUnitPrice, localizedUnitSize
+      }
+    })
+    : isTierraViva
+    ? renderTierraVivaMain({
       project,
       sourceProject,
       locale,
@@ -2714,12 +2749,18 @@ ${fontPreloadBlock(p, locale)}
   <link rel="stylesheet" href="${p}assets/liora/nueva-location-map.css?v=${locationMapCssVersion}">
 ${leafletHead()}
   <script src="${p}assets/liora/nueva-location-map.js?v=${locationMapJsVersion}" defer></script>` : ''}
-  <script src="${p}assets/liora/liora-property.js?v=${propertyJsVersion}" defer></script>${isBentley ? `
+  <script src="${p}assets/liora/liora-property.js?v=${propertyJsVersion}" defer></script>${isMarea ? `
+  <link rel="preload" href="${p}assets/fonts/google/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${p}assets/liora/nueva-marea.css?v=${mareaCssVersion}">
+  <script src="${p}assets/liora/nueva-marea.js?v=${mareaJsVersion}" defer></script>` : isBentley ? `
   <link rel="stylesheet" href="${p}assets/liora/nueva-bentley.css?v=${bentleyCssVersion}">
   <script src="${p}assets/liora/nueva-bentley.js?v=${bentleyJsVersion}" defer></script>` : isVersace ? `
   <link rel="preload" href="${p}assets/fonts/google/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${p}assets/liora/nueva-versace.css?v=${versaceCssVersion}">
-  <script src="${p}assets/liora/nueva-versace.js?v=${versaceJsVersion}" defer></script>` : isTyrian ? `
+  <script src="${p}assets/liora/nueva-versace.js?v=${versaceJsVersion}" defer></script>` : isTierraViva ? `
+  <link rel="preload" href="${p}assets/fonts/google/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${p}assets/liora/nueva-tierraviva.css?v=${tierravivaCssVersion}">
+  <script src="${p}assets/liora/nueva-tierraviva.js?v=${tierravivaJsVersion}" defer></script>` : isTyrian ? `
   <link rel="preload" href="${p}assets/fonts/google/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${p}assets/liora/nueva-tyrian.css?v=${tyrianCssVersion}">
   <script src="${p}assets/liora/nueva-tyrian.js?v=${tyrianJsVersion}" defer></script>` : isMajolica ? `
@@ -2748,7 +2789,7 @@ ${JSON.stringify(faqSchema, null, 2)}
 ${JSON.stringify(breadcrumbSchema(project, locale), null, 2)}
   </script>
 </head>
-<body${isV2 ? ' class="v2-page"' : isBentley ? ' class="bentley-page"' : isVersace ? ' class="versace-page"' : isTyrian ? ' class="tyrian-page"' : isMajolica ? ' class="majolica-page"' : isSignature ? ' class="signature-page"' : ''}
+<body${isV2 ? ' class="v2-page"' : isMarea ? ' class="marea-page"' : isBentley ? ' class="bentley-page"' : isTierraViva ? ' class="tierraviva-page"' : isVersace ? ' class="versace-page"' : isTyrian ? ' class="tyrian-page"' : isMajolica ? ' class="majolica-page"' : isSignature ? ' class="signature-page"' : ''}
   data-locale="${locale}"
   data-project-name="${esc(project.name)}"
   data-project-message="${esc(project.enquiry.message)}"
@@ -2757,7 +2798,7 @@ ${JSON.stringify(breadcrumbSchema(project, locale), null, 2)}
   ${nav(project, locale)}
   ${breadcrumb(project, locale)}
 
-  <main${isV2 ? ' class="v2"' : isBentley ? ' class="bentley-main"' : isVersace ? ' class="versace-main"' : isTyrian ? ' class="tyrian-main"' : isMajolica ? ' class="majolica-main"' : isSignature ? ' class="signature-main"' : ''}>
+  <main${isV2 ? ' class="v2"' : isMarea ? ' class="marea-main"' : isBentley ? ' class="bentley-main"' : isTierraViva ? ' class="tierraviva-main"' : isVersace ? ' class="versace-main"' : isTyrian ? ' class="tyrian-main"' : isMajolica ? ' class="majolica-main"' : isSignature ? ' class="signature-main"' : ''}>
 ${isSignature || isV2 ? signatureMain : standardMain}
   </main>
 
