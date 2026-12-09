@@ -329,7 +329,7 @@ export const FOOTER_PAGE_ENTRIES_GROUP_E = [
     pl: 'Koszty zakupu nowej nieruchomości w Andaluzji', sv: 'Köpkostnader för nyproduktion i Andalusien',
     no: 'Kjøpskostnader for nybygg i Andalusia'
   },
-  { find: 'Buying a New-Build in Andalucia: Taxes and Costs (2026)', es: 'Impuestos y gastos de obra nueva en Andalucía', fr: 'Frais d’achat dans le neuf en Andalousie', de: 'Kaufnebenkosten beim Neubau in Andalusien', ru: 'Налоги и расходы: новостройка в Андалусии', ar: 'الضرائب وتكاليف شراء عقار جديد في الأندلس', nl: 'Kosten en belastingen: nieuwbouw in Andalusië', pl: 'Koszty zakupu nowej nieruchomości w Andaluzji', sv: 'Kostnader vid köp av nyproduktion i Andalusien', no: 'Kostnader ved kjøp av nybygg i Andalusia' },
+  { find: 'Buying a New-Build in Andalucia: Taxes and Costs (2026)', es: 'Obra nueva en Andalucía: IVA 10% y AJD 1,2%', fr: 'Frais d’achat dans le neuf en Andalousie', de: 'Kaufnebenkosten beim Neubau in Andalusien', ru: 'Налоги и расходы: новостройка в Андалусии', ar: 'الضرائب وتكاليف شراء عقار جديد في الأندلس', nl: 'Kosten en belastingen: nieuwbouw in Andalusië', pl: 'Koszty zakupu nowej nieruchomości w Andaluzji', sv: 'Kostnader vid köp av nyproduktion i Andalusien', no: 'Kostnader ved kjøp av nybygg i Andalusia' },
   {
     find: 'Ask About a Specific Project',
     es: 'Consultar por una promoción concreta', fr: 'Poser une question sur un programme précis',
