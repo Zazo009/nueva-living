@@ -480,6 +480,8 @@
     }
 
     const { payload, trackingContext, metaEventId } = enrichForm(form);
+    const startedAt = performance.now();
+    const waited = () => Math.round(performance.now() - startedAt);
     form.dataset.submitting = 'true';
     setFormState(
       form,
@@ -494,7 +496,7 @@
         'success',
         form.dataset.successMessage || 'Thank you. Your enquiry has been received and we will contact you shortly.'
       );
-      track('form_submit_success', { ...trackingContext, event_id: metaEventId }, { conversion: true });
+      track('form_submit_success', { ...trackingContext, event_id: metaEventId, duration_ms: waited() }, { conversion: true });
       if (form.matches('[data-newsletter-form]')) {
         track('newsletter_signup_success', trackingContext);
       }
@@ -506,6 +508,7 @@
       );
       track('form_submit_error', {
         ...trackingContext,
+        duration_ms: waited(),
         error: clean(error?.message)
       });
     } finally {

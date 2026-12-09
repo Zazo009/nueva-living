@@ -146,6 +146,12 @@ re-runs the builders and fails on any difference; `build_dist.mjs` runs `verify_
 `check_capi_payload.mjs` drives the CRM event handler with the network stubbed and checks
 the bytes Meta would receive, because the Conversions API answers 200 to a malformed event.
 
+**Forms are tested in a real browser**, outside the chain because Netlify has no Chrome:
+`node tools/forms/test_forms.mjs` (once: `cd tools/forms && npm install`) fills and submits every
+enquiry, newsletter and ambassador form on every built page in all ten languages, with the endpoints
+answered locally so nothing reaches the CRM. Run it after any change to a form, its scripts or the
+pages that carry one, and before pushing; it exits 1 on a form that does not reach the success message.
+
 They catch **disagreement**, not falsehood. A failure is almost always one value in two
 places with one of them updated. Fix the data, not the guard.
 

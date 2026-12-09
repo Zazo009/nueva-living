@@ -1,6 +1,7 @@
 const { hashedUserData, sendMetaEvent } = require('./lib/meta-capi');
 const { spamReason } = require('./lib/lead-spam');
 
+const LEAD_META_TIMEOUT_MS = 1000;
 const DEFAULT_CRM_WEBHOOK_URL = 'https://marbella-crm.vercel.app/api/webhook/liora';
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://nuevaliving.com',
@@ -272,6 +273,9 @@ async function sendMetaConversion(lead, event) {
   }
 
   await sendMetaEvent({
+    // The visitor is waiting on this request, and the browser pixel sends the same
+    // Lead with the same event id, so a slow Meta costs at most a second here.
+    timeoutMs: LEAD_META_TIMEOUT_MS,
     token,
     datasetId,
     eventName: 'Lead',
@@ -347,6 +351,8 @@ exports.handler = async (event) => {
     return response(422, { ok: false, error: 'First name, last name and email are required' }, origin);
   }
 
+  // How long the visitor waits, split by where the time goes, in the function log for every lead.
+  const startedAt = Date.now();
   try {
     const crmResponse = await fetch(crmWebhookUrl, {
       method: 'POST',
@@ -361,6 +367,7 @@ exports.handler = async (event) => {
       const upstreamMessage = cleanString(await crmResponse.text()).slice(0, 300);
       console.error('CRM webhook rejected lead', {
         status: crmResponse.status,
+        crm_ms: Date.now() - startedAt,
         response: upstreamMessage || 'No response body',
       });
       return response(502, { ok: false, error: 'CRM webhook rejected the lead' }, origin);
@@ -373,11 +380,13 @@ exports.handler = async (event) => {
       // A successful CRM response may not include a JSON body.
     }
 
+    const crmMs = Date.now() - startedAt;
     await sendMetaConversion(lead, event);
+    console.log('Lead accepted', { crm_ms: crmMs, meta_ms: Date.now() - startedAt - crmMs, source_page: sourcePath(lead, event) });
 
     return successResponse(crmResult, origin, browserFormSubmission, refererLocalePrefix(event));
   } catch (error) {
-    console.error('CRM webhook request failed', { message: error.message || 'Unknown error' });
+    console.error('CRM webhook request failed', { message: error.message || 'Unknown error', crm_ms: Date.now() - startedAt });
     return response(502, { ok: false, error: 'CRM webhook request failed' }, origin);
   }
 };

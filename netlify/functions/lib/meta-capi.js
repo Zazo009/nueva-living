@@ -80,7 +80,7 @@ function serialize(event, token) {
 // request that triggered it -- a lead is worth more than its measurement.
 async function sendMetaEvent({
   token, datasetId, eventName, eventId, eventTime, sourceUrl,
-  actionSource = 'website', userData = {}, customData, label = 'Meta CAPI',
+  actionSource = 'website', userData = {}, customData, label = 'Meta CAPI', timeoutMs = TIMEOUT_MS,
 }) {
   if (!token || !datasetId || !eventName) return { sent: false, reason: 'not configured' };
   if (!Object.keys(userData).length) return { sent: false, reason: 'no matchable user data' };
@@ -96,7 +96,7 @@ async function sendMetaEvent({
   if (customData && Object.keys(customData).length) event.custom_data = customData;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`https://graph.facebook.com/${API_VERSION}/${datasetId}/events`, {
       method: 'POST',
