@@ -86,6 +86,27 @@ export function renderMareaMain({ project, sourceProject, locale, faqs, projectM
           </details>`;
   };
 
+  // ---- The developer's film, when the project has one ------------------------------
+  const film = project.media?.video;
+  const filmSection = film?.desktopSrc && s.film ? `
+    <section class="ma-section ma-film" id="film">
+      <div class="ma-wrap">
+        <div class="ma-head">
+          <p class="ma-kicker" data-ma-in>${esc(s.film.kicker || '')}</p>
+          <h2 data-ma-in>${s.film.headlineHtml || ''}</h2>
+          ${s.film.copy ? `<p data-ma-in>${esc(s.film.copy)}</p>` : ''}
+        </div>
+        <figure class="ma-film-frame" data-ma-in>
+          <video controls playsinline preload="none" poster="${esc(film.poster || '')}" aria-label="${esc(film.alt || film.title || '')}">
+            ${film.mobileSrc ? `<source src="${esc(film.mobileSrc)}" type="video/mp4" media="(max-width: 700px)">` : ''}
+            <source src="${esc(film.desktopSrc)}" type="video/mp4">
+          </video>
+          <figcaption><strong>${esc(film.title || '')}</strong><span>${esc(film.caption || '')}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+` : '';
+
   const panels = (project.lifestyle?.panels || []).map(([title, text], index) => `<li data-ma-in><i aria-hidden="true">${index + 1}</i><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('');
   const distances = (project.location?.distances || []).map(([label, value]) => `<li><span>${esc(label)}</span><strong>${esc(value)}</strong></li>`).join('');
 
@@ -127,6 +148,7 @@ export function renderMareaMain({ project, sourceProject, locale, faqs, projectM
       <p class="ma-wrap ma-note">${esc(s.views?.note || '')}</p>
     </section>
 
+${filmSection}
     <section class="ma-section ma-interiors" id="interiors">
       <div class="ma-wrap">
         ${head(1, s.interiors?.headlineHtml || '', s.interiors?.copy)}

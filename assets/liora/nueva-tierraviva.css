@@ -235,3 +235,11 @@ html[dir="rtl"] .tierraviva-main .tv-lot-ref { text-align: right; }
 @media (prefers-reduced-motion: reduce) {
   .tv-js [data-tv-in], .tv-stone, .tv-stone-img, .tv-map-plan i { transition: none; }
 }
+
+/* The developer's film: a black screen behind a yellow cut edge. */
+.tv-film { background: var(--tv-coal); }
+.tv-film-frame { position: relative; margin: clamp(32px, 4vw, 56px) 0 0; }
+.tv-film-frame::before { content: ""; position: absolute; inset-block-start: -10px; inset-inline-start: 0; inline-size: 120px; block-size: 4px; background: var(--tv-yellow); clip-path: var(--tv-cut); }
+.tv-film-frame video { display: block; inline-size: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--tv-line); }
+.tv-film-frame figcaption { display: grid; gap: 6px; margin-block-start: 18px; max-inline-size: 86ch; font: 400 13.5px/1.7 var(--tv-font); color: var(--tv-soft); }
+.tv-film-frame figcaption strong { font-weight: 700; letter-spacing: 0.04em; color: var(--tv-white); }

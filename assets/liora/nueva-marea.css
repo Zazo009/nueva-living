@@ -220,3 +220,10 @@ html[dir="rtl"] .marea-page .marea-main h2, html[dir="rtl"] .marea-page .ma-gall
   .ma-home dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   .ma-trio { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The developer's film: a framed screen on the shell ground, its caption beneath. */
+.ma-film { background: var(--ma-shell); }
+.ma-film-frame { margin: clamp(32px, 4vw, 56px) 0 0; }
+.ma-film-frame video { display: block; inline-size: 100%; aspect-ratio: 16 / 9; background: var(--ma-ink); border-radius: 4px; box-shadow: 0 28px 60px -34px rgba(39, 52, 123, 0.55); }
+.ma-film-frame figcaption { display: grid; gap: 6px; margin-block-start: 18px; max-inline-size: 86ch; font: 400 14px/1.65 var(--ma-font); color: var(--ma-text); }
+.ma-film-frame figcaption strong { font-weight: 500; color: var(--ma-ink); }

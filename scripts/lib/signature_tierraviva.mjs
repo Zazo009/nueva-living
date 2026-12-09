@@ -48,6 +48,23 @@ export function renderTierraVivaMain({ project, locale, faqs, projectMedia, help
         </header>`;
   const pairs = (list) => list.map(([value, label]) => `<li><strong>${esc(value)}</strong><span>${esc(label)}</span></li>`).join('');
 
+  // ---- The developer's film, when the project has one ------------------------------
+  const film = project.media?.video;
+  const filmSection = film?.desktopSrc && s.film ? `
+    <section class="tv-section tv-film" id="film">
+      <div class="tv-wrap">
+        ${head(s.film)}
+        <figure class="tv-film-frame" data-tv-in>
+          <video controls playsinline preload="none" poster="${esc(film.poster || '')}" aria-label="${esc(film.alt || film.title || '')}">
+            ${film.mobileSrc ? `<source src="${esc(film.mobileSrc)}" type="video/mp4" media="(max-width: 700px)">` : ''}
+            <source src="${esc(film.desktopSrc)}" type="video/mp4">
+          </video>
+          <figcaption><strong>${esc(film.title || '')}</strong><span>${esc(film.caption || '')}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+` : '';
+
   // ---- The four stones ------------------------------------------------------------
   const houses = s.houses.items;
   const stones = houses.map((house, index) => `<button type="button" class="tv-stone${index ? '' : ' is-active'}" data-tv-stone="${esc(house.id)}" aria-pressed="${index ? 'false' : 'true'}" aria-controls="villa-${esc(house.id)}">
@@ -128,6 +145,7 @@ export function renderTierraVivaMain({ project, locale, faqs, projectMedia, help
       </div>
     </section>
 
+${filmSection}
     <section class="tv-section tv-houses" id="villas">
       <div class="tv-wrap">
         ${head(s.houses)}
