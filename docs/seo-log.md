@@ -3,6 +3,38 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-11, branch `seo/20261211` (awaiting the owner's review)
+
+Built on `origin/main`. `seo/20261209` is still unmerged; its pages (Elviria Hills, the Spanish
+purchase-costs guide, Swedish San Pedro) were left alone. Both branches add an entry here and
+touch `content/sitemap-lastmod.json`, so the second one merged needs both log entries kept and a
+rebuild.
+
+**Earlier changes:** `seo/20261207` was merged on 10 December 2026, one day before this run.
+Nothing can be measured yet; compare from about 7 January 2027.
+
+**Site, 13 Nov to 10 Dec 2026 (GA4):** 405 sessions, 27 key events. Direct 144 / 12, AI Assistant
+104 / 9, Organic Search 95 / 4, Organic Social 56 / 1. Google: 66 clicks, 8,545 impressions,
+average position 32.0. The preceding 28 days were not read (Chrome kept dropping the connection);
+use the comparison in the `seo/20261209` entry.
+
+**Changed:**
+
+1. `new-build-villas-costa-del-sol`, ten languages: the cost FAQ now states the lowest price per
+   place, computed from the records at build time; the Benahavis card names Tierra Viva; the
+   developments page links to it. Baseline (English): 253 + 26 impressions at 25.3 / 34.2, 0 clicks.
+   "new built villa costa costa del sol" 115 at 20.0, "building villa in costa del sol" 108 at 33.8,
+   "new villa in costa del sol" 73 at 36.3, "nieuwbouw villa costa del sol" 144 at 52.9.
+2. `es/area-nueva-andalucia`: title, description, H1. Baseline 57 at 8.6, 0 clicks.
+3. `nl/area-nueva-andalucia`: title, description, H1. Baseline 74 at 31.7, 0 clicks.
+4. `sv/area-benalmadena`: description and H1. Baseline 46 at 18.9, 1 click; "nyproduktion
+   benalmadena" 21 at 15.5, "nyproduktion till salu benalmadena" 21 at 26.5.
+
+Also fixed: the figures panel and guide cards on the segment pages printed prices in English
+grouping in all nine translations.
+
+**Expect:** 2 is a click-through test (28 days, small numbers). 1, 3 and 4 are position bets.
+
 ## 2026-12-07, branch `seo/20261207` (awaiting the owner's review)
 
 First run: no earlier changes to evaluate.
