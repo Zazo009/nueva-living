@@ -1,5 +1,6 @@
 // Tells IndexNow search engines (Bing and the engines and assistants built on its index)
-// which URLs changed. Run by hand after a deploy has finished, not from the build:
+// which URLs changed. Every production deploy now pings its own changed URLs on its own
+// (netlify/functions/deploy-succeeded.js); this script is for a ping by hand, after a deploy:
 //
 //   node scripts/indexnow_ping.mjs            # every URL in dist/sitemap.xml
 //   node scripts/indexnow_ping.mjs <url> ...  # just these

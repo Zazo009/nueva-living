@@ -6319,6 +6319,37 @@ if (warnings.length) {
   }
 }
 
+// The MCP Registry's domain proof. A missing or reshaped file does not show on any page; it only
+// makes the next `mcp-publisher login http` fail with a bare 401. One record per line, as the
+// registry reads it, and the same bytes as the source in infra/mcp-registry/.
+{
+  const proof = path.join(root, 'dist/.well-known/mcp-registry-auth');
+  const source = path.join(root, 'infra/mcp-registry/mcp-registry-auth');
+  if (!fs.existsSync(proof)) {
+    fail('dist/.well-known/mcp-registry-auth', 'missing: the MCP Registry verifies the domain with it.');
+  } else {
+    const text = fs.readFileSync(proof, 'utf8');
+    const lines = text.trim().split('\n');
+    if (!lines.length || !lines.every((line) => /^v=MCPv1; k=(ed25519|ecdsap384); p=[A-Za-z0-9+/]+={0,2}$/.test(line.trim()))) {
+      fail('dist/.well-known/mcp-registry-auth', 'is not one "v=MCPv1; k=ed25519; p=<base64>" record per line.');
+    }
+    if (Buffer.byteLength(text) > 4096) fail('dist/.well-known/mcp-registry-auth', 'is over the registry\'s 4096-byte limit.');
+    if (!fs.existsSync(source) || fs.readFileSync(source, 'utf8') !== text) {
+      fail('dist/.well-known/mcp-registry-auth', 'differs from infra/mcp-registry/mcp-registry-auth.');
+    }
+  }
+}
+
+// The deploy-succeeded function carries its own copy of the IndexNow key (functions do not import
+// the build's modules). A key that drifts from the served key file makes every ping a 403.
+{
+  const fn = path.join(root, 'netlify/functions/deploy-succeeded.js');
+  const { INDEXNOW_KEY } = await import('./lib/ai_discovery.mjs');
+  if (!fs.existsSync(fn) || !fs.readFileSync(fn, 'utf8').includes(`'${INDEXNOW_KEY}'`)) {
+    fail('netlify/functions/deploy-succeeded.js', `does not carry the IndexNow key ${INDEXNOW_KEY} from scripts/lib/ai_discovery.mjs.`);
+  }
+}
+
 let cardSizeChecked = 0;
 
 // The size filter on the developments page reads each card's data-sizes, and the assistant

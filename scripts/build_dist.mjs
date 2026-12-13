@@ -1,4 +1,5 @@
 import { buildLlms, robotsTxt, INDEXNOW_KEY } from './lib/ai_discovery.mjs';
+import { prepareIndexNow } from './lib/indexnow_changes.mjs';
 import { realEstateAgentSchema, organizationSchema, personSchemas, webSiteSchema, FOUNDERS, organizationId, personId, founderRefs } from './lib/brand.mjs';
 import { projectAreaRule, SEGMENT_ALSO_AREAS } from './lib/project_area.mjs';
 import { VILLA_SEGMENT_AREAS, matchVillaProjects, villaFigures } from './lib/villa_segments.mjs';
@@ -2335,6 +2336,12 @@ fs.copyFileSync(path.join(root, 'assets/liora/favicon.ico'), path.join(dist, 'fa
 fs.mkdirSync(path.join(dist, '.well-known'), { recursive: true });
 fs.writeFileSync(path.join(dist, '.well-known/openai-apps-challenge'), 'jONrIUQIT9tkvhyZrIAwxIHkXw6mdFhYjixlJ49HWpI');
 
+// The official MCP Registry (registry.modelcontextprotocol.io) proves we own nuevaliving.com before
+// it lists com.nuevaliving/developments: `mcp-publisher login http` signs with an Ed25519 private key
+// and the registry checks the signature against the public key it fetches from this file. Only the
+// public key is here (infra/mcp-registry/); the private key never enters the repo. See that README.
+fs.copyFileSync(path.join(root, 'infra/mcp-registry/mcp-registry-auth'), path.join(dist, '.well-known/mcp-registry-auth'));
+
 // Assistants and answer engines: explicit robots groups, llms.txt / llms-full.txt from
 // the public catalogue and each project's public description, and the IndexNow key file.
 {
@@ -2350,6 +2357,9 @@ fs.writeFileSync(path.join(dist, '.well-known/openai-apps-challenge'), 'jONrIUQI
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
   fs.writeFileSync(path.join(dist, 'llms-full.txt'), full);
   fs.writeFileSync(path.join(dist, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`);
+  // On a Netlify production build only: the URLs this deploy changes, for the IndexNow ping that
+  // netlify/functions/deploy-succeeded.js sends once it is live. Never throws.
+  await prepareIndexNow({ root, dist });
 }
 
 const legacyRedirects = [
@@ -2690,6 +2700,9 @@ fs.writeFileSync(path.join(dist, '_headers'), `/*.html
 
 /favicon.ico
   Cache-Control: public, max-age=86400
+
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8
 `);
 
 console.log(`Created clean deploy folder: ${dist}`);
