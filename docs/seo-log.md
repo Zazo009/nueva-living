@@ -60,3 +60,27 @@ done anyway.
   still reports it mostly under the URL without `.html`, which already answers 301.
 - `sv/guide-off-plan-vs-resale`: 214 impressions, but the queries are about buying in Sweden.
   Not worth chasing.
+
+## 2026-12-13: AI-assistant readiness (branch seo/20261213, not published)
+
+Not driven by a query: four items from an AI-readiness audit, done on every project page at once.
+
+- **Schema, all 134 project pages in ten languages.** The Product no longer says
+  `brand: Nueva Living` (we do not build the homes) and no longer carries `areaServed` (not a
+  Product property). The page node is now a `RealEstateListing` with `datePosted` (first commit of
+  the record, kept in `content/listing-dates.json`, never before the 13 July 2026 launch) and the
+  same content-hash `dateModified` as before, `mainEntity` pointing to the Product, and
+  `contentLocation` as a Place with a PostalAddress (locality only where the record makes the
+  municipality clear). Each home on the price list is an Offer inside the AggregateOffer, with
+  price, `numberOfBedrooms` and `floorSize` in MTK where its row gives them.
+- **Fact block** ("X i korthet") ahead of the marketing copy on every project page: location,
+  price range with the locale's tax wording, bedrooms, completion, build stage.
+- **llms.txt** now has a section per language linking that language's home, developments, areas,
+  connector page and (sv, no, nl) its own market guide.
+- **Press note draft** at `docs/press/2026-12-ai-search.md`. Not sent.
+
+**What to measure next run (28 days before and after the merge date):** AI Assistant sessions to
+project pages and their key events (Nov baseline: 114 AI-assistant sessions, about 10% key-event
+rate); landing pages from chatgpt.com, claude.ai and perplexity.ai in non-English folders, which
+should appear if the locale links in llms.txt are used. 100-odd sessions a month is noise for any
+single page: judge the channel, not a page.
