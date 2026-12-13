@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/fonts/google/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/google/liora-fonts.css">
   <link rel="stylesheet" href="assets/liora/liora-pages.css?v=9">
-  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=11ecc31a1c2c">
+  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=9c07562c0df3">
   <link rel="stylesheet" href="assets/liora/nueva-location-map.css?v=4754aeca5b2c">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" /></noscript>
@@ -46,11 +46,12 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "RealEstateListing",
   "name": "San Pedro Seaside Villas - Villas in Marbella",
   "description": "Four villas in Cortijo Blanco, Marbella, a short walk from the beach: 4 or 5 bedrooms, a basement, a lift, a private pool and a solarium. Three available, from EUR 4,700,000 plus VAT.",
   "url": "https://nuevaliving.com/property-san-pedro-seaside-villas.html",
   "inLanguage": "en",
+  "datePosted": "2026-10-23",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Nueva Living",
@@ -59,6 +60,20 @@
   "primaryImageOfPage": "https://nuevaliving.com/assets/liora/projects/san-pedro-seaside-villas/media/exterior-front-pool.jpg",
   "publisher": {
     "@id": "https://nuevaliving.com/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#product"
+  },
+  "contentLocation": {
+    "@type": "Place",
+    "@id": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#place",
+    "name": "Cortijo Blanco, Marbella",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Marbella",
+      "addressRegion": "Málaga",
+      "addressCountry": "ES"
+    }
   }
 }
   </script>
@@ -69,11 +84,8 @@
   "name": "San Pedro Seaside Villas",
   "description": "Four villas in the Cortijo Blanco area of Marbella, on the coast between San Pedro de Alcántara and Puerto Banús and a short walk from the beach. Each has a basement with a garage, a games room and an office, a lift, a private pool and a solarium; three are available, from EUR 4,700,000 plus VAT, and one is sold. The completion date is to be confirmed.",
   "image": "https://nuevaliving.com/assets/liora/projects/san-pedro-seaside-villas/media/exterior-front-pool.jpg",
+  "@id": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#product",
   "category": "Villa",
-  "brand": {
-    "@type": "Brand",
-    "name": "Nueva Living"
-  },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "EUR",
@@ -81,11 +93,78 @@
     "highPrice": 4950000,
     "offerCount": 3,
     "availability": "https://schema.org/InStock",
-    "url": "https://nuevaliving.com/property-san-pedro-seaside-villas.html"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "Marbella, Málaga, Spain"
+    "url": "https://nuevaliving.com/property-san-pedro-seaside-villas.html",
+    "offers": [
+      {
+        "@type": "Offer",
+        "sku": "Villa 1",
+        "price": 4950000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#availability",
+        "itemOffered": {
+          "@type": "SingleFamilyResidence",
+          "name": "San Pedro Seaside, Villa 1",
+          "numberOfBedrooms": 4,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 808.34,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "Villa 2",
+        "price": 4800000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#availability",
+        "itemOffered": {
+          "@type": "SingleFamilyResidence",
+          "name": "San Pedro Seaside, Villa 2",
+          "numberOfBedrooms": 5,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 821.22,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "Villa 4",
+        "price": 4700000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#availability",
+        "itemOffered": {
+          "@type": "SingleFamilyResidence",
+          "name": "San Pedro Seaside, Villa 4",
+          "numberOfBedrooms": 5,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 821.22,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-san-pedro-seaside-villas.html#place"
+          }
+        }
+      }
+    ]
   }
 }
   </script>
@@ -443,6 +522,13 @@
 
   <div class="layout">
   <div class="main">
+
+  <section class="fact-brief sec" id="at-a-glance" aria-labelledby="fact-brief-title" data-fact-brief>
+    <div class="fact-brief-in">
+      <h2 class="fact-brief-title" id="fact-brief-title">San Pedro Seaside at a glance</h2>
+      <dl class="fact-brief-list"><div><dt>Location</dt><dd>Cortijo Blanco, Marbella</dd></div><div><dt>Prices</dt><dd>€4,700,000 to €4,950,000, plus VAT</dd></div><div><dt>Bedrooms</dt><dd>4 to 5</dd></div><div><dt>Completion</dt><dd>To be confirmed</dd></div><div><dt>Build stage</dt><dd>Off-plan</dd></div></dl>
+    </div>
+  </section>
 
   <section class="sec" id="overview" aria-labelledby="v2-h-overview">
     <h2 id="v2-h-overview">The development</h2>

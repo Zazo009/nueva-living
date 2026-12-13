@@ -35,7 +35,7 @@
   <link rel="preload" href="assets/fonts/google/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/google/liora-fonts.css">
   <link rel="stylesheet" href="assets/liora/liora-pages.css?v=9">
-  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=11ecc31a1c2c">
+  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=9c07562c0df3">
   <link rel="stylesheet" href="assets/liora/nueva-location-map.css?v=4754aeca5b2c">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" /></noscript>
@@ -47,11 +47,12 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "RealEstateListing",
   "name": "Апартаменты в районе Михас и Фуэнхирола — Verdemar",
   "description": "Две готовые квартиры в Кала-де-Михас с видом на море: дуплекс с тремя спальнями и солярием и квартира с двумя спальнями на верхнем этаже в закрытом комплексе с бассейнами, спортзалом и коворкингом, от 495 000 € без НДС.",
-  "url": "https://nuevaliving.com/property-verdemar-residences.html",
+  "url": "https://nuevaliving.com/ru/property-verdemar-residences.html",
   "inLanguage": "ru",
+  "datePosted": "2026-10-11",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Nueva Living",
@@ -60,6 +61,20 @@
   "primaryImageOfPage": "https://nuevaliving.com/assets/liora/projects/verdemar-residences/media/pool-at-dusk.jpg",
   "publisher": {
     "@id": "https://nuevaliving.com/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://nuevaliving.com/property-verdemar-residences.html#product"
+  },
+  "contentLocation": {
+    "@type": "Place",
+    "@id": "https://nuevaliving.com/property-verdemar-residences.html#place",
+    "name": "Кала-де-Михас",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mijas",
+      "addressRegion": "Málaga",
+      "addressCountry": "ES"
+    }
   }
 }
   </script>
@@ -70,11 +85,8 @@
   "name": "Verdemar Residences",
   "description": "Две квартиры в закрытом комплексе в Кала-де-Михас, готовые к заселению: дуплекс с тремя спальнями и солярием 62 м² и квартира с двумя спальнями на верхнем этаже с террасами 65 м², над гольф-полем и с видом на море. От 495 000 € без НДС.",
   "image": "https://nuevaliving.com/assets/liora/projects/verdemar-residences/media/pool-at-dusk.jpg",
+  "@id": "https://nuevaliving.com/property-verdemar-residences.html#product",
   "category": "Residence",
-  "brand": {
-    "@type": "Brand",
-    "name": "Nueva Living"
-  },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "EUR",
@@ -82,11 +94,55 @@
     "highPrice": 595000,
     "offerCount": 2,
     "availability": "https://schema.org/InStock",
-    "url": "https://nuevaliving.com/property-verdemar-residences.html"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "Cala de Mijas, Mijas, Málaga, Spain"
+    "url": "https://nuevaliving.com/property-verdemar-residences.html",
+    "offers": [
+      {
+        "@type": "Offer",
+        "sku": "Home 312C",
+        "price": 595000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-verdemar-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Verdemar, Home 312C",
+          "numberOfBedrooms": 3,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 86.6,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "interior area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-verdemar-residences.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "Home 523A",
+        "price": 495000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-verdemar-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Verdemar, Home 523A",
+          "numberOfBedrooms": 2,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 62.2,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "interior area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-verdemar-residences.html#place"
+          }
+        }
+      }
+    ]
   }
 }
   </script>
@@ -404,6 +460,13 @@
 
   <div class="layout">
   <div class="main">
+
+  <section class="fact-brief sec" id="at-a-glance" aria-labelledby="fact-brief-title" data-fact-brief>
+    <div class="fact-brief-in">
+      <h2 class="fact-brief-title" id="fact-brief-title">Verdemar: главное</h2>
+      <dl class="fact-brief-list"><div><dt>Расположение</dt><dd>Кала-де-Михас</dd></div><div><dt>Цены</dt><dd>От 495 000 € до 595 000 €, без учёта НДС</dd></div><div><dt>Спальни</dt><dd>От 2 до 3</dd></div><div><dt>Сдача</dt><dd>Готово к заселению</dd></div><div><dt>Статус объекта</dt><dd>Строительство завершено</dd></div></dl>
+    </div>
+  </section>
 
   <section class="sec" id="overview" aria-labelledby="v2-h-overview">
     <h2 id="v2-h-overview">О проекте</h2>

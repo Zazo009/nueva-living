@@ -89,7 +89,7 @@ const money = (s) => (/EUR|€/.test(String(s ?? '')) ? num(s) : NaN);
 const firstSentence = (s) => { const m = String(s || '').trim().match(/^.*?[.!?。؟](?=\s|$)/); return m ? m[0] : String(s || '').trim(); };
 
 // "€1,234" in English and the locale's own spelling elsewhere, plus a spec the page script can use.
-function priceFormatter(locale, PRICE_FORMAT) {
+export function priceFormatter(locale, PRICE_FORMAT) {
   const fmt = (n) => {
     const en = Math.round(n).toLocaleString('en-GB');
     return locale === 'en' || !PRICE_FORMAT[locale] ? `€${en}` : PRICE_FORMAT[locale](en);
@@ -103,7 +103,7 @@ function groupNumber(n, sep) { return Math.round(n).toLocaleString('en-GB').repl
 
 // "Completion Q4 2027 - Q1 2028" -> "Q4 2027 – Q1 2028" in the page's own language: the label word
 // the hero line starts with is dropped when the English source starts with one.
-function completionText(project, sourceProject, s) {
+export function completionText(project, sourceProject, s) {
   const en = String(sourceProject.hero?.delivery || '');
   const local = String(project.hero?.delivery || en);
   const dropsWord = /^(Completion|Delivery|Delivered|Handover)\s/i.test(en);

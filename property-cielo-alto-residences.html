@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/fonts/google/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/google/liora-fonts.css">
   <link rel="stylesheet" href="assets/liora/liora-pages.css?v=9">
-  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=11ecc31a1c2c">
+  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=9c07562c0df3">
   <link rel="stylesheet" href="assets/liora/nueva-location-map.css?v=4754aeca5b2c">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" /></noscript>
@@ -46,11 +46,12 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "RealEstateListing",
   "name": "Cielo Alto Residences - Duplex Sky Villas, Benahavis",
   "description": "Cielo Alto Residences: 17 duplex Sky Villas in Benahavis with private lift access, optional private pools and a shared clubhouse with indoor pool, spa and gym.",
   "url": "https://nuevaliving.com/property-cielo-alto-residences.html",
   "inLanguage": "en",
+  "datePosted": "2026-08-19",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Nueva Living",
@@ -59,6 +60,20 @@
   "primaryImageOfPage": "https://nuevaliving.com/assets/liora/projects/cielo-alto-residences/media/villa-front-view-mountains.jpg",
   "publisher": {
     "@id": "https://nuevaliving.com/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://nuevaliving.com/property-cielo-alto-residences.html#product"
+  },
+  "contentLocation": {
+    "@type": "Place",
+    "@id": "https://nuevaliving.com/property-cielo-alto-residences.html#place",
+    "name": "Benahavis, Golden Triangle",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Benahavís",
+      "addressRegion": "Málaga",
+      "addressCountry": "ES"
+    }
   }
 }
   </script>
@@ -69,11 +84,8 @@
   "name": "Cielo Alto Residences",
   "description": "A collection of 17 duplex Sky Villas on an elevated plot in Benahavis, in the Golden Triangle between Marbella, Benahavis and Estepona, with a shared clubhouse and private lift access.",
   "image": "https://nuevaliving.com/assets/liora/projects/cielo-alto-residences/media/villa-front-view-mountains.jpg",
+  "@id": "https://nuevaliving.com/property-cielo-alto-residences.html#product",
   "category": "New development residences",
-  "brand": {
-    "@type": "Brand",
-    "name": "Nueva Living"
-  },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "EUR",
@@ -81,11 +93,55 @@
     "highPrice": 2900000,
     "offerCount": 2,
     "availability": "https://schema.org/InStock",
-    "url": "https://nuevaliving.com/property-cielo-alto-residences.html"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "Benahavis"
+    "url": "https://nuevaliving.com/property-cielo-alto-residences.html",
+    "offers": [
+      {
+        "@type": "Offer",
+        "sku": "5.1",
+        "price": 2400000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-cielo-alto-residences.html#availability",
+        "itemOffered": {
+          "@type": "SingleFamilyResidence",
+          "name": "Cielo Alto, 5.1",
+          "numberOfBedrooms": 5,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 705.15,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-cielo-alto-residences.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "6.2",
+        "price": 2900000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-cielo-alto-residences.html#availability",
+        "itemOffered": {
+          "@type": "SingleFamilyResidence",
+          "name": "Cielo Alto, 6.2",
+          "numberOfBedrooms": 4,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 615.87,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-cielo-alto-residences.html#place"
+          }
+        }
+      }
+    ]
   }
 }
   </script>
@@ -427,6 +483,13 @@
 
   <div class="layout">
   <div class="main">
+
+  <section class="fact-brief sec" id="at-a-glance" aria-labelledby="fact-brief-title" data-fact-brief>
+    <div class="fact-brief-in">
+      <h2 class="fact-brief-title" id="fact-brief-title">Cielo Alto at a glance</h2>
+      <dl class="fact-brief-list"><div><dt>Location</dt><dd>Benahavis, Golden Triangle</dd></div><div><dt>Prices</dt><dd>€2,400,000 to €2,900,000, plus VAT</dd></div><div><dt>Bedrooms</dt><dd>4 to 5</dd></div><div><dt>Completion</dt><dd>Q3–Q4 2026</dd></div><div><dt>Build stage</dt><dd>Under construction</dd></div></dl>
+    </div>
+  </section>
 
   <section class="sec" id="overview" aria-labelledby="v2-h-overview">
     <h2 id="v2-h-overview">The development</h2>

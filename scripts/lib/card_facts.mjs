@@ -68,7 +68,7 @@ function classifyMeasure(part) {
 }
 
 // One unit's string -> { interior: 151.77, built: 260.83, ... }
-function measuresOf(sizeText) {
+export function measuresOf(sizeText) {
   const found = {};
   for (const part of String(sizeText).split(/[;/]|,(?!\d{3}(?:\D|$))/)) {
     const basis = classifyMeasure(part);

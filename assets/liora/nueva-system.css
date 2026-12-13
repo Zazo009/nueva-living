@@ -3631,3 +3631,15 @@ footer.nf .nf-disc{display:none}
 @media (prefers-reduced-motion:reduce){footer.nf a{transition:none}}
 footer.nf .nf-legal button{background:none;border:0;padding:0;margin:0;font-family:inherit;letter-spacing:inherit;line-height:inherit;cursor:pointer;text-decoration:none}
 footer.nf .nf-legal button:hover{color:#fbf7ef}
+
+/* Project fact block (scripts/lib/fact_brief.mjs): five facts ahead of the marketing copy.
+   The signature pages take it as its own band after the hero; the v2 template places it as a
+   section and tightens its spacing in property-v2/layer.css. Colours are inherited so it sits on
+   any of the signature palettes. */
+.fact-brief:not(.sec){padding:clamp(36px,5vw,64px) clamp(20px,5vw,48px)}
+.fact-brief:not(.sec) .fact-brief-in{max-width:1100px;margin:0 auto}
+.fact-brief .fact-brief-title{font-size:clamp(20px,2vw,26px);line-height:1.2;margin:0 0 18px}
+.fact-brief .fact-brief-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:0;border-top:1px solid rgba(127,127,127,.28)}
+.fact-brief .fact-brief-list > div{padding-block:14px;padding-inline:0 16px;border-bottom:1px solid rgba(127,127,127,.28);min-width:0}
+.fact-brief dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;margin:0 0 6px}
+.fact-brief dd{margin:0;font-size:16px;line-height:1.35}
