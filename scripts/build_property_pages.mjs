@@ -46,6 +46,8 @@ import { renderVersaceMain } from './lib/signature_versace.mjs';
 import { renderTierraVivaMain } from './lib/signature_tierraviva.mjs';
 import { renderBentleyMain } from './lib/signature_bentley.mjs';
 import { renderV2Main, buildV2Stylesheet, assertV2Strings, v2Faqs } from './lib/property_v2.mjs';
+import { renderFactBrief, assertFactBriefStrings } from './lib/fact_brief.mjs';
+import { placeNode, unitOffers } from './lib/listing_schema.mjs';
 
 const {
   DEFAULT_PROPERTY_WEBHOOK_URL,
@@ -94,6 +96,9 @@ const calculatorJsVersion = fileVersion('assets/liora/liora-calculator.js');
 // version stamp below reads the file this run will publish.
 buildV2Stylesheet(process.cwd());
 assertV2Strings(LOCALES.map((l) => l.code));
+assertFactBriefStrings(LOCALES.map((l) => l.code));
+// The day each project was first listed (scripts/refresh_listing_dates.mjs writes it from git).
+const LISTING_DATES = existsSync('content/listing-dates.json') ? JSON.parse(readFileSync('content/listing-dates.json', 'utf8')) : {};
 const v2CssVersion = fileVersion('assets/liora/nueva-property-v2.css');
 const v2JsVersion = fileVersion('assets/liora/nueva-property-v2.js');
 
@@ -1656,6 +1661,26 @@ function breadcrumb(project, locale = DEFAULT_LOCALE) {
   </nav>`;
 }
 
+// The fact block goes ahead of the first thing the page says about itself: in the v2 template,
+// before "The development"; on a signature page, straight after the hero. Neither hero contains a
+// section of its own, so the first </section> after id="top" is the hero's. If the anchor is not
+// found the build stops rather than publishing a page without it.
+function withFactBrief(main, brief, isV2) {
+  if (!brief) return main;
+  if (isV2) {
+    const at = main.indexOf('<section class="sec" id="overview"');
+    if (at < 0) throw new Error('fact brief: the v2 template has no #overview section to precede');
+    return `${main.slice(0, at)}${brief}\n\n  ${main.slice(at)}`;
+  }
+  const top = main.indexOf('id="top"');
+  const end = top < 0 ? -1 : main.indexOf('</section>', top);
+  if (end < 0) throw new Error('fact brief: the signature page has no hero section (id="top") to follow');
+  const hero = main.slice(top, end);
+  if (/<section\b/.test(hero)) throw new Error('fact brief: the signature hero holds a section of its own; place the block by hand');
+  const cut = end + '</section>'.length;
+  return `${main.slice(0, cut)}\n${brief}${main.slice(cut)}`;
+}
+
 function breadcrumbSchema(project, locale = DEFAULT_LOCALE) {
   const area = projectArea(project, locale);
   const p = localeMeta(locale).urlPrefix ? `${localeMeta(locale).urlPrefix}/` : '';
@@ -2233,14 +2258,15 @@ function renderProject(sourceProject, locale = DEFAULT_LOCALE) {
   // and its in-page link is dropped, until a price is supplied.
   const calculatorSeedKnown = (project.crm?.priceMin ?? project.discovery?.price ?? schemaPrice) !== undefined;
   const calculatorSeedPrice = project.crm?.priceMin ?? project.discovery?.price ?? schemaPrice ?? 500000;
+  const homeOffers = unitOffers(project, sourceProject, schemaUrl);
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: project.name,
     description: project.description,
     image: assetUrl(heroImage.src),
+    '@id': `${schemaUrl}#product`,
     category: project.schema?.category || 'New development residences',
-    brand: { '@type': 'Brand', name: 'Nueva Living' },
     // An AggregateOffer where the record knows a range, a single Offer where
     // it does not.
     //
@@ -2268,7 +2294,9 @@ function renderProject(sourceProject, locale = DEFAULT_LOCALE) {
             highPrice: high,
             ...(typeof count === 'number' && count > 0 ? { offerCount: count } : {}),
             availability: 'https://schema.org/InStock',
-            url: schemaUrl
+            url: schemaUrl,
+            // Each home on the price list, with its own price, size and bedrooms.
+            ...(homeOffers.length ? { offers: homeOffers } : {})
           };
         }
         return {
@@ -2279,8 +2307,7 @@ function renderProject(sourceProject, locale = DEFAULT_LOCALE) {
           url: schemaUrl
         };
       })()
-    } : {}),
-    areaServed: { '@type': 'Place', name: project.schema?.areaServed || project.hero.location }
+    } : {})
   };
   // Same entity facts as every other page, from lib/brand.mjs. These used
   // to be written out again here and had already lost the address, phone
@@ -2300,16 +2327,27 @@ function renderProject(sourceProject, locale = DEFAULT_LOCALE) {
   // between two sources, a model prefers the one that is dated. The date
   // itself is stamped in by build_dist, which is the only place that knows
   // when a page's content last actually changed.
+  //
+  // The page is a RealEstateListing, schema.org's WebPage for a listing: datePosted is the day the
+  // project was first published (content/listing-dates.json, read once from git), and
+  // dateModified is stamped by build_dist like every other page's. Its subject is the Product, and
+  // where it is, the Place.
+  const datePosted = LISTING_DATES[sourceProject.slug];
   const webPageSchema = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': 'RealEstateListing',
     name: seoTitle(project, locale, sourceProject),
     description: project.seoDescription || project.description,
-    url: schemaUrl,
+    // This language's own address: an assistant answering in Swedish should link the Swedish page.
+    url: locale === DEFAULT_LOCALE || !project.canonical ? schemaUrl
+      : project.canonical.replace('nuevaliving.com/', `nuevaliving.com/${localeMeta(locale).urlPrefix}/`),
     inLanguage: localeMeta(locale).htmlLang,
+    ...(datePosted ? { datePosted } : {}),
     isPartOf: { '@type': 'WebSite', name: 'Nueva Living', url: siteUrl },
     primaryImageOfPage: assetUrl(heroImage.src),
-    publisher: { '@id': organizationId(siteUrl) }
+    publisher: { '@id': organizationId(siteUrl) },
+    mainEntity: { '@id': `${schemaUrl}#product` },
+    contentLocation: placeNode(project, sourceProject, schemaUrl)
   };
 
   // The template page answers the project's own questions; the general buying questions live in
@@ -2799,7 +2837,7 @@ ${JSON.stringify(breadcrumbSchema(project, locale), null, 2)}
   ${breadcrumb(project, locale)}
 
   <main${isV2 ? ' class="v2"' : isMarea ? ' class="marea-main"' : isBentley ? ' class="bentley-main"' : isTierraViva ? ' class="tierraviva-main"' : isVersace ? ' class="versace-main"' : isTyrian ? ' class="tyrian-main"' : isMajolica ? ' class="majolica-main"' : isSignature ? ' class="signature-main"' : ''}>
-${isSignature || isV2 ? signatureMain : standardMain}
+${isSignature || isV2 ? withFactBrief(signatureMain, renderFactBrief({ project, sourceProject, locale, isV2, esc }), isV2) : standardMain}
   </main>
 
 ${isV2 ? '' : `${projectMedia.dialog ? `  ${projectMedia.dialog}\n\n` : ''}  <div class="sticky-mobile-cta" aria-label="${t('aria.projectRequestActions', locale)}">

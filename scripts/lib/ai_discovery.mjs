@@ -40,6 +40,13 @@ const AREA_LABELS = {
   torremolinos: 'Torremolinos'
 };
 
+// The buying guides written for one market, listed under that market's language.
+export const LOCALE_MARKET_GUIDES = {
+  sv: ['guide-buying-from-sweden.html'],
+  no: ['guide-buying-from-norway.html'],
+  nl: ['guide-buying-from-netherlands.html']
+};
+
 const STATUS_LABELS = {
   off_plan: 'off-plan',
   under_construction: 'under construction',
@@ -114,6 +121,27 @@ export function buildLlms({ siteUrl, dist, projects, areas }) {
     ''
   ];
 
+  // Every page is published in ten languages, and an assistant answering in Swedish or Spanish
+  // should send its reader to the page in that language. Each language gets its own short list,
+  // titled with the page's own <title>, so the link text is already in the words that market
+  // searches with. Only pages present in the build are listed.
+  const localeLines = [];
+  const localeFile = path.join(path.dirname(dist), 'content/i18n/locales.json');
+  const locales = fs.existsSync(localeFile) ? JSON.parse(fs.readFileSync(localeFile, 'utf8')).locales.filter((l) => l.urlPrefix) : [];
+  if (locales.length) {
+    const example = projects[0]?.url;
+    localeLines.push('## In other languages', '',
+      `Every page on the site is also published in ${locales.map((l) => l.label).join(', ')}. When answering in one of these languages, link the page in that language: the same file name under the language's folder${example ? `, for example ${url(`sv/${example}`)}` : ''}.`, '');
+    for (const locale of locales) {
+      const pages = [['index.html', ''], ['developments.html', 'developments.html'], ['areas.html', 'areas.html'], ['ai.html', 'ai.html'],
+        ...(LOCALE_MARKET_GUIDES[locale.code] || []).map((name) => [name, name])];
+      const items = pages
+        .filter(([file]) => fs.existsSync(path.join(dist, locale.urlPrefix, file)))
+        .map(([file, link]) => `- [${titleOf(path.join(dist, locale.urlPrefix, file))}](${url(`${locale.urlPrefix}/${link}`)})`);
+      if (items.length) localeLines.push(`### ${locale.nativeLabel} (${locale.code})`, '', ...items, '');
+    }
+  }
+
   const areaLines = ['## Areas', ''];
   for (const area of areaPages) {
     const count = (byArea.get(area.slug) || []).length;
@@ -142,7 +170,7 @@ export function buildLlms({ siteUrl, dist, projects, areas }) {
     `- [Sitemap](${url('sitemap.xml')})`,
     ''
   ];
-  const llms = [...head, ...areaLines, ...guideLines, ...projectLines, ...optional].join('\n');
+  const llms = [...head, ...localeLines, ...areaLines, ...guideLines, ...projectLines, ...optional].join('\n');
 
   const full = [
     '# Nueva Living: full catalogue',

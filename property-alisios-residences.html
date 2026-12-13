@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/fonts/google/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/google/liora-fonts.css">
   <link rel="stylesheet" href="assets/liora/liora-pages.css?v=9">
-  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=11ecc31a1c2c">
+  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=9c07562c0df3">
   <link rel="stylesheet" href="assets/liora/nueva-location-map.css?v=4754aeca5b2c">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" /></noscript>
@@ -46,11 +46,12 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "RealEstateListing",
   "name": "Alisios Residences - New-Build Apartments, Guadalmina Golf",
   "description": "Explore Alisios Residences in Guadalmina Golf, Marbella: 2-4 bedroom apartments and penthouses from EUR 690,000, with pool, gym, co-working space and gated grounds.",
   "url": "https://nuevaliving.com/property-alisios-residences.html",
   "inLanguage": "en",
+  "datePosted": "2026-08-03",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Nueva Living",
@@ -59,6 +60,20 @@
   "primaryImageOfPage": "https://nuevaliving.com/assets/liora/projects/alisios-residences/hero.jpg",
   "publisher": {
     "@id": "https://nuevaliving.com/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://nuevaliving.com/property-alisios-residences.html#product"
+  },
+  "contentLocation": {
+    "@type": "Place",
+    "@id": "https://nuevaliving.com/property-alisios-residences.html#place",
+    "name": "Guadalmina Golf, Marbella",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Marbella",
+      "addressRegion": "Málaga",
+      "addressCountry": "ES"
+    }
   }
 }
   </script>
@@ -69,11 +84,8 @@
   "name": "Alisios Residences",
   "description": "A boutique collection of 34 apartments and penthouses in Guadalmina Golf, Marbella, framed by golf-course views and close to San Pedro Alcántara and Puerto Banús.",
   "image": "https://nuevaliving.com/assets/liora/projects/alisios-residences/hero.jpg",
+  "@id": "https://nuevaliving.com/property-alisios-residences.html#product",
   "category": "New development apartments and penthouses",
-  "brand": {
-    "@type": "Brand",
-    "name": "Nueva Living"
-  },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "EUR",
@@ -81,11 +93,96 @@
     "highPrice": 890000,
     "offerCount": 3,
     "availability": "https://schema.org/InStock",
-    "url": "https://nuevaliving.com/property-alisios-residences.html"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "Guadalmina Golf, Marbella"
+    "url": "https://nuevaliving.com/property-alisios-residences.html",
+    "offers": [
+      {
+        "@type": "Offer",
+        "sku": "421",
+        "price": 690000,
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 690000,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false
+        },
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-alisios-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Alisios, 421",
+          "numberOfBedrooms": 2,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 103,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "floor area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-alisios-residences.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "203 Duplex",
+        "price": 890000,
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 890000,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false
+        },
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-alisios-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Alisios, 203 Duplex",
+          "numberOfBedrooms": 3,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 201,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "floor area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-alisios-residences.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "301 Duplex",
+        "price": 890000,
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": 890000,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false
+        },
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-alisios-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Alisios, 301 Duplex",
+          "numberOfBedrooms": 3,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 195,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "floor area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-alisios-residences.html#place"
+          }
+        }
+      }
+    ]
   }
 }
   </script>
@@ -388,6 +485,13 @@
 
   <div class="layout">
   <div class="main">
+
+  <section class="fact-brief sec" id="at-a-glance" aria-labelledby="fact-brief-title" data-fact-brief>
+    <div class="fact-brief-in">
+      <h2 class="fact-brief-title" id="fact-brief-title">Alisios at a glance</h2>
+      <dl class="fact-brief-list"><div><dt>Location</dt><dd>Guadalmina Golf, Marbella</dd></div><div><dt>Prices</dt><dd>€690,000 to €890,000, plus VAT</dd></div><div><dt>Bedrooms</dt><dd>2 to 4</dd></div><div><dt>Completion</dt><dd>Q4 2026</dd></div><div><dt>Build stage</dt><dd>Under construction</dd></div></dl>
+    </div>
+  </section>
 
   <section class="sec" id="overview" aria-labelledby="v2-h-overview">
     <h2 id="v2-h-overview">The development</h2>

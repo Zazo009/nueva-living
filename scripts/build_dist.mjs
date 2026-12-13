@@ -2197,12 +2197,13 @@ function stampPageModified(distRelPath, lastmod) {
   } catch {
     return;
   }
+  // RealEstateListing is the project pages' WebPage (schema.org makes it one).
   // CollectionPage is a WebPage in schema.org, and it is what the segment
   // pages, the developments hub and the guides hub carry -- 90 pages that a
   // match on the exact string "WebPage" walked straight past. FAQPage is one
   // too and is deliberately not matched: it sits beside the page node rather
   // than being it, and the insert takes the first match.
-  const pageNode = /"@type": "(?:WebPage|CollectionPage)",/;
+  const pageNode = /"@type": "(?:WebPage|CollectionPage|RealEstateListing)",/;
   if (!pageNode.test(html)) return;
   const stamped = html.includes('"dateModified"')
     ? html.replace(/"dateModified": "\d{4}-\d{2}-\d{2}"/g, `"dateModified": "${lastmod}"`)

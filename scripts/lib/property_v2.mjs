@@ -89,7 +89,7 @@ const money = (s) => (/EUR|€/.test(String(s ?? '')) ? num(s) : NaN);
 const firstSentence = (s) => { const m = String(s || '').trim().match(/^.*?[.!?。؟](?=\s|$)/); return m ? m[0] : String(s || '').trim(); };
 
 // "€1,234" in English and the locale's own spelling elsewhere, plus a spec the page script can use.
-function priceFormatter(locale, PRICE_FORMAT) {
+export function priceFormatter(locale, PRICE_FORMAT) {
   const fmt = (n) => {
     const en = Math.round(n).toLocaleString('en-GB');
     return locale === 'en' || !PRICE_FORMAT[locale] ? `€${en}` : PRICE_FORMAT[locale](en);
@@ -103,7 +103,7 @@ function groupNumber(n, sep) { return Math.round(n).toLocaleString('en-GB').repl
 
 // "Completion Q4 2027 - Q1 2028" -> "Q4 2027 – Q1 2028" in the page's own language: the label word
 // the hero line starts with is dropped when the English source starts with one.
-function completionText(project, sourceProject, s) {
+export function completionText(project, sourceProject, s) {
   const en = String(sourceProject.hero?.delivery || '');
   const local = String(project.hero?.delivery || en);
   const dropsWord = /^(Completion|Delivery|Delivered|Handover)\s/i.test(en);
@@ -257,9 +257,14 @@ export function renderV2Main(ctx) {
   const plot = plotIdx >= 0 ? (project.quickFacts?.[plotIdx]?.[1] || sourceProject.quickFacts[plotIdx][1]) : '';
   const parking = (sourceProject.crm?.amenities || []).find((a) => /parking|garage/i.test(a));
   const onRequest = t('common.onRequest', locale);
+  // A finished home sold second-hand pays the transfer tax (ITP) instead of VAT and AJD. The English
+  // starting price says which: "From EUR 470,000 + 7% ITP". Without it the page shows new-build tax.
+  const itpMatch = /\+\s*(\d+(?:[.,]\d+)?)\s*%\s*ITP\b/i.exec(String(sourceProject.hero?.startingPrice || ''));
+  const itpRate = itpMatch ? Number(itpMatch[1].replace(',', '.')) : null;
+  const taxSub = itpRate ? s('v2.plusItp') : s('v2.plusVat');
 
   const facts = [
-    [s('v2.price'), priceMin ? `${eur(priceMin)}${priceMax && priceMax !== priceMin ? ` – ${eur(priceMax)}` : ''}` : onRequest, s('v2.plusVat'), true],
+    [s('v2.price'), priceMin ? `${eur(priceMin)}${priceMax && priceMax !== priceMin ? ` – ${eur(priceMax)}` : ''}` : onRequest, taxSub, true],
     [s('v2.f.available'), Number.isFinite(avail) && total ? s('v2.homesCount', { n: avail, total }) : (left || onRequest), checked ? sDate('v2.checkedOn', checked) : '', Boolean(left)],
     [s('v2.f.homes'), esc(project.hero?.type || ''), ''],
     sizes.length ? [s('v2.f.sizes'), `${groupNumber(Math.min(...sizes), priceSpec.sep)}${Math.max(...sizes) !== Math.min(...sizes) ? ` – ${groupNumber(Math.max(...sizes), priceSpec.sep)}` : ''} ${areaUnit}`, sizeSub] : null,
@@ -272,7 +277,7 @@ export function renderV2Main(ctx) {
   ].filter(Boolean);
 
   const stripFacts = [
-    `<div data-nl-price><dt>${s('v2.price')}</dt><dd class="num">${priceMin ? esc(s('v2.priceFrom', { price: eur(priceMin) })) : onRequest}</dd><dd class="sub">${s('v2.plusVat')}</dd></div>`,
+    `<div data-nl-price><dt>${s('v2.price')}</dt><dd class="num">${priceMin ? esc(s('v2.priceFrom', { price: eur(priceMin) })) : onRequest}</dd><dd class="sub">${taxSub}</dd></div>`,
     bedMin != null && bedMax != null ? `<div><dt>${s('v2.bedrooms')}</dt><dd>${bedMin === bedMax ? bedMin : esc(s('v2.range', { min: bedMin, max: bedMax }))}</dd><dd class="sub"><span>${esc(project.hero?.type || '')}</span></dd></div>` : '',
     `<div><dt>${s('v2.completion')}</dt><dd>${esc(completion || onRequest)}</dd><dd class="sub">${esc(s(`v2.lic.${licenceStatus}.line`))}</dd></div>`,
     left ? `<div><dt>${s('v2.homesLeft')}</dt><dd>${esc(left)}</dd><dd class="sub">${checked ? esc(sDate('v2.checkedOn', checked)) : ''}</dd></div>` : '',
@@ -425,14 +430,14 @@ export function renderV2Main(ctx) {
     stages: computable ? stages : null,
     stageLabels: stages && !computable ? stages : null,
     gallery: gallery.map((g) => ({ src: existsSync(g.src.replace(/\.(jpe?g|png)$/i, '.webp')) ? g.src.replace(/\.(jpe?g|png)$/i, '.webp') : g.src, alt: g.alt, caption: g.caption, cat: g.cat })),
-    vat: VAT,
-    ajd: AJD,
+    vat: itpRate ? itpRate / 100 : VAT,
+    ajd: itpRate ? 0 : AJD,
     price: priceSpec,
     i18n: {
       askAbout: s('v2.askAbout', { ref: '{ref}' }),
-      plusVat: s('v2.plusVat'),
+      plusVat: taxSub,
       totalPrice: s('v2.totalPrice'),
-      vatOnStages: s('v2.vatOnStages'),
+      vatOnStages: itpRate ? s('v2.itpAtDeed') : s('v2.vatOnStages'),
       onRequest,
       imageOf: s('v2.imageOf', { i: '{i}', n: '{n}' }),
       floorPlan: s('v2.floorPlan'),
@@ -476,7 +481,7 @@ export function renderV2Main(ctx) {
 
   <header class="hdr pbar" id="v2bar" aria-label="${esc(name)}">
     <div class="hdr-in">
-      <a class="hdr-projname" href="#top">${esc(name)}<span>${priceMin ? esc(`${s('v2.priceFrom', { price: eur(priceMin) })} · ${s('v2.plusVat')}`) : ''}</span></a>
+      <a class="hdr-projname" href="#top">${esc(name)}<span>${priceMin ? esc(`${s('v2.priceFrom', { price: eur(priceMin) })} · ${taxSub}`) : ''}</span></a>
       <nav class="hdr-proj" aria-label="${t('aria.projectSections', locale)}">${navItems.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>
       <div class="hdr-tools"><a class="btn btn-primary btn-sm" href="#enquire" data-prefill>${esc(s('v2.bookViewing'))}</a></div>
     </div>
@@ -559,8 +564,8 @@ export function renderV2Main(ctx) {
       <div class="cost-wrap"><p class="cap">${esc(s('v2.costTotal'))}</p>
       <dl class="cost-lines num">
         <div><dt>${s('v2.price')}</dt><dd id="v2-c-price"></dd></div>
-        <div><dt>${esc(s('v2.vat10'))}</dt><dd id="v2-c-vat"></dd></div>
-        <div><dt>${esc(s('v2.ajd'))}</dt><dd id="v2-c-ajd"></dd></div>
+        <div><dt>${esc(itpRate ? s('v2.itpRate', { rate: groupNumber(itpRate, priceSpec.sep) }) : s('v2.vat10'))}</dt><dd id="v2-c-vat"></dd></div>
+        ${itpRate ? '' : `<div><dt>${esc(s('v2.ajd'))}</dt><dd id="v2-c-ajd"></dd></div>`}
         <div class="total"><dt>${esc(s('v2.totalBefore'))}</dt><dd id="v2-c-total"></dd></div>
       </dl></div>
       <div class="plan-actions">
@@ -630,7 +635,7 @@ export function renderV2Main(ctx) {
     <div class="card">
       <p class="rail-price-label">${esc(s('v2.priceFromLabel'))}</p>
       <p class="rail-price num">${priceMin ? esc(eur(priceMin)) : onRequest}</p>
-      <p class="rail-note">${esc(s('v2.plusVat').replace(/\.?$/, '.'))}${[Number.isFinite(avail) && total ? s('v2.homesLeftLine', { n: avail, total }) : '', checked ? sDate('v2.checkedOn', checked) : ''].filter(Boolean).map((x) => ` ${esc(x)}`).join(' ·')}</p>
+      <p class="rail-note">${esc(taxSub.replace(/\.?$/, '.'))}${[Number.isFinite(avail) && total ? s('v2.homesLeftLine', { n: avail, total }) : '', checked ? sDate('v2.checkedOn', checked) : ''].filter(Boolean).map((x) => ` ${esc(x)}`).join(' ·')}</p>
       <div class="rail-actions"><a class="btn btn-primary" href="#enquire" data-prefill>${esc(s('v2.bookViewing'))}</a><a class="btn btn-ghost" href="${esc(wa)}" target="_blank" rel="noopener" data-whatsapp-advisor data-project="${esc(name)}" data-intent="speak with an advisor"><svg><use href="#v2-chat"/></svg>${esc(s('v2.messageUsWhatsapp'))}</a></div>
       <div class="rail-direct"><a href="tel:+34645446624" dir="ltr">+34 645 44 66 24</a><a href="mailto:contact@nuevaliving.com">contact@nuevaliving.com</a></div>
       ${person(56)}

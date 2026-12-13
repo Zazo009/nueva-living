@@ -6340,6 +6340,26 @@ if (warnings.length) {
   }
 }
 
+// Assistants answering in Swedish or Spanish read llms.txt too: every language the site is
+// published in has its own list there, with its developments page and its connector page, so they
+// can send the reader to a page in the reader's language.
+let llmsLocaleChecked = 0;
+{
+  const llmsFile = path.join(root, 'dist/llms.txt');
+  if (fs.existsSync(llmsFile)) {
+    const llms = fs.readFileSync(llmsFile, 'utf8');
+    const locales = JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/locales.json'), 'utf8')).locales.filter((l) => l.urlPrefix);
+    for (const locale of locales) {
+      for (const page of ['developments.html', 'ai.html']) {
+        llmsLocaleChecked += 1;
+        if (!llms.includes(`(https://nuevaliving.com/${locale.urlPrefix}/${page})`)) {
+          fail('dist/llms.txt', `does not link ${locale.urlPrefix}/${page}: assistants answering in ${locale.label} would only find the English pages.`);
+        }
+      }
+    }
+  }
+}
+
 // The deploy-succeeded function carries its own copy of the IndexNow key (functions do not import
 // the build's modules). A key that drifts from the served key file makes every ping a 403.
 {
@@ -6347,6 +6367,46 @@ if (warnings.length) {
   const { INDEXNOW_KEY } = await import('./lib/ai_discovery.mjs');
   if (!fs.existsSync(fn) || !fs.readFileSync(fn, 'utf8').includes(`'${INDEXNOW_KEY}'`)) {
     fail('netlify/functions/deploy-succeeded.js', `does not carry the IndexNow key ${INDEXNOW_KEY} from scripts/lib/ai_discovery.mjs.`);
+  }
+}
+
+// Project pages: the structured data parses, the Product names no brand (Nueva Living does not
+// build the homes, and the developer is not public) and carries no areaServed (not a Product
+// property; the place is on the listing), the listing says when it was posted, and the fact block
+// is on the page. content/listing-dates.json is written by scripts/refresh_listing_dates.mjs.
+let listingSchemaChecked = 0;
+{
+  const datesFile = path.join(root, 'content/listing-dates.json');
+  const dates = fs.existsSync(datesFile) ? JSON.parse(fs.readFileSync(datesFile, 'utf8')) : {};
+  const locales = JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/locales.json'), 'utf8')).locales;
+  for (const entry of fs.readdirSync(path.join(root, 'content/liora-projects'), { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const recordFile = path.join(root, 'content/liora-projects', entry.name, 'project.json');
+    if (!fs.existsSync(recordFile)) continue;
+    const record = JSON.parse(fs.readFileSync(recordFile, 'utf8'));
+    if (!record.output || !fs.existsSync(path.join(root, 'dist', record.output))) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dates[record.slug] || ''))) {
+      fail('content/listing-dates.json', `${record.slug} has no listing date: run node scripts/refresh_listing_dates.mjs.`);
+    }
+    for (const locale of locales) {
+      const rel = locale.urlPrefix ? `${locale.urlPrefix}/${record.output}` : record.output;
+      const file = path.join(root, 'dist', rel);
+      if (!fs.existsSync(file)) continue;
+      listingSchemaChecked += 1;
+      const html = fs.readFileSync(file, 'utf8');
+      const nodes = [];
+      for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        try { nodes.push(JSON.parse(match[1])); } catch (error) { fail(`dist/${rel}`, `JSON-LD does not parse: ${error.message}`); }
+      }
+      const product = nodes.find((node) => node['@type'] === 'Product');
+      const listing = nodes.find((node) => node['@type'] === 'RealEstateListing');
+      if (!product) fail(`dist/${rel}`, 'has no Product node.');
+      if (product && ('brand' in product || 'areaServed' in product)) fail(`dist/${rel}`, 'the Product carries brand or areaServed again.');
+      if (!listing) fail(`dist/${rel}`, 'has no RealEstateListing node.');
+      if (listing && dates[record.slug] && listing.datePosted !== dates[record.slug]) fail(`dist/${rel}`, `datePosted ${listing.datePosted} is not the listing date ${dates[record.slug]}.`);
+      if (listing && listing.dateModified && listing.datePosted && listing.dateModified < listing.datePosted) fail(`dist/${rel}`, `dateModified ${listing.dateModified} is before datePosted ${listing.datePosted}.`);
+      if (!html.includes('data-fact-brief')) fail(`dist/${rel}`, 'has no fact block (scripts/lib/fact_brief.mjs).');
+    }
   }
 }
 
@@ -6586,5 +6646,5 @@ if (failures.length) {
     + `${titleLeadChecked} titles checked for leading with the query rather than the brand, `
     + `${stickyOffsetChecked} sticky rules checked for a derived header offset, `
     + `${leadSpamChecked} spam-rule sample set checked against real names, `
-    + `${overlayCaseChecked} overlay words checked for one capitalisation each, ${floorSegmentCaseChecked} floor label segments checked for phrase-position case, ${overlayFloorChecked} overlay floor labels checked against FLOOR_PARTS, ${overlayMediaChecked} overlay media lists checked for their images, ${kickerChecked} heading kickers checked for translation, ${englishLeakChecked} localised pages checked for untranslated body copy, ${layoutReadChecked} scripts checked for top-level layout reads, ${blockingCssChecked} pages checked for render-blocking third-party CSS, ${contrastChecked} text/ground colour pairs checked for contrast, ${deliveryDateChecked} translated facts checked against the English date, ${unitCellChecked} availability tables checked for English price and size cells, ${realNameChecked} project pages checked for the developer's own name, ${quarterLabelChecked} delivery labels checked for one quarter form per language, ${consentLayerChecked} fixed layers checked against the consent banner, ${cardPriceChecked} card price labels checked against their amount, ${priceRangeChecked} price filters checked against the cards they filter, ${fragmentLinkChecked} based pages checked for bare fragment links, ${runtimeStringChecked} runtime strings checked for every locale, ${cardFilterChecked} cards checked against the filter vocabulary, ${filterPillChecked} filter buttons checked for at least one card, ${sizeLabelChecked} unit size labels checked for one word per project, ${localePriceChecked} translated pages checked for English price formatting, ${overlayPriceChecked} overlay prices checked for one spelling per language, ${consentChecked} tagged pages checked for consent defaults ahead of the loader, ${landmarkCoordsChecked} landmark coordinates checked against the Costa del Sol, ${areaProjectsChecked} projects checked against their own area page, ${badgeSpellingChecked} card chrome strings checked for one spelling each, ${areaPlaceNamesChecked} area-guide strings checked for Spanish accents, ${areaHeroChecked} area guides checked for their own licensed hero photograph, ${inlineContrastChecked} inline text colours checked against the homepage grounds, ${hiddenRuleChecked} stylesheets checked for a hidden attribute that hides, ${areaRuleCopyChecked} builders checked for their own copy of the area rules, ${crmAreaChecked} projects checked for one area on the page and in the CRM, ${distanceRowsChecked} translated distance tables checked against their English figures, ${overlayStructuralChecked} structural fields checked for surviving localization, ${unitRatioChecked} card unit ratios checked against their own total, ${dropdownDecorationChecked} nav dropdown decoration cancels checked, ${areaDisplayNameChecked} project areas checked for a display name, ${scriptMixChecked} translated strings checked for one alphabet, ${indexFactsChecked} index facts checked against the project list, ${shareImageChecked} link previews checked for their own project's image, ${ownPreviewChecked} link previews checked for a picture of their own under 300 KB, ${metricLabelChecked} overlay metric labels checked for one word per language, ${factAgreementChecked} facts checked for agreeing with themselves inside their own project, ${footerShapeChecked} footers checked against the one shared shape, ${imageReviewChecked} project images checked against the review manifest, ${tagDelimiterChecked} pages checked for a closing tag missing its angle bracket, ${amenityCatalogueChecked} project amenities checked against the catalogue, ${pairShapeChecked} paired fields checked for a string where a pair belongs, ${amenityNoteChecked} amenity descriptions checked for all ten languages, ${addressFormChecked} table translations checked for one form of address per language, ${amenityOverlapChecked} project amenities checked for naming one thing twice, ${inlineScriptChecked} inline scripts checked for parsing, ${profileFactsChecked} organisation nodes checked against the business profile's own facts, ${areaMeasureChecked} built-area labels checked against the usable-area word, ${overlayShapeChecked} overlay arrays checked against their English length, ${diacriticChecked} translated values checked for words missing their accent, ${offPlanTermChecked} off-plan sentences checked against the construction word, ${scriptSkeletonChecked} inline scripts checked for code rewritten by a translation, ${leadFieldChecked} lead fields checked for surviving the forwarder, ${eventNameChecked} mapped conversions checked against their emission site, ${conversionFlagChecked} conversion flags checked for double-counting one action, ${discoveryStatusChecked} project statuses checked for a string-table entry, ${bannedTermChecked} project overlays checked against the settled terminology, ${runtimeLabelChecked} script-written labels checked against the English build, ${walkthroughChecked} walkthrough rooms checked against their plan, gallery and translations, ${mcpEntryChecked} connector entries checked for the real name and developer, ${cardSizeChecked} card size lists checked against their price list, ${chatKnowledgeChecked} chat pages checked for saying nothing their published page does not, ${heroAreaChecked} area guides checked for a place in the homepage search and the area count, ${planThumbChecked} PDF unit plans checked for a picture of their own.`);
+    + `${overlayCaseChecked} overlay words checked for one capitalisation each, ${floorSegmentCaseChecked} floor label segments checked for phrase-position case, ${overlayFloorChecked} overlay floor labels checked against FLOOR_PARTS, ${overlayMediaChecked} overlay media lists checked for their images, ${kickerChecked} heading kickers checked for translation, ${englishLeakChecked} localised pages checked for untranslated body copy, ${layoutReadChecked} scripts checked for top-level layout reads, ${blockingCssChecked} pages checked for render-blocking third-party CSS, ${contrastChecked} text/ground colour pairs checked for contrast, ${deliveryDateChecked} translated facts checked against the English date, ${unitCellChecked} availability tables checked for English price and size cells, ${realNameChecked} project pages checked for the developer's own name, ${quarterLabelChecked} delivery labels checked for one quarter form per language, ${consentLayerChecked} fixed layers checked against the consent banner, ${cardPriceChecked} card price labels checked against their amount, ${priceRangeChecked} price filters checked against the cards they filter, ${fragmentLinkChecked} based pages checked for bare fragment links, ${runtimeStringChecked} runtime strings checked for every locale, ${cardFilterChecked} cards checked against the filter vocabulary, ${filterPillChecked} filter buttons checked for at least one card, ${sizeLabelChecked} unit size labels checked for one word per project, ${localePriceChecked} translated pages checked for English price formatting, ${overlayPriceChecked} overlay prices checked for one spelling per language, ${consentChecked} tagged pages checked for consent defaults ahead of the loader, ${landmarkCoordsChecked} landmark coordinates checked against the Costa del Sol, ${areaProjectsChecked} projects checked against their own area page, ${badgeSpellingChecked} card chrome strings checked for one spelling each, ${areaPlaceNamesChecked} area-guide strings checked for Spanish accents, ${areaHeroChecked} area guides checked for their own licensed hero photograph, ${inlineContrastChecked} inline text colours checked against the homepage grounds, ${hiddenRuleChecked} stylesheets checked for a hidden attribute that hides, ${areaRuleCopyChecked} builders checked for their own copy of the area rules, ${crmAreaChecked} projects checked for one area on the page and in the CRM, ${distanceRowsChecked} translated distance tables checked against their English figures, ${overlayStructuralChecked} structural fields checked for surviving localization, ${unitRatioChecked} card unit ratios checked against their own total, ${dropdownDecorationChecked} nav dropdown decoration cancels checked, ${areaDisplayNameChecked} project areas checked for a display name, ${scriptMixChecked} translated strings checked for one alphabet, ${indexFactsChecked} index facts checked against the project list, ${shareImageChecked} link previews checked for their own project's image, ${ownPreviewChecked} link previews checked for a picture of their own under 300 KB, ${metricLabelChecked} overlay metric labels checked for one word per language, ${factAgreementChecked} facts checked for agreeing with themselves inside their own project, ${footerShapeChecked} footers checked against the one shared shape, ${imageReviewChecked} project images checked against the review manifest, ${tagDelimiterChecked} pages checked for a closing tag missing its angle bracket, ${amenityCatalogueChecked} project amenities checked against the catalogue, ${pairShapeChecked} paired fields checked for a string where a pair belongs, ${amenityNoteChecked} amenity descriptions checked for all ten languages, ${addressFormChecked} table translations checked for one form of address per language, ${amenityOverlapChecked} project amenities checked for naming one thing twice, ${inlineScriptChecked} inline scripts checked for parsing, ${profileFactsChecked} organisation nodes checked against the business profile's own facts, ${areaMeasureChecked} built-area labels checked against the usable-area word, ${overlayShapeChecked} overlay arrays checked against their English length, ${diacriticChecked} translated values checked for words missing their accent, ${offPlanTermChecked} off-plan sentences checked against the construction word, ${scriptSkeletonChecked} inline scripts checked for code rewritten by a translation, ${leadFieldChecked} lead fields checked for surviving the forwarder, ${eventNameChecked} mapped conversions checked against their emission site, ${conversionFlagChecked} conversion flags checked for double-counting one action, ${discoveryStatusChecked} project statuses checked for a string-table entry, ${bannedTermChecked} project overlays checked against the settled terminology, ${runtimeLabelChecked} script-written labels checked against the English build, ${walkthroughChecked} walkthrough rooms checked against their plan, gallery and translations, ${mcpEntryChecked} connector entries checked for the real name and developer, ${cardSizeChecked} card size lists checked against their price list, ${chatKnowledgeChecked} chat pages checked for saying nothing their published page does not, ${heroAreaChecked} area guides checked for a place in the homepage search and the area count, ${planThumbChecked} PDF unit plans checked for a picture of their own, ${llmsLocaleChecked} locale pages checked for a link in llms.txt, ${listingSchemaChecked} project pages checked for their listing schema and fact block.`);
 }

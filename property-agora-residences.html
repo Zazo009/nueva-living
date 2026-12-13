@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/fonts/google/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/google/liora-fonts.css">
   <link rel="stylesheet" href="assets/liora/liora-pages.css?v=9">
-  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=11ecc31a1c2c">
+  <link rel="stylesheet" href="assets/liora/nueva-property-v2.css?v=9c07562c0df3">
   <link rel="stylesheet" href="assets/liora/nueva-location-map.css?v=4754aeca5b2c">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" /></noscript>
@@ -46,11 +46,12 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "RealEstateListing",
   "name": "Agora Residences - Apartments in Estepona Centre",
   "description": "Three two-bedroom apartments in a boutique building of four in the centre of Estepona: 60.4 sqm interior with terraces, lift, end of build listed for Q2 2028, from EUR 699,000 plus VAT.",
   "url": "https://nuevaliving.com/property-agora-residences.html",
   "inLanguage": "en",
+  "datePosted": "2026-10-11",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Nueva Living",
@@ -59,6 +60,20 @@
   "primaryImageOfPage": "https://nuevaliving.com/assets/liora/projects/agora-residences/media/corner-facade.jpg",
   "publisher": {
     "@id": "https://nuevaliving.com/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://nuevaliving.com/property-agora-residences.html#product"
+  },
+  "contentLocation": {
+    "@type": "Place",
+    "@id": "https://nuevaliving.com/property-agora-residences.html#place",
+    "name": "Estepona town centre",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Estepona",
+      "addressRegion": "Málaga",
+      "addressCountry": "ES"
+    }
   }
 }
   </script>
@@ -69,11 +84,8 @@
   "name": "Agora Residences",
   "description": "Three two-bedroom apartments available in a boutique building of four homes in the centre of Estepona, next to the town hall and minutes from the old town and the beaches. End of build is listed for the second quarter of 2028. From EUR 699,000 plus VAT.",
   "image": "https://nuevaliving.com/assets/liora/projects/agora-residences/media/corner-facade.jpg",
+  "@id": "https://nuevaliving.com/property-agora-residences.html#product",
   "category": "Residence",
-  "brand": {
-    "@type": "Brand",
-    "name": "Nueva Living"
-  },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "EUR",
@@ -81,11 +93,78 @@
     "highPrice": 749000,
     "offerCount": 3,
     "availability": "https://schema.org/InStock",
-    "url": "https://nuevaliving.com/property-agora-residences.html"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "Estepona, Málaga, Spain"
+    "url": "https://nuevaliving.com/property-agora-residences.html",
+    "offers": [
+      {
+        "@type": "Offer",
+        "sku": "1",
+        "price": 699000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-agora-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Agora, 1",
+          "numberOfBedrooms": 2,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 78.43,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-agora-residences.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "2",
+        "price": 699000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-agora-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Agora, 2",
+          "numberOfBedrooms": 2,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 78.43,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-agora-residences.html#place"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "sku": "3",
+        "price": 749000,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://nuevaliving.com/property-agora-residences.html#availability",
+        "itemOffered": {
+          "@type": "Apartment",
+          "name": "Agora, 3",
+          "numberOfBedrooms": 2,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": 78.43,
+            "unitCode": "MTK",
+            "unitText": "m²",
+            "description": "built area"
+          },
+          "containedInPlace": {
+            "@id": "https://nuevaliving.com/property-agora-residences.html#place"
+          }
+        }
+      }
+    ]
   }
 }
   </script>
@@ -403,6 +482,13 @@
 
   <div class="layout">
   <div class="main">
+
+  <section class="fact-brief sec" id="at-a-glance" aria-labelledby="fact-brief-title" data-fact-brief>
+    <div class="fact-brief-in">
+      <h2 class="fact-brief-title" id="fact-brief-title">Agora at a glance</h2>
+      <dl class="fact-brief-list"><div><dt>Location</dt><dd>Estepona town centre</dd></div><div><dt>Prices</dt><dd>€699,000 to €749,000, plus VAT</dd></div><div><dt>Bedrooms</dt><dd>2</dd></div><div><dt>Completion</dt><dd>Q2 2028</dd></div><div><dt>Build stage</dt><dd>Off-plan</dd></div></dl>
+    </div>
+  </section>
 
   <section class="sec" id="overview" aria-labelledby="v2-h-overview">
     <h2 id="v2-h-overview">The development</h2>
