@@ -3,6 +3,66 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-14, branch `seo/20261214` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209` (Elviria Hills, es purchase-costs guide, sv San
+Pedro) and `seo/20261211` (villa segment pages, Nueva Andalucia, Benalmadena). Their pages,
+the segment pages and `content/nueva-areas.json` were left alone; their log entries live on
+those branches, so this file will need a trivial merge.
+
+**Numbers, 16 Nov to 13 Dec 2026 against 19 Oct to 15 Nov (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 401 | 389 |
+| Organic Search sessions | 92 | 112 |
+| AI Assistant sessions | 95 | 81 |
+| Key events, all / organic / AI | 28 / 5 / 8 | 24 / 4 / 12 |
+| Google clicks / impressions / position (28 days) | 70 / 8,657 / 32.1 | 71 / 8,483 / 31.0 (9 Nov to 6 Dec) |
+
+Paid Social went from 35 sessions to 0 and Organic Social from 44 to 72; neither is SEO.
+
+**Earlier changes:** `seo/20261207` was merged on 10 December, so four days of a 28-day window
+are after it: too early to judge. For the record, "villas for sale cortijo blanco" is 170 at
+17.2 (162 at 18.6 before) and "property for sale cortijo blanco" 179 at 28.0 (182 at 30.7),
+still 1 click. Area pages, now: es/area-marbella 458 at 54.8, es/area-estepona 219 at 52.3,
+es/area-benahavis 131 at 45.2, area-casares 122 at 33.9, de/area-marbella 103 at 46.4; control
+area-mijas-fuengirola 67 at 40.2. Compare again around 7 January. `seo/20261213` (schema, fact
+block, llms.txt) was merged on 13 December: measure from mid-January.
+
+**Changed:**
+
+1. `property-bel-air-villa-collection`, all ten languages: title and meta description. The
+   titles led with "Villas for sale in Estepona" and named Bel Air last; people search for the
+   place: "bel air villas" 12 at 10.0, "new developments in bel air" 11 at 12.0, "belair villas"
+   5 at 12.0, "villas en venta bel air" 5 at 17.2, "nuevas promociones bel air" 4 at 27.8,
+   "villa belair" 4 at 23.3, 0 clicks on all. es page: 36 impressions at 16.1. Titles now open
+   with villas in Bel Air and carry the starting price; descriptions open with "new
+   development in Bel Air" in each language and give the record's figures (15 villas, 4
+   bedrooms, 581 m², plots 986 to 1,172 m², private pool, from 2,400,000 + VAT). The delivery
+   date (Q4 2026) was left out of the snippet on purpose: it is this month and the record has
+   not been re-read against the developer since.
+2. `property-tyrian`, all ten languages: title. The nine locales used the generated pattern
+   ("Apartamentos y áticos en Estepona — Tyrian | Nueva Living"; Russian read "в районе
+   Эстепона"), which says neither beachfront nor price. es: 29 impressions at 16.4 plus 4 on the
+   URL without `.html`; "tyrian estepona precios" 4 at 18.8. Each overlay now has its own title
+   with Tyrian, Estepona, beachfront and the starting price.
+
+**What to measure (28 days before and after the merge date):** clicks and CTR for the Bel Air
+queries above and for en, es property-bel-air-villa-collection; es/property-tyrian CTR. Small
+numbers: a few clicks either way is noise.
+
+**Ideas for later runs:**
+
+- "nowe osiedla w marbelli" 14 at 15.7 and "osiedla w budowie marbella" 13 at 15.9: the pl
+  area-marbella title already says "Nowe osiedla w Marbelli" and its H1 changed on 10 December.
+  Wait.
+- "real estate agent aloha park" 10 at 2.0 and "mäklare aloha park" 22 at 3.5, 0 clicks: resale
+  agent intent, not ours. Leave.
+- "ready to move in penthouses estepona" 18 at 8.2: segment page, touched by `seo/20261211`.
+- GA4 table search could not be driven by URL this run, so per-page numbers for languages other
+  than es are incomplete; the query report covered all 554 queries.
+
 ## 2026-12-07, branch `seo/20261207` (awaiting the owner's review)
 
 First run: no earlier changes to evaluate.
