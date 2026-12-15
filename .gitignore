@@ -46,3 +46,15 @@ tools/forms/node_modules/
 tools/forms/report.txt
 tools/forms/package-lock.json
 tools/forms/chain.log
+
+# New project images go to R2, not git (scripts/r2_images.mjs). Git keeps tracking
+# every image it already has -- an ignore rule never untracks a file -- so this only
+# refuses NEW image files under projects/. Upload them with
+# `node scripts/r2_images.mjs push`, which records them in content/r2-images.json;
+# the build fetches them back before it runs.
+/assets/liora/projects/**/*.jpg
+/assets/liora/projects/**/*.jpeg
+/assets/liora/projects/**/*.png
+/assets/liora/projects/**/*.webp
+/assets/liora/projects/**/*.avif
+/assets/liora/projects/**/*.gif

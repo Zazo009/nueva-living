@@ -12,7 +12,7 @@ messages carry the reasoning.
 Run the whole chain, in this order, or not at all:
 
 ```
-node scripts/check_capi_payload.mjs && node scripts/stage_pages.mjs && \
+node scripts/r2_images.mjs && node scripts/check_capi_payload.mjs && node scripts/stage_pages.mjs && \
 node scripts/build_footer_pages.mjs && \
 node scripts/build_property_pages.mjs && node scripts/build_segment_pages.mjs && \
 node scripts/build_homepage_locales.mjs && node scripts/build_developments_locales.mjs && \
@@ -88,6 +88,17 @@ confirm refuses. One existing exception, left on purpose: La Resina Valley Villa
 tour hosted on the marketer's account; the host is visible only in page source. Do not re-flag it.
 
 ## Images
+
+**New project images are not committed.** Since December 2026 `.gitignore` refuses new
+image files under `assets/liora/projects/` (files git already tracked stay tracked). They go
+to R2: `node scripts/r2_images.mjs push [--project=<slug>]` uploads them, records path, size
+and sha256 in `content/r2-images.json`, adds the project's route to the media worker and
+deploys it. Commit the manifest and `infra/media-worker/` with the project, and run `push`
+**before** `git push`: Netlify's build starts with `r2_images.mjs`, which downloads the listed
+files from the live site and fails the deploy if one is missing. Locally the same step fails on
+an image that git ignores and the manifest does not list. In a fresh clone or worktree,
+`node scripts/r2_images.mjs` fetches them.
+
 
 Source ≤2000px, quality 82, progressive; `scripts/generate_image_derivatives.py`
 makes the webp/avif.

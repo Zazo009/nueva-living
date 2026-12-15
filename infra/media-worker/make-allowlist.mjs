@@ -29,6 +29,12 @@ const keys = [];
   }
 })(path.join(dist, 'assets'));
 
-keys.sort();
-fs.writeFileSync(path.join(here, 'src', 'published.json'), JSON.stringify(keys, null, 1) + '\n');
-console.log(`${keys.length} published videos and PDFs written to src/published.json`);
+// Project images that live in R2 rather than git (scripts/r2_images.mjs). They are in
+// dist/ too, but the build cannot tell them from images Netlify serves, so the
+// committed manifest is the list.
+const manifest = path.resolve(here, '..', '..', 'content', 'r2-images.json');
+if (fs.existsSync(manifest)) keys.push(...Object.keys(JSON.parse(fs.readFileSync(manifest, 'utf8'))));
+
+const list = [...new Set(keys)].sort();
+fs.writeFileSync(path.join(here, 'src', 'published.json'), JSON.stringify(list, null, 1) + '\n');
+console.log(`${list.length} published files (videos, PDFs and R2 images) written to src/published.json`);

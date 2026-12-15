@@ -22,7 +22,12 @@
   # check_crm_property_sync runs beside it, for the same reason: a project the
   # CRM refuses still publishes here, and the only sign is one "sync skipped"
   # line in the log.
-  command = "node scripts/check_capi_payload.mjs && node scripts/check_crm_property_sync.mjs && node scripts/check_credential_whitespace.mjs && node scripts/stage_pages.mjs && node scripts/build_footer_pages.mjs && node scripts/build_property_pages.mjs && node scripts/build_segment_pages.mjs && node scripts/build_homepage_locales.mjs && node scripts/build_developments_locales.mjs && node scripts/build_static_page_locales.mjs && node scripts/verify_build_idempotent.mjs && node scripts/build_dist.mjs && node scripts/audit_site_consistency.mjs"
+  #
+  # r2_images runs before anything reads an image: project images added since
+  # December 2026 are in R2, not git, and it downloads them (hash-checked) from the
+  # live site, where the media worker serves them, so every later step finds them
+  # on disk as before. It fails the deploy when a file cannot be fetched.
+  command = "node scripts/r2_images.mjs && node scripts/check_capi_payload.mjs && node scripts/check_crm_property_sync.mjs && node scripts/check_credential_whitespace.mjs && node scripts/stage_pages.mjs && node scripts/build_footer_pages.mjs && node scripts/build_property_pages.mjs && node scripts/build_segment_pages.mjs && node scripts/build_homepage_locales.mjs && node scripts/build_developments_locales.mjs && node scripts/build_static_page_locales.mjs && node scripts/verify_build_idempotent.mjs && node scripts/build_dist.mjs && node scripts/audit_site_consistency.mjs"
 
 [functions]
   directory = "netlify/functions"
