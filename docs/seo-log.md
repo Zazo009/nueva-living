@@ -3,6 +3,64 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-16, branch `seo/20261216` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`. Their pages were
+left alone (sv San Pedro, es/nl Nueva Andalucia, sv Benalmádena, Elviria Hills, Bel Air, Tyrian,
+the segment pages). Their log entries live on those branches; this file and
+`content/nueva-areas.json` (different lines) and `content/sitemap-lastmod.json` will need a
+trivial merge and a rebuild.
+
+**Numbers, 18 Nov to 15 Dec 2026 against 21 Oct to 17 Nov (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 389 | 404 |
+| Direct sessions / key-event rate | 125 / 8.8% | 119 / 5.0% |
+| AI Assistant sessions / key-event rate | 91 / 7.7% | 84 / 11.9% |
+| Organic Search sessions / key-event rate | 89 / 2.2% | 113 / 6.2% |
+| Organic Social sessions | 78 | 45 |
+| Key events, all | 22 | 30 |
+
+Search Console (28 days): the query report lists 250 rows; the page report puts es/area-marbella
+494 at 54.8, property-cortijo-blanco-villa-collection 340 at 22.8 (1 click), es/area-estepona 237
+at 51.6, area-casares 125 at 33.5, es/area-san-pedro-alcantara 46 at 10.5 (0 clicks).
+
+**Earlier changes:** `seo/20261207` merged 10 December, `seo/20261213` merged 13 December: six and
+three days of data, too early. For the record: "villas for sale cortijo blanco" is not in the top
+rows now; cortijo-blanco en 340 at 22.8 (324 at 25.1 at baseline); es/area-marbella 494 at 54.8
+(378 at 55.6); es/area-estepona 237 at 51.6 (204 at 53.7); area-casares 125 at 33.5 (116 at 31.0);
+control area-mijas-fuengirola 66 at 39.3. Compare around 7 January.
+
+**Changed:**
+
+1. **The year out of 25 area-guide titles** (`content/nueva-areas.json`): en Marbella, Estepona,
+   Casares, Benahavís, Benalmádena, Torremolinos; es/fr/de/ru/pl San Pedro; es/de/ru/ar/nl/pl/no
+   Benalmádena and Torremolinos. They said "Prices 2026" / "kaufen 2026" / "ceny 2026" and would
+   read as last year's page from 1 January. "2027" would be wrong: the price figures on these pages
+   are the June and August 2026 Idealista and Fotocasa averages. Wording otherwise unchanged, so
+   the H1 test from `seo/20261207` stays readable. Guide titles in `scripts/build_dist.mjs` and
+   `scripts/build_footer_pages.mjs` still carry "(2026)" (how-buying-works, purchase-costs,
+   off-plan-vs-resale, the from-abroad guides); left for a run after `seo/20261209` (which edits
+   the es purchase-costs title) is merged.
+2. **es/area-san-pedro-alcantara**, title and description. 46 impressions at 10.5, 0 clicks.
+   Title "Obra nueva en San Pedro de Alcántara 2026" → "Obra nueva en venta en San Pedro de
+   Alcántara". Description now names what is for sale (pisos, áticos, adosados, villas) from the
+   eight featured projects.
+
+**Expect:** 1 protects CTR from January rather than adding any. 2 is a click-through test on a
+page already on page one: one or two clicks in 28 days would be the signal, and is still noise.
+
+**Ideas for later runs:**
+
+- "new build penthouses near estepona" 30 at 14.3 (segment page, wait for `seo/20261211`).
+- es guides at positions 6-10 with no clicks: guide-how-buying-works 21 at 6.2,
+  guide-buying-from-sweden 21 at 6.4, guide-bank-guarantee-off-plan-spain 31 at 10.2
+  ("aval bancario para compra vivienda" 4 at 38.8).
+- property-aida 36 at 9.8 (1 click), "aida marbella" 7 at 21.
+- "neubau immobilie marbella" 55 at 39.8 and "new build properties for sale in casares" 97 at
+  37.8: pages touched on 10 December, wait.
+
 ## 2026-12-07, branch `seo/20261207` (awaiting the owner's review)
 
 First run: no earlier changes to evaluate.
