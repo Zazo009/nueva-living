@@ -3,6 +3,66 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-18, branch `seo/20261218` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`. Their
+pages were left alone, the segment pages included. Their log entries live on those branches; this
+file, `content/nueva-areas.json` (different lines) and `content/sitemap-lastmod.json` need a small
+merge and a rebuild.
+
+**Numbers, 20 Nov to 17 Dec 2026 against 23 Oct to 19 Nov (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 365 | 382 |
+| Organic Search sessions / key events | 89 / 2 | 90 / 7 |
+| AI Assistant sessions / key events | 88 / 7 | 86 / 13 |
+| Direct sessions / key events | 107 / 9 | 117 / 9 |
+| Organic Social sessions | 74 | 47 |
+| Paid Social sessions | 0 | 35 |
+| Key events, all | 19 | 33 |
+
+Google, 28 days: 66 clicks, 8,989 impressions, position 33.0 (landing-page report). Google's own
+AI answers: 445 impressions, 17 clicks (577 and 19 before). Search Console had no data for 17 December.
+
+**Earlier changes:** `seo/20261207` merged 10 December, `seo/20261213` merged 13 December: about a
+week of a 28-day window, too early to judge. Now against the 7 December baseline: nl/area-estepona
+523 at 41.6 (530 at 43.5), nl/area-marbella 190 at 53.5 (242 at 52.8), nl/area-benahavis 183 at 27.5
+(158 at 27.7), es/area-marbella 495 at 55.0 (378 at 55.6), es/area-estepona 243 at 51.5 (204 at 53.7),
+sv/area-casares 146 at 30.4 (138 at 30.0), cortijo-blanco en 334 at 23.1 (324 at 25.1). Control
+nl/area-mijas-fuengirola 216 at 39.5 (244 at 41.3), en 68 at 40.5 (97 at 42.5). The control moved up
+about as much as the changed pages, so nothing here shows an effect yet. Compare around 7 January.
+
+**Changed:**
+
+1. `property-estepona-pool-villas`, title, ten languages: now name, finished / ready to move in,
+   starting price. Baseline en: 32 at 7.1, 1 click.
+2. `property-altamira-hills-residences`, title and description, ten languages. The nine locales used
+   the generated title with the name last and no price; descriptions ran to 180+ characters.
+   Baseline: en 24 at 10.5, 0 clicks; es 13 at 14.4 (URL without `.html`). "altamira marbella" 3 at 6.0.
+3. `sv/area-nueva-andalucia`, title, description, H1: the H1 did not say "nyproduktion". Baseline
+   35 at 23.0, 0 clicks; "nybyggnation fastigheter till salu i aloha nueva andalucia" 25 at 45.0.
+4. `ar/property-meridian-golf-villas`, title: the generated one said "a villa in Estepona" in the
+   singular, without the full name or a price. Baseline 13 at 12.2, 0 clicks.
+
+**Expect:** 1, 2 and 4 are click-through tests on pages at positions 7 to 14; one or two clicks in
+28 days is the most these volumes can show, and is still noise. 3 is a position bet.
+
+**For the owner, not changed:** the v2 project template, and so the fact block, prints "plus VAT" beside the price
+on 26 projects whose own source note says the price list does not say whether VAT is included
+(both project pages 1 and 2 above among them). The wording is the template's default
+(`scripts/lib/property_v2.mjs`, followed by `scripts/lib/fact_brief.mjs`). Confirm with the developers, or drop the tax words where the basis is
+unknown. The new titles and descriptions do not mention VAT.
+
+**Ideas for later runs:**
+
+- New Golden Mile: four Swedish "till salu i new golden mile estepona" queries, 180 impressions at
+  35 to 48, while `new-build-homes-new-golden-mile` ranks in English (235 at 54.8) and the Swedish
+  page is not in the top 100. Segment page: wait for `seo/20261211`, then put Estepona and
+  "fastigheter till salu" in the Swedish title and link to it from sv/area-estepona.
+- es/new-build-villas-marbella 98 at 18.6, 1 click; "villa obra nueva marbella" 64 at 26.8. Same wait.
+- es/area-casares 46 at 11.4, 0 clicks: H1 changed on 10 December, wait until January.
+
 ## 2026-12-07, branch `seo/20261207` (awaiting the owner's review)
 
 First run: no earlier changes to evaluate.
