@@ -17,7 +17,7 @@ export const FOOTER_PAGE_ENTRIES_GROUP_B = [
     sv: 'Så köper ni nyproduktion',
     no: 'Slik kjøper du nybygg'
   },
-  { find: 'How to Buy Off-Plan or a New-Build in Spain: 7 Steps (2026)', es: 'Cómo comprar obra nueva en España: los 7 pasos', fr: 'Acheter dans le neuf en Espagne : les 7 étapes', de: 'Neubau in Spanien kaufen: die 7 Schritte', ru: 'Как купить новостройку в Испании: 7 шагов', ar: 'شراء عقار جديد في إسبانيا: 7 خطوات', nl: 'Nieuwbouw kopen in Spanje: de 7 stappen', pl: 'Zakup od dewelopera w Hiszpanii: 7 kroków', sv: 'Köpa nyproduktion i Spanien: 7 steg', no: 'Kjøpe nybygg i Spania: kjøpekontrakt og skjøte' },
+  { find: 'How to Buy Off-Plan or a New-Build in Spain: 7 Steps', es: 'Cómo comprar obra nueva en España: los 7 pasos', fr: 'Acheter dans le neuf en Espagne : les 7 étapes', de: 'Neubau in Spanien kaufen: die 7 Schritte', ru: 'Как купить новостройку в Испании: 7 шагов', ar: 'شراء عقار جديد في إسبانيا: 7 خطوات', nl: 'Nieuwbouw kopen in Spanje: de 7 stappen', pl: 'Zakup od dewelopera w Hiszpanii: 7 kroków', sv: 'Köpa nyproduktion i Spanien: 7 steg', no: 'Kjøpe nybygg i Spania: kjøpekontrakt og skjøte' },
   {
     find: 'The seven steps to buying an off-plan or new-build home on the Costa del Sol: reservation, private contract, bank guarantee, legal checks and handover.',
     es: 'Los siete pasos para comprar obra nueva o sobre plano en la Costa del Sol: reserva, contrato privado, aval bancario, revisión legal y entrega de llaves.',

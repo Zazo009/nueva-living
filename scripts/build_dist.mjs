@@ -245,7 +245,7 @@ const basePageMeta = {
     type: 'article'
   },
   'guide-mortgage-habeno.html': {
-    title: 'Mortgages for Costa del Sol New-Builds with Habeno (2026)',
+    title: 'Mortgages for Costa del Sol New-Builds with Habeno',
     description: 'Nueva Living partners with Habeno, a mortgage broker for international buyers in Spain: how the process runs and what to settle before you apply.',
     path: '/guide-mortgage-habeno.html',
     type: 'article'
@@ -257,7 +257,7 @@ const basePageMeta = {
     type: 'article'
   },
   'guide-new-build-warranties-snagging.html': {
-    title: 'New-Build Warranties and Snagging in Spain (2026)',
+    title: 'New-Build Warranties and Snagging in Spain',
     description: 'The ten, three and one-year guarantees on a Spanish new-build: who is liable under each, which one is insured by law, and when the clock starts.',
     path: '/guide-new-build-warranties-snagging.html',
     type: 'article'
@@ -269,19 +269,19 @@ const basePageMeta = {
     type: 'article'
   },
   'guide-buying-from-norway.html': {
-    title: 'Buying a Spanish New-Build from Norway (2026)',
+    title: 'Buying a Spanish New-Build from Norway',
     description: 'Buying a Costa del Sol new-build from Norway: where the NIE is applied for, what a representative needs, and which tax questions to take to a Norwegian adviser.',
     path: '/guide-buying-from-norway.html',
     type: 'article'
   },
   'guide-buying-from-sweden.html': {
-    title: 'Buying a Spanish New-Build from Sweden (2026)',
+    title: 'Buying a Spanish New-Build from Sweden',
     description: 'Buying a Costa del Sol new-build from Sweden: where the NIE is applied for, what a representative needs, and which tax questions to take to a Swedish adviser.',
     path: '/guide-buying-from-sweden.html',
     type: 'article'
   },
   'guide-buying-from-netherlands.html': {
-    title: 'Buying a Spanish New-Build from the Netherlands (2026)',
+    title: 'Buying a Spanish New-Build from the Netherlands',
     description: 'Buying a Costa del Sol new-build from the Netherlands: where the NIE is applied for, what a representative needs, and which tax questions to take to a Dutch adviser.',
     path: '/guide-buying-from-netherlands.html',
     type: 'article'
@@ -391,7 +391,7 @@ const basePageMeta = {
     // no other language.
   },
   'guide-how-buying-works.html': {
-    title: 'How to Buy Off-Plan or a New-Build in Spain: 7 Steps (2026)',
+    title: 'How to Buy Off-Plan or a New-Build in Spain: 7 Steps',
     description: 'The seven steps to buying an off-plan or new-build home on the Costa del Sol: reservation, private contract, bank guarantee, legal checks and handover.',
     path: '/guide-how-buying-works.html',
     type: 'article',
@@ -402,7 +402,7 @@ const basePageMeta = {
     // no other language.
   },
   'guide-off-plan-vs-resale.html': {
-    title: 'Off-Plan vs Resale Property on the Costa del Sol (2026)',
+    title: 'Off-Plan vs Resale Property on the Costa del Sol',
     description: 'Off-plan vs resale on the Costa del Sol in 2026: price, payment structure, bank guarantees, LOE warranty, timelines and which one suits your plan.',
     path: '/guide-off-plan-vs-resale.html',
     type: 'article'

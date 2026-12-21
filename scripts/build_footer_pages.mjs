@@ -825,7 +825,7 @@ const pages = [
   {
     file: 'guide-how-buying-works.html',
     datePublished: '2026-08-12',
-    title: 'How to Buy Off-Plan or a New-Build in Spain: 7 Steps (2026)',
+    title: 'How to Buy Off-Plan or a New-Build in Spain: 7 Steps',
     breadcrumbTitle: 'How Buying Works',
     description: 'The seven steps to buying an off-plan or new-build home on the Costa del Sol: reservation, private contract, bank guarantee, legal checks and handover.',
     heroImage: 'assets/liora/viewing/scene-13.jpg',
@@ -1992,7 +1992,7 @@ const pages = [
   {
     file: 'guide-off-plan-vs-resale.html',
     datePublished: '2026-08-12',
-    title: 'Off-Plan vs Resale Property on the Costa del Sol (2026)',
+    title: 'Off-Plan vs Resale Property on the Costa del Sol',
     breadcrumbTitle: 'Off-Plan vs Resale',
     description: 'Off-plan vs resale on the Costa del Sol in 2026: price, payment structure, bank guarantees, LOE warranty, timelines and which one suits your plan.',
     heroImage: 'assets/liora/projects/benahavis-ridge-residences/media/aerial-dusk-pool.jpg',
