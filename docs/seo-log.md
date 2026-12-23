@@ -3,6 +3,80 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-23, branch `seo/20261223` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
+`seo/20261221`. Their pages were left alone, the English Benahavís guide among them (its title is in
+`seo/20261216`). This file, `content/nueva-areas.json` (different lines), `scripts/build_dist.mjs`,
+`scripts/build_footer_pages.mjs` and `content/sitemap-lastmod.json` need a small merge and a rebuild.
+
+**Numbers, 25 Nov to 22 Dec 2026 against 28 Oct to 24 Nov (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 303 | 398 |
+| Direct sessions / key events | 92 / 5 | 122 / 12 |
+| Organic Search sessions / key events | 76 / 2 | 84 / 6 |
+| AI Assistant sessions / key events | 74 / 4 | 97 / 13 |
+| Organic Social sessions / key events | 54 / 0 | 54 / 1 |
+| Paid Social sessions | 0 | 35 |
+| Key events, all | 11 | 36 |
+| Google clicks / impressions / position | 66 / 9,865 / 34.7 | 92 / 8,685 / 29.6 |
+
+All 596 queries and all 621 landing pages were read this time. Search Console had no clicks yet for
+the last three days of the window. The new impressions are mostly at positions 40 to 60, which is
+what pulls the average position down.
+
+**Earlier changes.** `seo/20261218` merged 18 December: too early (property-estepona-pool-villas en
+32 at 6.7, 1 click; property-altamira-hills-residences en 21 at 11.4, 0 clicks;
+sv/area-nueva-andalucia 59 at 24.8, 0 clicks, baseline 35 at 23.0). `seo/20261207` merged 10 December,
+under half of a 28-day window: nl/area-estepona 525 at 43.1 (530 at 43.5), nl/area-marbella 193 at
+54.8 (242 at 52.8), nl/area-benahavis 177 at 28.1 (158 at 27.7), es/area-marbella 436 at 54.9 (378 at
+55.6), es/area-estepona 236 at 52.1 (204 at 53.7), sv/area-casares 154 at 31.6 (138 at 30.0),
+cortijo-blanco en 366 at 24.4, 1 click (324 at 25.1). Control nl/area-mijas-fuengirola 224 at 39.0
+(244 at 41.3). No effect to see yet. Compare around 7 January.
+
+**Changed:**
+
+1. `area-benahavis`, the nine translations. The intro and an FAQ said two developments are on our
+   list; the page features five. Both now name the five, with The Sky Marbella placed at the top of La
+   Quinta. Swedish also gets a new title, description and a line in the La Quinta card, because the
+   Swedish page takes the La Quinta and Los Arqueros queries: "fastigheter till salu i la quinta
+   benahavis" 37 at 43.7, "nybyggnation fastigheter ..." 36 at 30.4, "villor ..." 31 at 37.1,
+   "lägenheter ..." 25 at 45.6; Los Arqueros 37 between two queries. Baseline sv/area-benahavis 168 at
+   38.5, 0 clicks (45 at 34.5 on 7 December). This page was in the H1 test from `seo/20261207`: once
+   this is merged, read that test on the other three guides only.
+2. `property-rio-real-townhouses`, title, ten languages: name, Marbella and the June 2026 starting
+   price; the nine translations had led with a generic phrase ("Huis te koop in Marbella"). Baseline
+   en 14 at 9.8, ar 6 at 9.3, 0 clicks; "townhouses for sale in río real" 4 at 13.5.
+3. `guide-bank-guarantee-off-plan-spain`, title, en, es and sv: leads with the guarantee and what it
+   covers. Baseline en 39 at 9.1, es 21 at 12.2, sv 12 at 10.8, 0 clicks. "aval bancario para compra
+   vivienda" 4 at 38.8.
+
+**Expect:** 1 is a position bet on queries at 30 to 45, slow and uncertain. 2 and 3 are
+click-through tests on pages around position 10; one or two clicks in 28 days is still noise.
+
+**Key events fell from 36 to 11**, in every channel, and GA showed none in the last seven days. The
+event code did not change in a way that explains it, and `tools/forms/test_forms.mjs` on 70 pages
+(130 lead forms, ten languages) had no failures. That test answers the endpoints locally and does not
+check that GA receives the event, so one real enquiry followed in GA's real-time view is still needed.
+GA also counts visits referred from 127.0.0.1:8432, a local preview: two in the last seven days.
+
+**For the owner, not changed:** the English Benahavís guide still says "Two developments are on our
+list" in the intro and in the last FAQ, and features five. Correct it once `seo/20261216` is merged.
+
+**Ideas for later runs:**
+
+- `/nl/` 566 at 64.7 and nl/developments 578 at 59.5 ("nieuwbouw andalusie" 178 at 54.5, "nieuwbouw
+  costa del sol" 136 at 58.9): the largest Dutch demand, too deep for a title change.
+- New Golden Mile in Swedish: "strand fastigheter till salu i new golden mile estepona" 65 at 35.8,
+  "fastigheter ..." 57 at 32.4. Segment page, wait for `seo/20261211`.
+- nl/new-build-villas-estepona 49 at 10.7, 0 clicks ("nieuwbouw villa estepona" 169 at 36.8). Same wait.
+- "te koop cancelada" 27 at 31.7, nl/property-cancelada-park 31 at 34.5. The title already says it.
+  Changing `seo.h1` / `h1Context` does nothing there: the v2 template prints the project name alone as
+  H1. The place would have to go into the hero copy, or the template.
+- no/property-san-pedro-ribera-residences 19 at 3.1, 0 clicks: the query is below the threshold.
+
 ## 2026-12-18, branch `seo/20261218` (awaiting the owner's review)
 
 Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`. Their

@@ -1066,7 +1066,7 @@ const pages = [
   {
     file: 'guide-bank-guarantee-off-plan-spain.html',
     datePublished: '2026-08-24',
-    title: 'Buying Off-Plan in Spain: Deposit Risks and Bank Guarantees',
+    title: 'Off-Plan Bank Guarantees in Spain: What Is Covered and When',
     breadcrumbTitle: 'Bank Guarantees on Off-Plan Property in Spain',
     description: 'The risks of paying a deposit off-plan in Spain: the segregated account, the aval or seguro de caucion, and why cover starts at the building licence.',
     heroImage: 'assets/nueva/journey/reservation-legal-1200.webp',
