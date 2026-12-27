@@ -3,6 +3,73 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-25, branch `seo/20261225` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
+`seo/20261221`, `seo/20261223`. Their pages were left alone, the es and nl Nueva Andalucía guides
+among them. This file, `content/nueva-areas.json` (different lines) and
+`content/sitemap-lastmod.json` need a small merge and a rebuild.
+
+**Numbers, 27 Nov to 24 Dec 2026 against 30 Oct to 26 Nov (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 262 | 419 |
+| Direct sessions / key events | 79 / 2 | 131 / 15 |
+| Organic Search sessions / key events | 65 / 2 | 95 / 6 |
+| AI Assistant sessions / key events | 60 / 1 | 105 / 16 |
+| Organic Social sessions / key events | 51 / 0 | 48 / 1 |
+| Paid Social sessions / key events | 0 / 0 | 35 / 3 |
+| Key events, all | 5 | 42 |
+
+The landing-page report was read for its first 750 rows (sorted by clicks). The query report lists
+812 queries; only 500 of them were captured, so a query missing here may still exist. Query rows show
+7,229 impressions and 6 clicks (5,331 and 21 before); Google hides the rarer queries, clicks included.
+Chrome's connection was unstable, and the per-source landing pages for AI assistants were not read.
+
+**Earlier changes.** `seo/20261218` merged 18 December, a week: property-estepona-pool-villas en 32 at
+6.7, 1 click; property-altamira-hills-residences en 16 at 13.8, 0 clicks, es 12 at 13.9, 0 clicks (URL
+without `.html`). Too early. `seo/20261207` merged 10 December, half of a 28-day window, against its
+9 Nov to 6 Dec baseline: nl/area-estepona 523 at 43.9 (530 at 43.5), nl/area-marbella 190 at 55.0 (242
+at 52.8), nl/area-benahavis 174 at 28.2 (158 at 27.7), es/area-marbella 421 at 55.2 (378 at 55.6),
+es/area-estepona 247 at 52.3 (204 at 53.7), es/area-benahavis 121 at 44.9 (156 at 45.3), area-casares
+142 at 32.3, 1 click (116 at 31.0), de/area-marbella 132 at 47.8 (95 at 44.6), cortijo-blanco en 371
+at 24.5, 1 click (324 at 25.1). Control: nl/area-mijas-fuengirola 222 at 39.6 (244 at 41.3), en 64 at
+40.8, 1 click (97 at 42.5). No sign that the H1 change moved a position. Final reading around 7 January.
+
+**Changed:**
+
+1. `property-mirlo-residences`, title and description, ten languages. The nine translations used the
+   generated title ("Apartamentos y áticos en Mijas y Fuengirola — Mirlo"): name last, no price.
+   Now name, Mijas, new-build in the local word and the record's starting price, €213,000 (October
+   2026 list). Descriptions cut from 170-200 characters to 155 or less; "with terraces" is gone from
+   them, because three of the 17 homes are listed without one. Baseline es 13 at 8.4, 0 clicks.
+2. `property-san-pedro-ribera-residences`, title and description, ten languages: starting price
+   €617,400 in the title. "Private solariums" became "solarium or terrace", since ground-floor
+   apartments have a terrace. German lost a double full stop. Baseline no 19 at 3.1, 0 clicks; the
+   query is below Search Console's threshold.
+3. `area-nueva-andalucia`, English title, description, H1: they led with "Golf Valley", and the H1 did
+   not name new developments. Baseline 63 at 34.1, 0 clicks (7 at 7.9 before).
+   In the same guide's descriptions, a broken spelling of Los Naranjos in Arabic and a missing word in
+   French ("à minutes de") are corrected.
+
+**Expect:** 1 and 2 are click-through tests; one or two clicks in 28 days is the most these volumes
+can show, and is still noise. 3 is a position bet.
+
+**Key events are down to 5 from 42**, in every channel at once. Sessions fell 37 %, so traffic alone
+does not explain it. Not investigated further in this run: follow one real enquiry in GA's real-time view.
+
+**Ideas for later runs:**
+
+- `new-build-villas-costa-del-sol` 379 at 23.1, 1 click (104 at 26.8): "building villa in costa del sol"
+  165 at 29.1. Edited in `seo/20261211`; merge that first.
+- nl/new-build-villas-estepona 61 at 10.5, 0 clicks. Same wait.
+- es/new-build-villas-marbella 110 at 20.4 (73 at 41.9); "villa obra nueva marbella" 80 at 27.5. Same wait.
+- de/property-tierra-viva 21 at 7.5 and property-marea 16 at 6.1, 0 clicks: a price in the title once
+  the currency and VAT basis is confirmed with the developer.
+- guide-agency-developer-or-buyers-agent, a month old: no 27 at 22.0, en 17 at 35.2, es 12 at 9.2, 0
+  clicks. The queries seen ("käufermakler", "köparmäklare") do not name Spain. Wait for more data.
+
 ## 2026-12-18, branch `seo/20261218` (awaiting the owner's review)
 
 Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`. Their
