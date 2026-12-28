@@ -3,6 +3,77 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-28, branch `seo/20261228` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
+`seo/20261221`, `seo/20261223`. Their pages were left alone. This file and
+`content/sitemap-lastmod.json` need a small merge and a rebuild.
+
+**Numbers, 30 Nov to 27 Dec 2026 against 2 to 29 Nov (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 240 | 412 |
+| Direct sessions / key events | 66 / 2 | 144 / 15 |
+| Organic Search sessions / key events | 64 / 2 | 91 / 4 |
+| Organic Social sessions / key events | 53 / 0 | 48 / 1 |
+| AI Assistant sessions / key events | 52 / 2 | 109 / 14 |
+| Paid Social sessions / key events | 0 / 0 | 13 / 3 |
+| Key events, all | 6 | 38 |
+| Google clicks / impressions / position | 63 / 10,516 / 35.8 | 87 / 8,379 / 29.7 |
+
+Read: the 250 landing pages and the 250 queries with most impressions, of 614 and 582; the rest have
+three impressions or fewer. The last days of the window are probably incomplete in Search Console.
+The landing pages behind the AI Assistant sessions were not read.
+
+**Earlier changes.** `seo/20261225` merged 25 December: nothing to read yet
+(es/property-mirlo-residences 11 at 8.4; no/property-san-pedro-ribera-residences 19 at 3.1; area-nueva-andalucia
+69 at 36.2). `seo/20261218` merged 18 December: property-estepona-pool-villas en 32 at 7.0, 1 click
+(baseline 32 at 7.1, 1); property-altamira-hills-residences en 16 at 9.5, es 12 at 13.9, 0 clicks;
+sv/area-nueva-andalucia 86 at 26.2, 0 clicks (35 at 23.0); ar/property-meridian-golf-villas 7 at 15.3
+(13 at 12.2). `seo/20261207` merged 10 December, 18 days of a 28-day window: nl/area-estepona 519 at
+44.6 (530 at 43.5), nl/area-marbella 195 at 55.2 (242 at 52.8), nl/area-benahavis 175 at 29.5 (158 at
+27.7), es/area-marbella 391 at 54.9 (378 at 55.6), es/area-estepona 248 at 52.7 (204 at 53.7),
+es/area-casares 44 at 12.2 (41 at 13.7), sv/area-casares 154 at 33.8 (138 at 30.0), sv/area-estepona
+215 at 32.3 (187 at 31.9), area-casares 151 at 31.9, 1 click (116 at 31.0), de/area-marbella 142 at
+49.0 (95 at 44.6), cortijo-blanco en 366 at 25.2, 1 click (324 at 25.1). Control
+nl/area-mijas-fuengirola 216 at 40.9 (244 at 41.3), en 68 at 42.4, 1 click (97 at 42.5). No effect
+visible. Final reading around 7 January.
+
+**Changed**, title and description, ten languages each. All three are real, public project names that
+already rank on page one for small numbers of searches:
+
+1. `property-maralto-estepona`: the nine translations used the generated title ("Lägenhet i Estepona —
+   Maralto Estepona"). Now name first, new-build in the local word, starting price €580,000 (September
+   2026 list). Baseline: en 7 at 4.0, sv 4 at 9.3, pl 4 at 3.8, ar 3 at 25.3, nl 3 at 8.7, 0 clicks;
+   "maralto estepona" 4 at 9.3. The English `seo.description` said "1-3 bed"; the list has two and
+   three bedrooms only.
+2. `property-haiku-estepona`: starting price €505,000 in the title (26 October 2026 list); ten
+   descriptions of 150 to 199 characters cut to 155 or less, and they now name the New Golden Mile.
+   Baseline: sv 8 at 5.6, en 4 at 6.8, 0 clicks; es 4 at 6.8, 1 click; "haiku estepona" 5 at 4.4.
+3. `property-biubay`: "Biubay Estepona", as it is searched, and starting price €6,500,000 (29 October
+   2026 list); ten descriptions of 182 to 222 characters cut to 155 or less. Baseline: sv 10 at 6.3
+   over two rows, 1 click, no 4 at 2.8; "biubay estepona" 6 at 8.3, 1 click.
+
+**Expect:** click-through, not position. At about 45 impressions in all, one or two more clicks in 28
+days is the most that can show, and that is noise.
+
+**For the owner, not changed:** the Maralto page says apartments start at EUR 569,000 and duplex
+penthouses at EUR 580,000 in the residence cards, while its price list starts at EUR 580,000 for an
+apartment and EUR 995,000 for a penthouse. The record does not say where the card figures come from.
+
+**Key events: 6 against 38.** Still not explained; follow one real enquiry in GA's real-time view.
+
+**Ideas for later runs:**
+
+- es/property-nacare 13 at 27.5, "nacare estepona" 8 at 27.6: the name is searched, the page ranks low.
+- property-miramar-urban-residences 6 at 4.5 and property-mijas-golf-park-residences 7 at 5.3: generated
+  titles in nine languages, no price.
+- "mäklare aloha park" 22 at 2.9 and "real estate agent aloha park" 19 at 2.0, 0 clicks: find which page
+  answers them before doing anything.
+- new-build-villas-costa-del-sol 395 at 22.6, 1 click; nl/new-build-villas-estepona 78 at 10.6, 0 clicks:
+  wait for `seo/20261211`.
+
 ## 2026-12-25, branch `seo/20261225` (awaiting the owner's review)
 
 Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
