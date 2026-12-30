@@ -3,6 +3,75 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2026-12-30, branch `seo/20261230` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
+`seo/20261221`, `seo/20261223`, `seo/20261228`. Their pages were left alone. This file and
+`content/sitemap-lastmod.json` need a small merge and a rebuild.
+
+**Numbers, 2 to 29 Dec 2026 against 4 Nov to 1 Dec (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 230 | 401 |
+| Direct sessions / key events | 65 / 1 | 143 / 16 |
+| Organic Search sessions / key events | 57 / 2 | 95 / 3 |
+| AI Assistant sessions / key events | 55 / 2 | 100 / 12 |
+| Organic Social sessions / key events | 47 / 0 | 49 / 1 |
+| Paid Social sessions / key events | 0 / 0 | 7 / 3 |
+| Key events, all | 5 | 36 |
+| Google clicks / impressions / position | 62 / 10,717 / 36.7 | 87 / 8,515 / 29.9 |
+
+Read: all 606 landing-page rows and 500 of 584 queries for the current period; the first 250 of 722
+landing-page rows for the period before. The last days are probably incomplete in Search Console. The
+landing pages behind the AI Assistant sessions were not read.
+
+Half of the lost Google clicks are one page: property-altamira-hills-residences had 12 clicks in the
+earlier period (en 8, es 4) and has none now. The clicks were already gone on 18 December, before its
+title changed, so the title is not the cause.
+
+**Earlier changes.** `seo/20261225` merged 25 December, too early: es/property-mirlo-residences 12 at
+7.8, 0 clicks; no/property-san-pedro-ribera-residences 19 at 3.1, 0 clicks; area-nueva-andalucia 68 at
+39.2, 0 clicks. `seo/20261218` merged 18 December, 12 days: property-estepona-pool-villas en 30 at 7.2,
+1 click (32 at 7.1, 1); property-altamira-hills-residences en 13 at 9.8, es 11 at 14.4, 0 clicks;
+sv/area-nueva-andalucia 97 at 27.2, 0 clicks (35 at 23.0); ar/property-meridian-golf-villas 7 at 15.3,
+0 clicks. `seo/20261207` merged 10 December, 20 days of a 28-day window: nl/area-estepona 513 at 45.0
+(530 at 43.5), nl/area-marbella 194 at 55.4 (242 at 52.8), nl/area-benahavis 176 at 30.7 (158 at 27.7),
+es/area-marbella 360 at 54.5 (378 at 55.6), es/area-estepona 244 at 53.3 (204 at 53.7), es/area-casares
+46 at 12.2 (41 at 13.7), sv/area-casares 151 at 34.2 (138 at 30.0), sv/area-estepona 213 at 32.2 (187
+at 31.9), area-casares 151 at 34.1, 1 click (116 at 31.0), de/area-marbella 184 at 53.0 (95 at 44.6),
+cortijo-blanco en 357 at 25.7, 1 click (324 at 25.1). Control nl/area-mijas-fuengirola 214 at 42.0 (244
+at 41.3), en 64 at 46.8, 1 click (97 at 42.5). Still no effect. Final reading around 7 January.
+
+**Changed**, title and description, ten languages each:
+
+1. `property-nacare`: the title is now "Nacare Estepona", as it is searched, with the starting price
+   €2,500,000 (6 May 2026 list). Descriptions cut to 155 characters or less. Baseline: es 13 at 27.9,
+   sv 2 at 8.5, no 1 at 1.0, 0 clicks; "nacare estepona" 8 at 27.6, "nacare" 3 at 17.3.
+2. `property-miramar-urban-residences`: the nine translations used the generated title ("Apartamento en
+   Mijas y Fuengirola — Miramar Urban": singular, name last, no price). Now name, Mijas, new-build in the
+   local word and €458,000 (November 2026 release). Descriptions gain delivery and price. No tax wording:
+   the developer does not say whether VAT is included. Baseline en 5 at 4.2, ru 4 at 7.3, 0 clicks.
+3. `property-mijas-golf-park-residences`: same title problem; the English title was "Mijas Golf Park
+   Residences - Mijas". Now €269,000 (2 September 2026 list). Descriptions were up to about 200
+   characters. Completion is worded as an estimate, since the building licence is itself only expected in
+   the second quarter of 2027. Baseline en 5 at 6.2, pl 1 at 43.0, 0 clicks.
+
+**Expect:** 2 and 3 are click-through tests, 1 mostly a relevance test on a searched name. About 30
+impressions in all: one click more or less in 28 days proves nothing.
+
+**Key events: 5 against 36.** Still not explained; follow one real enquiry in GA's real-time view.
+
+**Ideas for later runs:**
+
+- Seven branches are waiting. Merging them matters more than another title: the pages with real volume
+  (`new-build-villas-costa-del-sol` 400 at 22.2, 1 click; nl/new-build-villas-estepona 87 at 10.7, 0
+  clicks; es/new-build-villas-marbella 112 at 21.5, 1 click) are held by `seo/20261211`.
+- guide-off-plan-vs-resale en 32 at 8.6, 0 clicks: read its queries first.
+- pl/area-marbella 29 at 14.4, 0 clicks; "nowe osiedla w marbelli" 16 at 14.3, "osiedla w budowie
+  marbella" 11 at 14.7. The title already matches; a section on what is under construction could answer
+  the second. Wait for the H1 reading in January.
+
 ## 2026-12-25, branch `seo/20261225` (awaiting the owner's review)
 
 Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
