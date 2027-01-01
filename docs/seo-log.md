@@ -3,6 +3,75 @@
 One entry per run, newest first. Not built into the site. Compare a change over the same
 number of days before and after the date it was **merged**, not the date of the run.
 
+## 2027-01-01, branch `seo/20270101` (awaiting the owner's review)
+
+Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
+`seo/20261221`, `seo/20261223`, `seo/20261228`, `seo/20261230`. Their pages were left alone. This
+file, `content/nueva-areas.json` (different lines) and `content/sitemap-lastmod.json` need a small
+merge and a rebuild.
+
+**Numbers, 4 to 31 Dec 2026 against 6 Nov to 3 Dec (GA4):**
+
+| | Now | Before |
+| --- | --- | --- |
+| Sessions | 215 | 400 |
+| AI Assistant sessions / key events | 57 / 2 | 98 / 12 |
+| Organic Search sessions / key events | 55 / 2 | 92 / 3 |
+| Direct sessions / key events | 52 / 1 | 153 / 16 |
+| Organic Social sessions / key events | 45 / 0 | 50 / 1 |
+| Key events, all | 5 | 33 |
+| Google clicks / impressions / position | 59 / 10,842 / 37.3 | 78 / 8,540 / 30.3 |
+
+All 882 landing-page rows and all 829 query rows (both periods together) were loaded; only rows with
+at least 6 (pages) or 7 (queries) impressions in the current period were looked at. The last days are
+probably incomplete in Search Console. The landing pages behind the AI Assistant sessions were not read.
+
+**The fall in key events is mostly a removed button.** By event, the earlier period has 18
+`private_viewing_request`, 12 `whatsapp_click` and 3 `form_submit_success`, which add up to its 33 key
+events; now it is 0, 4 and 1, which add up to 5. The private-viewing overlay was removed on purpose on
+26 November (163736bde) and its event went with it. That is 18 of the 28 lost. The other ten are fewer
+WhatsApp clicks and enquiries (15 to 5) while sessions fell 46 %; the numbers are too small to say
+whether more than traffic is behind it. Compare later periods without `private_viewing_request`.
+
+More impressions at a worse position is partly irrelevant reach: `/nl/` has 899 at 64.5 (107 at 72.6),
+while Dutch queries for Costa Brava, Costa Dorada, Almería and Barcelona grew in the same period.
+
+**Earlier changes.** `seo/20261225` merged 25 December, too early: es/property-mirlo-residences 8 at
+7.3, 0 clicks; no/property-san-pedro-ribera-residences 19 at 3.1, 0 clicks; area-nueva-andalucia 78 at
+42.0, 0 clicks. `seo/20261218` merged 18 December, two weeks: property-estepona-pool-villas en 28 at
+7.3, 1 click (32 at 7.1, 1); property-altamira-hills-residences en 13 at 9.2, es 11 at 13.6, 0 clicks;
+sv/area-nueva-andalucia 101 at 27.4, 0 clicks (35 at 23.0); ar/property-meridian-golf-villas 6 at 17.2,
+0 clicks. `seo/20261207` merged 10 December, 22 days of a 28-day window: nl/area-estepona 505 at 45.5
+(530 at 43.5), nl/area-marbella 195 at 56.3 (242 at 52.8), nl/area-benahavis 180 at 31.8 (158 at 27.7),
+es/area-marbella 328 at 55.3 (378 at 55.6), es/area-estepona 241 at 53.4 (204 at 53.7), es/area-casares
+49 at 12.3 (41 at 13.7), sv/area-casares 151 at 35.9 (138 at 30.0), sv/area-estepona 203 at 32.3 (187
+at 31.9), area-casares 158 at 34.5, 1 click (116 at 31.0), de/area-marbella 186 at 53.8 (95 at 44.6),
+cortijo-blanco en 344 at 26.3, 0 clicks (324 at 25.1, 1). Control nl/area-mijas-fuengirola 210 at 42.7
+(244 at 41.3), en 72 at 49.1, 1 click (97 at 42.5). No gain from the H1 change so far. Final reading
+around 7 January.
+
+**Changed**, one guide in two languages, H1, title and description:
+
+1. `de/area-nueva-andalucia`: German buyers search "immobilien nueva andalucia" (87 at 37.8, 0 before);
+   the title, H1 and description said only "Neubau", and the H1 did not say even that. Baseline 71 at
+   24.1, 0 clicks (2 at 2.5 before).
+2. `pl/area-nueva-andalucia`: "nieruchomości nueva andalucía" 10 at 18.3; the title and H1 did not use
+   the word. Baseline 20 at 15.4, 0 clicks (5 at 24.6 before).
+
+**Expect:** a position bet, and a modest one: the H1 changes of 10 December have shown nothing yet.
+
+**Ideas for later runs:**
+
+- Tierra Viva is the page with most to gain: en 52 at 8.4, de 33 at 8.4, fr 14 at 7.1, and Marea en 34
+  at 5.6, 0 clicks on any of them. A starting price in the title waits for the developer to confirm
+  currency and VAT basis.
+- new-build-villas-costa-del-sol 413 at 22.0, 1 click; nl/new-build-villas-estepona 98 at 10.8, 0
+  clicks; es/new-build-villas-marbella 107 at 22.0, 0 clicks: all held by `seo/20261211`.
+- sv/area-benahavis 264 at 39.4 (46 at 34.0): "till salu i La Quinta Benahavís" in four Swedish forms.
+  Held by `seo/20261223`.
+- "te koop cancelada" 21 at 31.5 and "propiedades sobre plano cancelada" 12 at 21.4: the Cancelada Park
+  titles already say this in both languages; find out what outranks them.
+
 ## 2026-12-25, branch `seo/20261225` (awaiting the owner's review)
 
 Still unmerged when this ran: `seo/20261209`, `seo/20261211`, `seo/20261214`, `seo/20261216`,
