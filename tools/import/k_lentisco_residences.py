@@ -941,7 +941,7 @@ a('.privateViewing.copy',
   'Het gebouw is in aanbouw, maar het zwembad, de fitnessruimte en de omgeving zijn nu al te bekijken.',
   'Budynek jest w budowie, ale basen, siłownię i okolicę można zobaczyć już teraz.',
   'Bygget er under oppføring, men bassenget, treningsrommet og området kan ses allerede nå.',
-  'Byggnaden är under uppförande, men poolen, gymmet och området kan ses redan nu.')
+  'Byggnaden är under byggnation, men poolen, gymmet och området kan ses redan nu.')
 a('.privateViewing.insights[0][1]',
   'Vea la parcela, las vistas desde la ladera y las instalaciones comunes de la fase anterior.',
   'Découvrez le terrain, la vue depuis la colline et les équipements communs de la phase précédente.',

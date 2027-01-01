@@ -983,7 +983,7 @@ a('The homes are under construction, so a visit is about the location, the plans
   'De woningen zijn in aanbouw, dus een bezoek gaat over de ligging, de plattegronden en de voortgang van de werken.',
   'Mieszkania są w budowie, dlatego wizyta dotyczy lokalizacji, rzutów i etapu prac.',
   'Boligene er under bygging, så en visning handler om beliggenheten, plantegningene og hvor langt byggearbeidene har kommet.',
-  'Bostäderna är under uppförande, så ett besök handlar om läget, planritningarna och hur långt byggarbetena har kommit.')
+  'Bostäderna är under byggnation, så ett besök handlar om läget, planritningarna och hur långt byggarbetena har kommit.')
 a('See the plot and the stage the works have reached.', 'Vea la parcela y el estado de las obras.', 'Découvrez la parcelle et l’état d’avancement des travaux.',
   'Sehen Sie das Grundstück und den Stand der Bauarbeiten.', 'Посмотрите участок и стадию, которой достигли работы.',
   'شاهد القطعة والمرحلة التي بلغتها الأعمال.', 'Bekijk het perceel en de stand van de werken.', 'Zobaczcie Państwo działkę i etap, do którego doszły prace.',

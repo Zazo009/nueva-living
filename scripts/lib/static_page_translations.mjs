@@ -136,7 +136,7 @@ export const COMPARE_RUNTIME_STRINGS = {
   sv: {
     onRequest: 'På förfrågan', priceFrom: 'Från {price}', bedroomsRange: '{min}-{max} sovrum', bedroomsOne: '{n} sovrum', toBeConfirmed: 'Bekräftas senare', dateLocale: 'sv-SE',
     browse: 'Se Projekt', rowPrice: 'Pris', rowBedrooms: 'Sovrum', rowPropertyTypes: 'Bostadstyper', rowStatus: 'Status', rowDelivery: 'Tillträde', rowTotalUnits: 'Antal bostäder totalt', rowAvailableUnits: 'Tillgängliga bostäder', rowLocation: 'Läge', rowArea: 'Område', rowAmenities: 'Bekvämligheter',
-    statusMap: { off_plan: 'Förhandsbokning', under_construction: 'Under uppförande', completed: 'Färdigställt' },
+    statusMap: { off_plan: 'På ritning', under_construction: 'Under byggnation', completed: 'Färdigställt' },
     typeMap: { apartment: 'Lägenhet', penthouse: 'Takvåning', villa: 'Villa', townhouse: 'Radhus', duplex: 'Duplex' },
     note: 'Priser, tillgänglighet och tillträdesdatum är vägledande och bekräftas av Nueva Living innan bokning.',
     emptyNotSaved: 'Du har inte sparat något projekt än. Spara ett projekt från dess sida eller kort för att jämföra det här.',
@@ -147,7 +147,7 @@ export const COMPARE_RUNTIME_STRINGS = {
   no: {
     onRequest: 'På forespørsel', priceFrom: 'Fra {price}', bedroomsRange: '{min}-{max} soverom', bedroomsOne: '{n} soverom', toBeConfirmed: 'Bekreftes senere', dateLocale: 'nb-NO',
     browse: 'Se Boligprosjekter', rowPrice: 'Pris', rowBedrooms: 'Soverom', rowPropertyTypes: 'Boligtyper', rowStatus: 'Status', rowDelivery: 'Overlevering', rowTotalUnits: 'Totalt antall boliger', rowAvailableUnits: 'Tilgjengelige boliger', rowLocation: 'Beliggenhet', rowArea: 'Område', rowAmenities: 'Fasiliteter',
-    statusMap: { off_plan: 'Under planlegging', under_construction: 'Under bygging', completed: 'Ferdigstilt' },
+    statusMap: { off_plan: 'På tegning', under_construction: 'Under bygging', completed: 'Ferdigstilt' },
     typeMap: { apartment: 'Leilighet', penthouse: 'Takleilighet', villa: 'Villa', townhouse: 'Rekkehus', duplex: 'Duplex' },
     note: 'Priser, tilgjengelighet og overleveringsdatoer er veiledende og bekreftes av Nueva Living før eventuell reservasjon.',
     emptyNotSaved: 'Du har ikke lagret noen prosjekter ennå. Lagre et prosjekt fra siden eller kortet for å sammenligne det her.',

@@ -22,7 +22,7 @@ export const FACT_BRIEF_STRINGS = {
   stage: { en: 'Build stage', es: 'Estado de la obra', fr: 'Avancement', de: 'Projektstand', ru: 'Статус объекта', ar: 'مرحلة المشروع', nl: 'Projectfase', pl: 'Etap inwestycji', sv: 'Projektstatus', no: 'Prosjektstatus' },
   range: { en: '{min} to {max}', es: 'De {min} a {max}', fr: 'De {min} à {max}', de: '{min} bis {max}', ru: 'От {min} до {max}', ar: 'من {min} إلى {max}', nl: '{min} tot {max}', pl: 'Od {min} do {max}', sv: '{min} till {max}', no: '{min} til {max}' },
   off_plan: { en: 'Off-plan', es: 'Sobre plano', fr: 'Vente sur plan', de: 'Verkauf vom Plan', ru: 'На стадии проекта', ar: 'البيع على المخطط', nl: 'Verkoop op plan', pl: 'Sprzedaż z planu', sv: 'Säljs på ritning', no: 'Selges på tegning' },
-  under_construction: { en: 'Under construction', es: 'En construcción', fr: 'En construction', de: 'Im Bau', ru: 'Строится', ar: 'قيد الإنشاء', nl: 'In aanbouw', pl: 'W budowie', sv: 'Under uppförande', no: 'Under bygging' },
+  under_construction: { en: 'Under construction', es: 'En construcción', fr: 'En construction', de: 'Im Bau', ru: 'Строится', ar: 'قيد الإنشاء', nl: 'In aanbouw', pl: 'W budowie', sv: 'Under byggnation', no: 'Under bygging' },
   completed: { en: 'Completed', es: 'Obra terminada', fr: 'Travaux achevés', de: 'Fertiggestellt', ru: 'Строительство завершено', ar: 'مكتمل البناء', nl: 'Opgeleverd', pl: 'Budowa zakończona', sv: 'Färdigbyggt', no: 'Ferdigbygget' }
 };
 

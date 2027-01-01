@@ -129,7 +129,7 @@ a(5, 'Garden apartments, penthouses',
 a(6, 'Nine homes available /',
   'Nueve viviendas disponibles / en construcción', 'Neuf logements disponibles / en construction', 'Neun Wohneinheiten verfügbar / im Bau',
   'Девять объектов в продаже / строится', 'تسعة مساكن متاحة / قيد الإنشاء', 'Negen woningen beschikbaar / in aanbouw',
-  'Dziewięć nieruchomości dostępnych / w budowie', 'Ni boliger tilgjengelige / under bygging', 'Nio bostäder lediga / under uppförande')
+  'Dziewięć nieruchomości dostępnych / w budowie', 'Ni boliger tilgjengelige / under bygging', 'Nio bostäder lediga / under byggnation')
 a(8, 'Nine apartments, penthouses',
   'Nueve apartamentos, áticos y villas pareadas junto a un campo de golf, en el este de Marbella, con jardines, soláriums en la cubierta y piscinas privadas.',
   "Neuf appartements, penthouses et villas jumelées près d'un golf, dans l'est de Marbella, avec jardins, solariums sur le toit et piscines privées.",
