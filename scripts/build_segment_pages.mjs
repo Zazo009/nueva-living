@@ -24,7 +24,7 @@ import {
   localizeProject,
   seoTags
 } from './lib/i18n.mjs';
-import { localizeCardPrices } from './lib/prices.mjs';
+import { formatLocalePrice, localizeCardPrices } from './lib/prices.mjs';
 import { renderUnifiedCard } from './lib/project_card.mjs';
 import { cardFacts } from './lib/card_facts.mjs';
 import { renderFooter } from './lib/site_footer.mjs';
@@ -190,7 +190,9 @@ function esc(value) {
 }
 
 function formatEuro(value) {
-  return `&euro;${Math.round(value).toLocaleString('en-US')}`;
+  // A literal sign, not &euro;: localizeCardPrices() looks for it, and the entity
+  // left the English grouping on every translated page.
+  return `€${Math.round(value).toLocaleString('en-US')}`;
 }
 
 // Keyed by name, not position. Advisory used to sit here and the nav read it
@@ -353,6 +355,27 @@ function resolveCount(text, stats) {
   return text
     .replace(/\s*\([^()]{0,60}\{count\}[^()]{0,40}\)/g, '')
     .replace(/\{count\}\s*/g, '');
+}
+
+// {from:estepona} in the villa copy is the lowest starting price among that
+// place's villa-only developments, computed from the records so the sentence
+// cannot outlive a price list. Resolved last, like {count}, so the translation
+// table is keyed on the token and not on a number; the JSON-LD goes through
+// here too.
+const VILLA_PRICE_PLACES = {
+  estepona: ['estepona'],
+  marbella: ['marbella', 'nueva-andalucia', 'san-pedro-alcantara'],
+  benahavis: ['benahavis'],
+  mijas: ['mijas-fuengirola']
+};
+
+function resolveVillaPrices(text, locale) {
+  return text.replace(/\{from:([a-z]+)\}/g, (token, place) => {
+    const areas = VILLA_PRICE_PLACES[place];
+    const price = areas && villaFigures(matchVillaProjects(projects, areas)).priceFrom;
+    if (!price) throw new Error(`${token}: no villa-only development has a price there any more. Rewrite the sentence.`);
+    return formatLocalePrice(formatEuro(price), locale);
+  });
 }
 
 // Most segments are an area crossed with a property type. A cluster segment
@@ -725,7 +748,7 @@ ${JSON.stringify(schema, null, 2)}
   ${LANG_SWITCHER_SCRIPT}
 </body>
 </html>`;
-  return resolveCount(localizeCardPrices(localizeInternalLinks(applySegmentPageTranslations(html, locale), locale), locale), stats);
+  return resolveVillaPrices(resolveCount(localizeCardPrices(localizeInternalLinks(applySegmentPageTranslations(html, locale), locale), locale), stats), locale);
 }
 
 function lowestPriceAcrossSegments() {
@@ -1646,7 +1669,7 @@ const SEGMENTS = [
     subareas: [
       ['Estepona, including the New Golden Mile', 'The widest choice by number of developments: detached villas around the golf communities of El Campanario and Atalaya, hillside villas in La Resina and Valle Romano, and semi-detached houses at the lower end of the price range.'],
       ['Marbella, Nueva Andalucía and San Pedro', 'Large detached villas, many of them in gated communities, generally at the top of the price range on this page.'],
-      ['Benahavís, Mijas and the hills', 'Fewer developments, each distinct: duplex villas on an elevated plot in the Golden Triangle of Benahavís, and sea-view villas at Calahonda in Mijas.']
+      ['Benahavís, Mijas and the hills', 'Fewer developments, each distinct: duplex villas on an elevated plot in the Golden Triangle of Benahavís, the villas of Tierra Viva, also in Benahavís, and sea-view villas at Calahonda in Mijas.']
     ],
     developmentsHeadlineHtml: 'Current villa <em>developments</em>',
     amenitiesHeadlineHtml: 'Amenities to expect',
@@ -1658,7 +1681,7 @@ const SEGMENTS = [
     ],
     faq: [
       ['Where on the Costa del Sol can I buy a new-build villa?', 'Current developments are in Estepona, in Marbella (Nueva Andalucía, Cortijo Blanco and Elviria), in Benahavís and in Mijas. The cards below show each one, and the pages for Estepona and Marbella narrow the list to a single place.'],
-      ['What does a new-build villa cost on the Costa del Sol?', 'It depends on the town, the plot and the specification, and the range is wide. Every card shows the starting price of its development, and the figures at the top of this page summarise the developments that sell villas only. Nueva Living reconfirms the current price list before a viewing.'],
+      ['What does a new-build villa cost on the Costa del Sol?', 'Among developments that sell villas only, prices start at {from:estepona} in Estepona (semi-detached houses at that end), {from:mijas} in Mijas, {from:marbella} in Marbella, including Nueva Andalucía and San Pedro, and {from:benahavis} in Benahavís. Plot, built area and specification decide the rest. Every card shows a starting price, and Nueva Living reconfirms the current price list before a viewing.'],
       ['Are these villas off-plan, or can I move in now?', 'It varies by development. Most current releases are off-plan or under construction, sold with staged payments through to completion; where a villa is finished, the card says so. The delivery line on each card shows the status the developer states, and Nueva Living reconfirms it before you reserve.'],
       ['What taxes and costs come on top of the price?', 'On a new-build bought from the developer you pay 10% VAT (IVA) and 1.2% stamp duty (AJD) in Andalucía, 11.2% in total, before notary, land registry and legal fees. Some prices on this site are shown plus VAT, so check the basis of the figure you are comparing.']
     ]
