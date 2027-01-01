@@ -374,7 +374,7 @@ export const SEGMENT_VILLA_ENTRIES = [
     `معظم المشاريع الحالية على المخطط أو قيد الإنشاء، وتُباع بدفعات مرحلية حتى التسليم. ويبيّن سطر التسليم في كل بطاقة الموعد أو الحالة المعلنة.`,
     `De meeste actuele projecten zijn op plan of in aanbouw, met gespreide betaling tot aan oplevering. De opleverregel op elke kaart geeft de opgegeven datum of status.`,
     `Większość aktualnych inwestycji jest na etapie planu lub w budowie, z płatnościami etapowymi do odbioru. Wiersz z terminem oddania na każdej karcie podaje deklarowaną datę lub status.`,
-    `De flesta aktuella projekt säljs på ritning eller är under uppförande, med etappvisa betalningar fram till tillträdet. Raden för tillträde på varje kort anger det uppgivna datumet eller statusen.`,
+    `De flesta aktuella projekt säljs på ritning eller är under byggnation, med etappvisa betalningar fram till tillträdet. Raden för tillträde på varje kort anger det uppgivna datumet eller statusen.`,
     `De fleste aktuelle prosjekter selges på tegning eller er under oppføring, med etappevise betalinger fram til overtakelse. Overtakelseslinjen på hvert kort viser oppgitt dato eller status.`),
   E('Plot size, the outlook (sea, golf or hills) and the position within the community. Compare the plot and built-area figures on each project page.',
     `El tamaño de la parcela, las vistas (mar, golf o montaña) y la posición dentro de la urbanización. Compare las cifras de parcela y superficie construida en la página de cada proyecto.`,
@@ -742,7 +742,7 @@ export const SEGMENT_VILLA_ENTRIES = [
     `يختلف ذلك بحسب المشروع. معظم المشاريع الحالية على المخطط أو قيد الإنشاء وتُباع بدفعات مرحلية حتى التسليم؛ وإذا كانت الفيلا منجزة تذكر البطاقة ذلك. ويعرض سطر التسليم في كل بطاقة الحالة التي يعلنها المطوّر، وتعيد Nueva Living تأكيدها قبل أن تحجز.`,
     `Dat verschilt per project. De meeste actuele projecten zijn op plan of in aanbouw, met gespreide betaling tot aan oplevering; is een villa klaar, dan staat dat op de kaart. De opleverregel op elke kaart toont de status die de projectontwikkelaar opgeeft, en Nueva Living bevestigt die opnieuw voordat u reserveert.`,
     `Zależy to od inwestycji. Większość aktualnych inwestycji jest na etapie planu lub w budowie, z płatnościami etapowymi do odbioru; jeśli willa jest gotowa, karta to zaznacza. Wiersz z terminem oddania na każdej karcie pokazuje status podany przez dewelopera, a Nueva Living potwierdza go ponownie przed rezerwacją.`,
-    `Det varierar mellan projekten. De flesta aktuella projekt säljs på ritning eller är under uppförande, med etappvisa betalningar fram till tillträdet; när en villa är färdig anges det på kortet. Raden för tillträde på varje kort visar den status som exploatören uppger, och Nueva Living bekräftar den på nytt innan ni reserverar.`,
+    `Det varierar mellan projekten. De flesta aktuella projekt säljs på ritning eller är under byggnation, med etappvisa betalningar fram till tillträdet; när en villa är färdig anges det på kortet. Raden för tillträde på varje kort visar den status som exploatören uppger, och Nueva Living bekräftar den på nytt innan ni reserverar.`,
     `Det varierer mellom prosjektene. De fleste aktuelle prosjekter selges på tegning eller er under oppføring, med etappevise betalinger fram til overtakelse; når en villa er ferdig, står det på kortet. Overtakelseslinjen på hvert kort viser statusen utbyggeren oppgir, og Nueva Living bekrefter den på nytt før du reserverer.`),
 
   E('What taxes and costs come on top of the price?',

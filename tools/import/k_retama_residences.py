@@ -75,7 +75,7 @@ a('.description',
   'Een afgesloten complex van 120 appartementen en penthouses in aanbouw op een helling in Mijas Costa, met twee buitenzwembaden, een spa, een fitnessruimte en een coworkinglounge. Tien woningen met één tot drie slaapkamers staan op de prijslijst van de ontwikkelaar, vanaf {E341000} vóór {T}.',
   'Zamknięte osiedle 120 apartamentów i penthouse’ów w budowie na zboczu wzgórza w Mijas Costa, z dwoma basenami zewnętrznymi, spa, siłownią i strefą coworkingu. W cenniku dewelopera figuruje dziesięć lokali z jedną do trzech sypialni, od {E341000} przed {T}.',
   'Et inngjerdet anlegg med 120 leiligheter og toppleiligheter under bygging i en åsside i Mijas Costa, med to utendørs bassenger, spa, treningsrom og en coworking-lounge. Ti boliger med ett til tre soverom står på utbyggerens prisliste, fra {E341000} før {T}.',
-  'Ett inhägnat område med 120 lägenheter och takvåningar under uppförande i en sluttning i Mijas Costa, med två utomhuspooler, spa, gym och en coworkinglounge. Tio bostäder med ett till tre sovrum finns på exploatörens prislista, från {E341000} före {T} (spansk moms).')
+  'Ett inhägnat område med 120 lägenheter och takvåningar under byggnation i en sluttning i Mijas Costa, med två utomhuspooler, spa, gym och en coworkinglounge. Tio bostäder med ett till tre sovrum finns på exploatörens prislista, från {E341000} före {T} (spansk moms).')
 a('.seoDescription',
   'Apartamentos y áticos nuevos de uno a tres dormitorios en construcción en Mijas Costa, con dos piscinas, spa y gimnasio. Diez en la lista desde {E341000} más {T}.',
   'Appartements et penthouses neufs d’une à trois chambres en construction à Mijas Costa, avec deux piscines, un spa et une salle de sport. Dix sur la liste à partir de {E341000} hors {T}.',
@@ -85,7 +85,7 @@ a('.seoDescription',
   'Nieuwe appartementen en penthouses met één tot drie slaapkamers in aanbouw in Mijas Costa, met twee zwembaden, een spa en een fitnessruimte. Tien op de lijst vanaf {E341000} plus {T}.',
   'Nowe apartamenty i penthouse’y z jedną do trzech sypialni w budowie w Mijas Costa, z dwoma basenami, spa i siłownią. Dziesięć w cenniku od {E341000} plus {T}.',
   'Nye leiligheter og toppleiligheter med ett til tre soverom under bygging i Mijas Costa, med to bassenger, spa og treningsrom. Ti oppført fra {E341000} pluss {T}.',
-  'Nya lägenheter och takvåningar med ett till tre sovrum under uppförande i Mijas Costa, med två pooler, spa och gym. Tio listade från {E341000} plus {T}.')
+  'Nya lägenheter och takvåningar med ett till tre sovrum under byggnation i Mijas Costa, med två pooler, spa och gym. Tio listade från {E341000} plus {T}.')
 a('.twitterDescription',
   'Apartamentos y áticos en construcción en Mijas Costa, con dos piscinas, spa y gimnasio, desde {E341000} más {T}.',
   'Appartements et penthouses en construction à Mijas Costa, avec deux piscines, un spa et une salle de sport, à partir de {E341000} hors {T}.',
@@ -95,7 +95,7 @@ a('.twitterDescription',
   'Appartementen en penthouses in aanbouw in Mijas Costa, met twee zwembaden, een spa en een fitnessruimte, vanaf {E341000} plus {T}.',
   'Apartamenty i penthouse’y w budowie w Mijas Costa, z dwoma basenami, spa i siłownią, od {E341000} plus {T}.',
   'Leiligheter og toppleiligheter under bygging i Mijas Costa, med to bassenger, spa og treningsrom, fra {E341000} pluss {T}.',
-  'Lägenheter och takvåningar under uppförande i Mijas Costa, med två pooler, spa och gym, från {E341000} plus {T}.')
+  'Lägenheter och takvåningar under byggnation i Mijas Costa, med två pooler, spa och gym, från {E341000} plus {T}.')
 a('.hero.delivery',
   'Entrega septiembre de 2028', 'Livraison septembre 2028', 'Fertigstellung September 2028', 'Сдача в сентябре 2028',
   'الإنجاز سبتمبر 2028', 'Oplevering september 2028', 'Odbiór wrzesień 2028', 'Ferdigstillelse september 2028',
@@ -1159,7 +1159,7 @@ a('.privateViewing.copy',
   'De woningen zijn in aanbouw, dus een bezoek draait om de ligging, de plattegronden en de planning.',
   'Lokale są w budowie, więc wizyta dotyczy lokalizacji, rzutów i harmonogramu.',
   'Boligene er under bygging, så et besøk handler om beliggenheten, tegningene og fremdriften.',
-  'Bostäderna är under uppförande, så ett besök handlar om läget, ritningarna och tidplanen.')
+  'Bostäderna är under byggnation, så ett besök handlar om läget, ritningarna och tidplanen.')
 a('.privateViewing.insights[0][1]',
   'Vea la obra y la ladera, y cómo se orientarán los bloques hacia el jardín y el mar.',
   'Voyez le chantier et le coteau, et comment les bâtiments s’orienteront vers le jardin et la mer.',

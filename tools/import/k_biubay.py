@@ -83,7 +83,7 @@ a('description',
   '5 van de 10 appartementen met vier slaapkamers aan zee in Estepona, elk met eigen lift en een groot terras, met gemeenschappelijke zwembaden, spa, fitnessruimte, bioscoopzaal en golfsimulator. In aanbouw, oplevering in {Q4} 2028 volgens het infoblad van de ontwikkelaar. Vanaf {E6500000} excl. btw.',
   '5 z 10 apartamentów z czterema sypialniami przy morzu w Esteponie, każdy z prywatną windą i dużym tarasem, ze wspólnymi basenami, spa, siłownią, salą kinową i symulatorem golfa. W budowie, odbiór w {Q4} 2028 według karty informacyjnej dewelopera. Od {E6500000} plus VAT.',
   '5 av 10 leiligheter med fire soverom ved sjøen i Estepona, hver med egen heis og en stor terrasse, med felles basseng, spa, treningsrom, kinosal og golfsimulator. Under bygging, overlevering i {Q4} 2028 ifølge utbyggerens infoark. Fra {E6500000} pluss mva.',
-  '5 av 10 lägenheter med fyra sovrum vid havet i Estepona, var och en med egen hiss och en stor terrass, med gemensamma pooler, spa, gym, biosalong och golfsimulator. Under uppförande, tillträde i {Q4} 2028 enligt exploatörens infoblad. Från {E6500000} plus IVA.')
+  '5 av 10 lägenheter med fyra sovrum vid havet i Estepona, var och en med egen hiss och en stor terrass, med gemensamma pooler, spa, gym, biosalong och golfsimulator. Under byggnation, tillträde i {Q4} 2028 enligt exploatörens infoblad. Från {E6500000} plus IVA.')
 a('seoDescription',
   '5 de 10 apartamentos de cuatro dormitorios en primera línea de mar en Estepona, cada uno con ascensor privado y una gran terraza, con piscinas, spa, gimnasio y sala de cine, en construcción, desde {E6500000} más IVA.',
   '5 appartements de quatre chambres sur 10, en bord de mer à Estepona, chacun avec ascenseur privé et grande terrasse, avec piscines, spa, salle de sport et salle de cinéma, en construction, à partir de {E6500000} hors TVA.',
@@ -93,7 +93,7 @@ a('seoDescription',
   '5 van de 10 appartementen met vier slaapkamers aan zee in Estepona, elk met eigen lift en een groot terras, met zwembaden, spa, fitnessruimte en bioscoopzaal, in aanbouw, vanaf {E6500000} excl. btw.',
   '5 z 10 apartamentów z czterema sypialniami przy morzu w Esteponie, każdy z prywatną windą i dużym tarasem, z basenami, spa, siłownią i salą kinową, w budowie, od {E6500000} plus VAT.',
   '5 av 10 leiligheter med fire soverom ved sjøen i Estepona, hver med egen heis og en stor terrasse, med basseng, spa, treningsrom og kinosal, under bygging, fra {E6500000} pluss mva.',
-  '5 av 10 lägenheter med fyra sovrum vid havet i Estepona, var och en med egen hiss och en stor terrass, med pooler, spa, gym och biosalong, under uppförande, från {E6500000} plus IVA.')
+  '5 av 10 lägenheter med fyra sovrum vid havet i Estepona, var och en med egen hiss och en stor terrass, med pooler, spa, gym och biosalong, under byggnation, från {E6500000} plus IVA.')
 a('twitterDescription',
   'Apartamentos de cuatro dormitorios en primera línea de mar en Estepona, con ascensor privado y grandes terrazas, desde {E6500000} más IVA.',
   'Appartements de quatre chambres en bord de mer à Estepona, avec ascenseur privé et grandes terrasses, à partir de {E6500000} hors TVA.',

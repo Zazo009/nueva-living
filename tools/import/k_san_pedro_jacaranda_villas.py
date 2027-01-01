@@ -107,7 +107,7 @@ a('Five detached villas under construction in San Pedro de Alcántara, each with
   'Vijf vrijstaande villa’s in aanbouw in San Pedro de Alcántara, elk met een kelder, een lift, een eigen zwembad en een dakterras-solarium met jacuzzi. Drie hebben een prijs op de lijst van de ontwikkelaar, vanaf {E2300000} plus btw, twee hebben er geen; de opleveringsdatum moet nog worden bevestigd.',
   'Pięć wolnostojących willi w budowie w San Pedro de Alcántara, każda z piwnicą, windą, prywatnym basenem i solarium na dachu z jacuzzi. Trzy mają cenę w cenniku dewelopera, od {E2300000} plus VAT, dwie jej nie mają; termin ukończenia jest do potwierdzenia.',
   'Fem frittstående villaer under bygging i San Pedro de Alcántara, hver med kjeller, heis, eget basseng og solterrasse på taket med boblebad. Tre har pris på utbyggerens prisliste, fra {E2300000} pluss mva., og to har ingen; ferdigstillelsesdatoen er ikke bekreftet.',
-  'Fem fristående villor under uppförande i San Pedro de Alcántara, var och en med källare, hiss, egen pool och solterrass på taket med bubbelpool. Tre har pris på exploatörens prislista, från {E2300000} plus IVA (spansk moms), och två saknar pris; färdigställandedatumet är inte bekräftat.')
+  'Fem fristående villor under byggnation i San Pedro de Alcántara, var och en med källare, hiss, egen pool och solterrass på taket med bubbelpool. Tre har pris på exploatörens prislista, från {E2300000} plus IVA (spansk moms), och två saknar pris; färdigställandedatumet är inte bekräftat.')
 a('Five villas under construction in San Pedro de Alcántara: 4 or 5 bedrooms',
   'Cinco villas en construcción en San Pedro de Alcántara: 4 o 5 dormitorios, sótano, ascensor, piscina privada y solárium en la cubierta. Tres con precio, desde {E2300000} más IVA.',
   'Cinq villas en construction à San Pedro de Alcántara : 4 ou 5 chambres, sous-sol, ascenseur, piscine privée et solarium en toiture. Trois avec prix, dès {E2300000} hors TVA.',
@@ -117,7 +117,7 @@ a('Five villas under construction in San Pedro de Alcántara: 4 or 5 bedrooms',
   'Vijf villa’s in aanbouw in San Pedro de Alcántara: 4 of 5 slaapkamers, een kelder, een lift, een eigen zwembad en een solarium op het dak. Drie met prijs, vanaf {E2300000} plus btw.',
   'Pięć willi w budowie w San Pedro de Alcántara: 4 lub 5 sypialni, piwnica, winda, prywatny basen i solarium na dachu. Trzy z ceną, od {E2300000} plus VAT.',
   'Fem villaer under bygging i San Pedro de Alcántara: 4 eller 5 soverom, kjeller, heis, eget basseng og solterrasse på taket. Tre med pris, fra {E2300000} pluss mva.',
-  'Fem villor under uppförande i San Pedro de Alcántara: 4 eller 5 sovrum, källare, hiss, egen pool och solterrass på taket. Tre med pris, från {E2300000} plus IVA.')
+  'Fem villor under byggnation i San Pedro de Alcántara: 4 eller 5 sovrum, källare, hiss, egen pool och solterrass på taket. Tre med pris, från {E2300000} plus IVA.')
 a('Five villas under construction in San Pedro de Alcántara, each with a private pool, a lift and a roof solarium, from',
   'Cinco villas en construcción en San Pedro de Alcántara, cada una con piscina privada, ascensor y solárium en la cubierta, desde {E2300000} más IVA.',
   'Cinq villas en construction à San Pedro de Alcántara, chacune avec piscine privée, ascenseur et solarium en toiture, à partir de {E2300000} hors TVA.',
@@ -127,7 +127,7 @@ a('Five villas under construction in San Pedro de Alcántara, each with a privat
   'Vijf villa’s in aanbouw in San Pedro de Alcántara, elk met een eigen zwembad, een lift en een solarium op het dak, vanaf {E2300000} plus btw.',
   'Pięć willi w budowie w San Pedro de Alcántara, każda z prywatnym basenem, windą i solarium na dachu, od {E2300000} plus VAT.',
   'Fem villaer under bygging i San Pedro de Alcántara, hver med eget basseng, heis og solterrasse på taket, fra {E2300000} pluss mva.',
-  'Fem villor under uppförande i San Pedro de Alcántara, var och en med egen pool, hiss och solterrass på taket, från {E2300000} plus IVA.')
+  'Fem villor under byggnation i San Pedro de Alcántara, var och en med egen pool, hiss och solterrass på taket, från {E2300000} plus IVA.')
 a('3 of 5 villas priced',
   '3 de 5 villas con precio', '3 villas sur 5 avec prix', '3 von 5 Villen mit Preis', 'Цена указана для 3 из 5 вилл', '3 من 5 فلل بسعر معلن',
   '3 van de 5 villa’s met prijs', '3 z 5 willi z ceną', '3 av 5 villaer med pris', '3 av 5 villor med pris')
@@ -146,7 +146,7 @@ a('Five villas under construction in San Pedro de Alcántara, each with a baseme
   'Vijf villa’s in aanbouw in San Pedro de Alcántara, elk met een kelder, een lift, een eigen zwembad en een solarium op het dak. Drie hebben een prijs.',
   'Pięć willi w budowie w San Pedro de Alcántara, każda z piwnicą, windą, prywatnym basenem i solarium na dachu. Trzy mają cenę.',
   'Fem villaer under bygging i San Pedro de Alcántara, hver med kjeller, heis, eget basseng og solterrasse på taket. Tre har pris.',
-  'Fem villor under uppförande i San Pedro de Alcántara, var och en med källare, hiss, egen pool och solterrass på taket. Tre har pris.')
+  'Fem villor under byggnation i San Pedro de Alcántara, var och en med källare, hiss, egen pool och solterrass på taket. Tre har pris.')
 a('EUR 2,300,000 + VAT',
   '{E2300000} + IVA', '{E2300000} + TVA', '{E2300000} + MwSt.', '{E2300000} + НДС', '{E2300000} + ضريبة القيمة المضافة',
   '{E2300000} + btw', '{E2300000} + VAT', '{E2300000} + mva.', '{E2300000} + IVA')
@@ -626,7 +626,7 @@ a('The commercialiser’s infosheet calls the villas under construction and the 
   'Het informatieblad van de verkoper noemt de villa’s in aanbouw en de bouwvergunning verleend, en geeft het einde van de bouw als nog te bevestigen. De prijslijst van 27 oktober 2026 prijst villa 1, 2 en 3, exclusief btw, en toont een streepje voor villa 4 en 5.',
   'Karta informacyjna sprzedawcy określa wille jako będące w budowie, a pozwolenie na budowę jako wydane, zaś zakończenie budowy jako do potwierdzenia. Cennik z 27 października 2026 roku podaje ceny willi 1, 2 i 3 bez VAT, a przy willach 4 i 5 ma kreskę.',
   'Infoarket fra salgsselskapet beskriver villaene som under bygging og byggetillatelsen som godkjent, og oppgir ferdigstillelsen av bygget som ikke bekreftet. Prislisten av 27. oktober 2026 priser villa 1, 2 og 3 eksklusive mva. og viser en strek for villa 4 og 5.',
-  'Informationsbladet från säljbolaget beskriver villorna som under uppförande och bygglovet som beviljat, och anger byggets slutförande som ej bekräftat. Prislistan från den 27 oktober 2026 prissätter villa 1, 2 och 3 exklusive IVA och visar ett streck för villa 4 och 5.')
+  'Informationsbladet från säljbolaget beskriver villorna som under byggnation och bygglovet som beviljat, och anger byggets slutförande som ej bekräftat. Prislistan från den 27 oktober 2026 prissätter villa 1, 2 och 3 exklusive IVA och visar ett streck för villa 4 och 5.')
 a('5 villas',
   '5 villas', '5 villas', '5 Villen', '5 вилл', '5 فلل', '5 villa’s', '5 willi', '5 villaer', '5 villor')
 a('EUR 2,300,000 - EUR 2,500,000 + VAT',
@@ -1482,7 +1482,7 @@ a('The commercialiser’s infosheet says the building licence is approved and th
   'Het informatieblad van de verkoper zegt dat de bouwvergunning is verleend en de villa’s in aanbouw zijn, maar geeft geen vergunningsnummer, geen aannemer en geen opleveringsdatum. We vragen de vergunning, de bankgarantie voor vooruitbetaalde bedragen en de contractuele datum op.',
   'Karta informacyjna sprzedawcy podaje, że pozwolenie na budowę jest wydane, a wille są w budowie, ale nie podaje numeru pozwolenia, wykonawcy ani terminu ukończenia. Prosimy o pozwolenie, gwarancję bankową obejmującą wpłacone zaliczki oraz termin umowny.',
   'Infoarket fra salgsselskapet sier at byggetillatelsen er godkjent og at villaene er under bygging, men oppgir verken tillatelsesnummer, entreprenør eller ferdigstillelsesdato. Vi ber om tillatelsen, bankgarantien som dekker beløp innbetalt på forskudd og den kontraktsfestede datoen.',
-  'Informationsbladet från säljbolaget säger att bygglovet är beviljat och att villorna är under uppförande, men anger varken lovnummer, byggföretag eller färdigställandedatum. Vi ber om bygglovet, bankgarantin som täcker belopp betalda i förskott och det avtalade datumet.')
+  'Informationsbladet från säljbolaget säger att bygglovet är beviljat och att villorna är under byggnation, men anger varken lovnummer, byggföretag eller färdigställandedatum. Vi ber om bygglovet, bankgarantin som täcker belopp betalda i förskott och det avtalade datumet.')
 a('The infosheet gives a total built area of 647 to 759 sqm',
   'La ficha da una superficie construida total de 647 a 759 {U} y terrazas descubiertas de 190 a 302 {U}; la lista de precios da de 706 a 759 {U} construidos y los planos de {N706.00} a {N759.55} {U}, con {N257.30} a {N302.60} {U} de terrazas descubiertas. Los totales de terrazas de la lista de precios también difieren de los planos hasta en {N1.5} {U}. Preguntamos qué superficie utiliza el contrato.',
   'La fiche donne une surface construite totale de 647 à 759 {U} et des terrasses non couvertes de 190 à 302 {U} ; la liste de prix donne 706 à 759 {U} construits et les plans {N706.00} à {N759.55} {U}, avec {N257.30} à {N302.60} {U} de terrasses non couvertes. Les totaux de terrasses de la liste de prix s’écartent aussi des plans de {N1.5} {U} au plus. Nous demandons quelle surface le contrat retient.',
@@ -1549,7 +1549,7 @@ a('The villas are under construction, so a visit is about the plots',
   'De villa’s zijn in aanbouw, dus een bezoek draait om de percelen, de straat en de fase waarin de bouw zich bevindt.',
   'Wille są w budowie, więc wizyta dotyczy działek, ulicy i etapu, na którym jest budowa.',
   'Villaene er under bygging, så et besøk handler om tomtene, gaten og hvor langt arbeidet har kommet.',
-  'Villorna är under uppförande, så ett besök handlar om tomterna, gatan och hur långt arbetet har kommit.')
+  'Villorna är under byggnation, så ett besök handlar om tomterna, gatan och hur långt arbetet har kommit.')
 a('Walk the plot and the street, and see how far the build has gone.',
   'Recorrer la parcela y la calle, y ver cuánto ha avanzado la obra.',
   'Parcourir la parcelle et la rue, et voir où en est le chantier.',
@@ -1615,7 +1615,7 @@ a('The commercialiser’s infosheet says the villas are under construction and g
   'Het informatieblad van de verkoper zegt dat de villa’s in aanbouw zijn en geeft het einde van de bouw als nog te bevestigen, met de toevoeging dat de datum in het particuliere koopcontract voorrang heeft. Wij vragen de bouwfase en de contractuele datum op.',
   'Karta informacyjna sprzedawcy podaje, że wille są w budowie, a zakończenie budowy jest do potwierdzenia, i dodaje, że wiążąca jest data z prywatnej umowy kupna-sprzedaży. Pytamy o etap budowy i termin umowny.',
   'Infoarket fra salgsselskapet sier at villaene er under bygging og at ferdigstillelsen av bygget ikke er bekreftet, og legger til at datoen i den private kjøpekontrakten gjelder. Vi ber om byggestadiet og den kontraktsfestede datoen.',
-  'Informationsbladet från säljbolaget säger att villorna är under uppförande och att byggets slutförande inte är bekräftat, och tillägger att datumet i det privata köpeavtalet gäller. Vi ber om byggskedet och det avtalade datumet.')
+  'Informationsbladet från säljbolaget säger att villorna är under byggnation och att byggets slutförande inte är bekräftat, och tillägger att datumet i det privata köpeavtalet gäller. Vi ber om byggskedet och det avtalade datumet.')
 a('Is there a building licence?',
   '¿Hay licencia de obras?', 'Y a-t-il un permis de construire ?', 'Gibt es eine Baugenehmigung?', 'Есть ли разрешение на строительство?', 'هل توجد رخصة بناء؟',
   'Is er een bouwvergunning?', 'Czy jest pozwolenie na budowę?', 'Finnes det byggetillatelse?', 'Finns det bygglov?')

@@ -1044,7 +1044,7 @@ a('.privateViewing.copy',
   'Het gebouw is in aanbouw, dus een bezoek gaat over het perceel, het uitzicht vanaf elk niveau en de wandeling naar het strand.',
   'Budynek jest w budowie, więc wizyta dotyczy działki, widoku z każdego poziomu i spaceru na plażę.',
   'Bygget er under oppføring, så en visning handler om tomten, utsikten fra hvert plan og gåturen til stranden.',
-  'Huset är under uppförande, så en visning handlar om tomten, utsikten från varje plan och promenaden till stranden.')
+  'Huset är under byggnation, så en visning handlar om tomten, utsikten från varje plan och promenaden till stranden.')
 a('.privateViewing.insights[0][1]',
   'Vea cómo se asienta el edificio en la pendiente y qué ve cada una de las tres viviendas.',
   'Voyez comment l’immeuble s’inscrit dans la pente et ce que voit chacun des trois logements.',

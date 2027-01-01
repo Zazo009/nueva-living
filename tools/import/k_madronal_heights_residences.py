@@ -96,7 +96,7 @@ a('.description',
   'Twintig beschikbare appartementen en penthouses op een heuvel in Benahavís boven Golf Valley, in een project van drie fasen: vier sleutelklare woningen in de voltooide eerste fase, waarvan twee in het ronde gebouw, en zestien in de twee latere fasen die in aanbouw zijn, met twee tot vier slaapkamers, vanaf {E999000} + {T}.',
   "Dwadzieścia dostępnych apartamentów i penthouse'ów na zboczu wzgórza w Benahavís nad Golf Valley, w inwestycji realizowanej w trzech etapach: cztery mieszkania gotowe do odbioru w ukończonym pierwszym etapie, w tym dwa w jego okrągłym budynku, oraz szesnaście w dwóch kolejnych etapach w budowie, z dwiema do czterech sypialni, od {E999000} + {T}.",
   'Tjue ledige leiligheter og toppleiligheter i en åsside i Benahavís over Golf Valley, i et prosjekt i tre byggetrinn: fire innflyttingsklare boliger i det ferdige første byggetrinnet, hvorav to i den runde bygningen, og seksten i de to senere byggetrinnene, som er under bygging, med to til fire soverom, fra {E999000} + {T}.',
-  'Tjugo lediga lägenheter och takvåningar på en sluttning i Benahavís ovanför Golf Valley, i ett projekt i tre etapper: fyra inflyttningsklara bostäder i den färdiga första etappen, varav två i den runda byggnaden, och sexton i de två senare etapperna som är under uppförande, med två till fyra sovrum, från {E999000} + {T} (spansk moms).')
+  'Tjugo lediga lägenheter och takvåningar på en sluttning i Benahavís ovanför Golf Valley, i ett projekt i tre etapper: fyra inflyttningsklara bostäder i den färdiga första etappen, varav två i den runda byggnaden, och sexton i de två senare etapperna som är under byggnation, med två till fyra sovrum, från {E999000} + {T} (spansk moms).')
 
 a('.seoDescription',
   'Veinte apartamentos y áticos sobre Golf Valley, Benahavís: cuatro llave en mano, dieciséis en construcción, de 2 a 4 dormitorios, piscinas y health club.',
@@ -107,7 +107,7 @@ a('.seoDescription',
   'Twintig appartementen en penthouses boven Golf Valley, Benahavís: vier sleutelklaar, zestien in aanbouw, 2 tot 4 slaapkamers, zwembaden en een health club.',
   "Dwadzieścia apartamentów i penthouse'ów nad Golf Valley, Benahavís: cztery gotowe do odbioru, szesnaście w budowie, 2–4 sypialnie, baseny i klub zdrowia.",
   'Tjue leiligheter og toppleiligheter over Golf Valley, Benahavís: fire innflyttingsklare, seksten under bygging, 2 til 4 soverom, bassenger og helseklubb.',
-  'Tjugo lägenheter och takvåningar ovanför Golf Valley, Benahavís: fyra inflyttningsklara, sexton under uppförande, 2 till 4 sovrum, pooler och hälsoklubb.')
+  'Tjugo lägenheter och takvåningar ovanför Golf Valley, Benahavís: fyra inflyttningsklara, sexton under byggnation, 2 till 4 sovrum, pooler och hälsoklubb.')
 
 a('.twitterDescription',
   'Apartamentos y áticos sobre Golf Valley, en Benahavís: una primera fase terminada con viviendas llave en mano y dos fases posteriores en construcción. Desde {E999000} + {T}.',
@@ -118,7 +118,7 @@ a('.twitterDescription',
   'Appartementen en penthouses boven Golf Valley in Benahavís: een voltooide eerste fase met sleutelklare woningen en twee latere fasen in aanbouw. Vanaf {E999000} + {T}.',
   "Apartamenty i penthouse'y nad Golf Valley w Benahavís: ukończony pierwszy etap z mieszkaniami gotowymi do odbioru i dwa kolejne etapy w budowie. Od {E999000} + {T}.",
   'Leiligheter og toppleiligheter over Golf Valley i Benahavís: et ferdig første byggetrinn med innflyttingsklare boliger og to senere byggetrinn under bygging. Fra {E999000} + {T}.',
-  'Lägenheter och takvåningar ovanför Golf Valley i Benahavís: en färdig första etapp med inflyttningsklara bostäder och två senare etapper under uppförande. Från {E999000} + {T}.')
+  'Lägenheter och takvåningar ovanför Golf Valley i Benahavís: en färdig första etapp med inflyttningsklara bostäder och två senare etapper under byggnation. Från {E999000} + {T}.')
 
 a('.hero.eyebrow',
   'Veinte viviendas disponibles / tres fases',
@@ -173,7 +173,7 @@ a('.card.description',
   'Twintig appartementen en penthouses boven Golf Valley in Benahavís, waarvan vier sleutelklaar in een voltooide eerste fase met zwembaden en een health club, en zestien in twee fasen in aanbouw, vanaf {E999000} + {T}.',
   "Dwadzieścia apartamentów i penthouse'ów nad Golf Valley w Benahavís: cztery gotowe do odbioru w ukończonym pierwszym etapie z basenami i klubem zdrowia, szesnaście w dwóch etapach w budowie, od {E999000} + {T}.",
   'Tjue leiligheter og toppleiligheter over Golf Valley i Benahavís, fire av dem innflyttingsklare i et ferdig første byggetrinn med bassenger og helseklubb, seksten i to byggetrinn under bygging, fra {E999000} + {T}.',
-  'Tjugo lägenheter och takvåningar ovanför Golf Valley i Benahavís, fyra av dem inflyttningsklara i en färdig första etapp med pooler och hälsoklubb, sexton i två etapper under uppförande, från {E999000} + {T}.')
+  'Tjugo lägenheter och takvåningar ovanför Golf Valley i Benahavís, fyra av dem inflyttningsklara i en färdig första etapp med pooler och hälsoklubb, sexton i två etapper under byggnation, från {E999000} + {T}.')
 
 a('.card.meta[0][1]',
   '{E999000} + {T}',
@@ -195,7 +195,7 @@ a('.quickFacts[6][1]',
   'Fase I sleutelklaar; Fase II en III in aanbouw',
   'Etap I gotowy do odbioru; etapy II i III w budowie',
   'Byggetrinn I innflyttingsklart; byggetrinn II og III under bygging',
-  'Etapp I inflyttningsklar; etapp II och III under uppförande')
+  'Etapp I inflyttningsklar; etapp II och III under byggnation')
 
 a('.images.hero.alt',
   'Fotografía de la primera fase terminada: bloques blancos con terrazas curvas escalonados en la ladera, con las montañas detrás',
@@ -261,7 +261,7 @@ a('.media.copy',
   'Foto’s van de voltooide eerste fase, het ronde gebouw, de zwembaden, de health club en ingerichte woningen, en renders van de ontwikkelaar van de twee fasen in aanbouw.',
   'Zdjęcia ukończonego pierwszego etapu, jego okrągłego budynku, basenów, klubu zdrowia i umeblowanych mieszkań oraz wizualizacje dewelopera dla dwóch etapów w budowie.',
   'Foto av det ferdige første byggetrinnet, den runde bygningen, bassengene, helseklubben og møblerte boliger, og utbyggerens illustrasjoner av de to byggetrinnene under bygging.',
-  'Foton av den färdiga första etappen, den runda byggnaden, poolerna, hälsoklubben och möblerade bostäder, samt exploatörens illustrationer av de två etapperna under uppförande.')
+  'Foton av den färdiga första etappen, den runda byggnaden, poolerna, hälsoklubben och möblerade bostäder, samt exploatörens illustrationer av de två etapperna under byggnation.')
 
 a('.media.note',
   'Cada imagen está identificada. Las fotografías muestran la primera fase terminada; varias de sus viviendas se amueblaron y decoraron para las fotos, y el mobiliario solo se incluye cuando la lista de precios lo indica. Los renders muestran las fases II y III, que aún están en construcción, y no son los edificios terminados. Los planos son las fichas de la propia promotora para cada vivienda, sin el logotipo, el nombre del proyecto, el plano de situación ni la tabla de viviendas vecinas; no son contractuales.',
@@ -822,7 +822,7 @@ a('.overview.copy[0]',
   'Madroñal Heights Residences is de naam die wij geven aan een project van 107 appartementen en penthouses op een heuvel in Benahavís, boven Golf Valley, met El Madroñal erachter. Het wordt in drie fasen gebouwd. De eerste, 49 woningen in zeven blokken, is voltooid; de tweede en derde, samen 58 woningen, zijn in aanbouw, en hun eigenaren delen de health club, de zwembaden en de kinderclub van de eerste fase.',
   "Madroñal Heights Residences to nazwa, którą nadajemy inwestycji obejmującej 107 apartamentów i penthouse'ów na zboczu wzgórza w Benahavís, nad Golf Valley, z El Madroñal za plecami. Powstaje w trzech etapach. Pierwszy, 49 mieszkań w siedmiu budynkach, jest ukończony; drugi i trzeci, łącznie 58 mieszkań, są w budowie, a ich właściciele korzystają z klubu zdrowia, basenów i klubu dziecięcego pierwszego etapu.",
   'Madroñal Heights Residences er navnet vi gir et prosjekt med 107 leiligheter og toppleiligheter i en åsside i Benahavís, over Golf Valley, med El Madroñal bak. Det bygges i tre byggetrinn. Det første, 49 boliger i sju bygg, er ferdig; det andre og tredje, 58 boliger til sammen, er under bygging, og eierne der deler helseklubben, bassengene og barneklubben i første byggetrinn.',
-  'Madroñal Heights Residences är namnet vi ger ett projekt med 107 lägenheter och takvåningar på en sluttning i Benahavís, ovanför Golf Valley, med El Madroñal bakom. Det byggs i tre etapper. Den första, 49 bostäder i sju hus, är färdig; den andra och tredje, 58 bostäder tillsammans, är under uppförande, och deras ägare delar den första etappens hälsoklubb, pooler och barnklubb.')
+  'Madroñal Heights Residences är namnet vi ger ett projekt med 107 lägenheter och takvåningar på en sluttning i Benahavís, ovanför Golf Valley, med El Madroñal bakom. Det byggs i tre etapper. Den första, 49 bostäder i sju hus, är färdig; den andra och tredje, 58 bostäder tillsammans, är under byggnation, och deras ägare delar den första etappens hälsoklubb, pooler och barnklubb.')
 
 a('.overview.copy[1]',
   'En las listas de precios de la promotora hay veinte viviendas disponibles. Cuatro están en la primera fase, listas para entregar llaves: dos áticos de cuatro dormitorios y dos viviendas de tres dormitorios en la planta baja y la primera planta del edificio circular. Una está en la segunda fase y quince en la tercera, desde apartamentos de dos dormitorios hasta áticos de cuatro.',
@@ -877,7 +877,7 @@ a('.residences.headlineHtml',
   'Sleutelklaar of <em>in aanbouw</em>',
   'Gotowe do odbioru lub <em>w budowie</em>',
   'Innflyttingsklar eller <em>under bygging</em>',
-  'Inflyttningsklar eller <em>under uppförande</em>')
+  'Inflyttningsklar eller <em>under byggnation</em>')
 
 a('.residences.copy',
   'A qué fase pertenece cada vivienda disponible y en qué punto está esa fase. La referencia lo indica: V1 es la primera fase, ya terminada; V2-101 está en la segunda fase, y de V2-322 a V2-622 en la tercera.',
@@ -954,7 +954,7 @@ a('.residences.items[1].name',
   'Fase II, in aanbouw',
   'Etap II, w budowie',
   'Byggetrinn II, under bygging',
-  'Etapp II, under uppförande')
+  'Etapp II, under byggnation')
 
 a('.residences.items[1].points[0]',
   'Una vivienda disponible, V2-101: una vivienda de tres dormitorios en planta baja en el bloque 1, con {N176.39} {U} construidos, una terraza de {N147.68} {U} y un jardín de {N107.36} {U}, por {E1895000}.',
@@ -998,7 +998,7 @@ a('.residences.items[2].name',
   'Fase III, in aanbouw',
   'Etap III, w budowie',
   'Byggetrinn III, under bygging',
-  'Etapp III, under uppförande')
+  'Etapp III, under byggnation')
 
 a('.residences.items[2].points[0]',
   'Quince viviendas en los bloques 3 a 6: apartamentos de dos dormitorios desde {E999000}, apartamentos de tres dormitorios desde {E1495000}, y áticos de tres y cuatro dormitorios de {E2490000} a {E2750000}.',
@@ -1482,7 +1482,7 @@ a('.why.points[0][1]',
   'Twintig beschikbare appartementen en penthouses in een project van drie fasen boven Golf Valley, waarvan vier voltooid en zestien in aanbouw.',
   "Dwadzieścia dostępnych apartamentów i penthouse'ów w trzyetapowej inwestycji nad Golf Valley, cztery ukończone i szesnaście w budowie.",
   'Tjue ledige leiligheter og toppleiligheter i et prosjekt i tre byggetrinn over Golf Valley, fire av dem ferdige og seksten under bygging.',
-  'Tjugo lediga lägenheter och takvåningar i ett projekt i tre etapper ovanför Golf Valley, fyra av dem färdiga och sexton under uppförande.')
+  'Tjugo lediga lägenheter och takvåningar i ett projekt i tre etapper ovanför Golf Valley, fyra av dem färdiga och sexton under byggnation.')
 
 a('.why.points[1][1]',
   'Compradores que quieren entrar ya en una vivienda terminada, y compradores que prefieren comprar sobre plano en una fase posterior con piscina en el jardín o terraza en cubierta.',
@@ -1746,7 +1746,7 @@ a('.architecture.highlights[2][1]',
   'Achtenvijftig woningen in verdere blokken, in aanbouw.',
   'Pięćdziesiąt osiem mieszkań w kolejnych budynkach, w budowie.',
   'Femtiåtte boliger i nye bygg, under bygging.',
-  'Femtioåtta bostäder i ytterligare hus, under uppförande.')
+  'Femtioåtta bostäder i ytterligare hus, under byggnation.')
 
 a('.architecture.highlights[3][1]',
   'De {N37.99} a {N232.39} {U} en las viviendas disponibles.',
@@ -1999,7 +1999,7 @@ a('.faq[2][1]',
   'In een woning van Fase I, ja: volgens de lijsten van de ontwikkelaar zijn alle vier sleutelklaar. De latere fasen zijn in aanbouw.',
   'Do mieszkania w etapie I tak: cenniki dewelopera określają wszystkie cztery jako gotowe do odbioru. Kolejne etapy są w budowie.',
   'I en bolig i byggetrinn I, ja: utbyggerens lister kaller alle fire innflyttingsklare. De senere byggetrinnene er under bygging.',
-  'I en bostad i etapp I, ja: exploatörens listor kallar alla fyra inflyttningsklara. De senare etapperna är under uppförande.')
+  'I en bostad i etapp I, ja: exploatörens listor kallar alla fyra inflyttningsklara. De senare etapperna är under byggnation.')
 
 a('.faq[3][0]',
   '¿Cuándo se entregan las fases posteriores?',
